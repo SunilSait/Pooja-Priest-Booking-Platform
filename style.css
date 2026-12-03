@@ -308,6 +308,12 @@ p a, p span, p em {
     font-size: 0.95rem;
 }
 
+[dir="rtl"] .btn,
+[dir="rtl"] .tab-pill {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
 .btn-primary {
     background: var(--primary);
     color: #FFFFFF;
@@ -1027,6 +1033,11 @@ p a, p span, p em {
     transition: opacity 0.25s ease, transform 0.25s ease;
     max-width: calc(100vw - 32px);
     text-align: center;
+}
+
+[dir="rtl"] .vs-toast {
+    direction: ltr;
+    unicode-bidi: isolate;
 }
 
 .vs-toast.show {
@@ -3285,6 +3296,39 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     border-bottom: none;
 }
 
+@media (min-width: 681px) {
+    [dir="rtl"] .clean-table th,
+    [dir="rtl"] .clean-table td {
+        direction: ltr;
+        text-align: right;
+        unicode-bidi: isolate;
+    }
+
+    [dir="rtl"] .clean-table td .dash-status {
+        direction: rtl;
+    }
+}
+
+@media (max-width: 680px) {
+    [dir="rtl"] .clean-table td {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+
+    [dir="rtl"] .clean-table td::before {
+        order: 2;
+        margin-inline-end: 0;
+        margin-inline-start: auto;
+        direction: ltr;
+        text-align: right;
+        unicode-bidi: isolate;
+    }
+
+    [dir="rtl"] .clean-table td .dash-status {
+        direction: rtl;
+    }
+}
+
 /* Contact Page Grid */
 .contact-grid {
     display: grid;
@@ -3424,6 +3468,8 @@ select.form-input,
 
 [dir="rtl"] select.form-input {
     background-position: left 18px center;
+    text-align: right;
+    unicode-bidi: plaintext;
 }
 
 [dir="rtl"] .finder-field select {
@@ -4192,6 +4238,10 @@ p .link-primary {
     box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
 }
 
+[dir="rtl"] .dash-logout-btn i {
+    transform: scaleX(-1);
+}
+
 .btn-danger {
     background: #DC2626;
     color: #FFFFFF;
@@ -4399,6 +4449,12 @@ p .link-primary {
     margin: 10px 0 2px;
 }
 
+[dir="rtl"] .dash-metric-value {
+    direction: ltr;
+    text-align: right;
+    unicode-bidi: isolate;
+}
+
 .dash-metric-label {
     font-size: 0.8rem;
     color: var(--text-muted);
@@ -4415,6 +4471,14 @@ p .link-primary {
 .dash-settings-panel {
     display: flex;
     flex-direction: column;
+}
+
+.dash-sankalpa-note {
+    margin-top: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .dash-settings-visual {
@@ -4442,6 +4506,45 @@ p .link-primary {
     gap: 12px;
     flex-wrap: wrap;
     margin-bottom: 18px;
+}
+
+.dash-panel .clean-table {
+    min-width: 0;
+}
+
+.dash-panel .clean-table th,
+.dash-panel .clean-table td {
+    padding: 11px 10px;
+    font-size: 0.83rem;
+}
+
+.dash-panel .clean-table th {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+}
+
+.dash-panel .clean-table .btn-sm {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+}
+
+@media (min-width: 1025px) and (max-width: 1240px) {
+    .dash-panel .clean-table th,
+    .dash-panel .clean-table td {
+        padding: 10px 7px;
+        font-size: 0.79rem;
+    }
+
+    .dash-panel .clean-table th {
+        font-size: 0.68rem;
+        letter-spacing: 0.02em;
+    }
+
+    .dash-panel .clean-table .btn-sm {
+        padding: 0 9px;
+        font-size: 0.74rem;
+    }
 }
 
 .dash-status {
@@ -4641,6 +4744,8 @@ p .link-primary {
 }
 
 .dash-prep-track {
+    display: flex;
+    justify-content: flex-start;
     height: 8px;
     border-radius: var(--radius-full);
     background: var(--border);
@@ -4653,6 +4758,57 @@ p .link-primary {
     border-radius: var(--radius-full);
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     transition: width 0.35s ease;
+}
+
+[dir="rtl"] .dash-prep-fill {
+    background: linear-gradient(270deg, var(--primary), var(--secondary));
+}
+
+/* Preserve RTL layout mirroring across Dashboard while isolating English numbers/punctuation */
+[dir="rtl"] .dash-header-title,
+[dir="rtl"] .dash-welcome h2,
+[dir="rtl"] .dash-welcome p,
+[dir="rtl"] .dash-metric-label,
+[dir="rtl"] .dash-panel-header > h2,
+[dir="rtl"] .dash-panel-header > h3,
+[dir="rtl"] .dash-panel-header > span,
+[dir="rtl"] .dash-panel-header > div > h2,
+[dir="rtl"] .dash-panel-header > div > p,
+[dir="rtl"] .dash-panel > h3,
+[dir="rtl"] .dash-panel > p,
+[dir="rtl"] .dash-kv-row > span,
+[dir="rtl"] .dash-kv-row > strong,
+[dir="rtl"] .dash-info-card h4 > span,
+[dir="rtl"] .dash-info-card p,
+[dir="rtl"] .dash-feed-body strong,
+[dir="rtl"] .dash-feed-body span,
+[dir="rtl"] .dash-priest-option > div > strong,
+[dir="rtl"] .dash-priest-option > div > span,
+[dir="rtl"] .dash-pay-row > div > strong,
+[dir="rtl"] .dash-pay-row > div > span,
+[dir="rtl"] .dash-notif-header h4,
+[dir="rtl"] .dash-notif-item,
+[dir="rtl"] .dash-notif-item strong,
+[dir="rtl"] .dash-prep-progress strong,
+[dir="rtl"] .dash-prep-progress span,
+[dir="rtl"] .dash-layout .form-label,
+[dir="rtl"] .dash-layout input[type="text"].form-input,
+[dir="rtl"] .dash-layout .checkbox-wrapper label,
+[dir="rtl"] .dash-booking-total > span,
+[dir="rtl"] .dash-booking-total > strong,
+[dir="rtl"] .dash-settings-panel h2,
+[dir="rtl"] #dashSamagriContainer h3,
+[dir="rtl"] #dashSamagriContainer h4 {
+    direction: ltr;
+    text-align: right;
+    unicode-bidi: isolate;
+}
+
+[dir="rtl"] .dash-modal h3,
+[dir="rtl"] .dash-modal p {
+    direction: ltr;
+    text-align: center;
+    unicode-bidi: isolate;
 }
 
 /* ============================================================
@@ -5681,6 +5837,10 @@ p .link-primary {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .dash-metrics.dash-metrics-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
     .prep-board-layout,
     .desk-console-tabs,
     .charter-editorial-split,
@@ -5840,11 +6000,95 @@ p .link-primary {
     [dir="rtl"] .dash-sidebar {
         transform: translateX(100%);
     }
-    .dash-sidebar.open {
+    .dash-sidebar.open,
+    [dir="rtl"] .dash-sidebar.open {
         transform: translateX(0);
     }
     .dash-mobile-toggle {
         display: inline-flex;
+    }
+
+    .dash-panel .table-wrap {
+        border: none;
+        background: transparent;
+        overflow-x: visible;
+        border-radius: 0;
+    }
+
+    .dash-panel .clean-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dash-panel .clean-table thead {
+        display: none;
+    }
+
+    .dash-panel .clean-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .dash-panel .clean-table tr {
+        display: block;
+        width: 100%;
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+    }
+
+    .dash-panel .clean-table td {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        width: 100%;
+        padding: 8px 0;
+        font-size: 0.85rem;
+        text-align: start;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .dash-panel .clean-table td:first-child {
+        padding-top: 4px;
+    }
+
+    .dash-panel .clean-table td:last-child {
+        border-bottom: none;
+        padding-bottom: 4px;
+    }
+
+    .dash-panel .clean-table td::before {
+        content: attr(data-label);
+        margin-inline-end: auto;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        text-align: start;
+    }
+
+    [dir="rtl"] .dash-panel .clean-table td {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+
+    [dir="rtl"] .dash-panel .clean-table td::before {
+        order: 2;
+        margin-inline-end: 0;
+        margin-inline-start: auto;
+        direction: ltr;
+        text-align: right;
+        unicode-bidi: isolate;
+    }
+
+    [dir="rtl"] .dash-panel .clean-table td .dash-status {
+        direction: rtl;
     }
 }
 
@@ -5876,7 +6120,6 @@ p .link-primary {
     .grid-3,
     .grid-2,
     .pricing-grid-3,
-    .dash-metrics-3,
     .shakha-ledger-grid,
     .dignity-pillars-band,
     .eco-visarjan-grid,
@@ -5908,9 +6151,49 @@ p .link-primary {
         max-width: none;
         margin: 14px;
     }
+
+    #tab-samagri .dash-panel-header,
+    #tab-samagri .samagri-tabs {
+        justify-content: center !important;
+        text-align: center;
+    }
+
+    #dashSamagriContainer > h3,
+    #dashSamagriContainer .grid-2 > div > h4,
+    #tab-samagri .dash-panel > h3,
+    #tab-samagri .dash-info-card > p {
+        text-align: center;
+    }
+
+    #dashSamagriContainer .grid-2 > div > div {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    #tab-samagri .dash-feed-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    [dir="rtl"] #tab-samagri .dash-panel-header > div > h2,
+    [dir="rtl"] #tab-samagri .dash-panel-header > div > p,
+    [dir="rtl"] #dashSamagriContainer > h3,
+    [dir="rtl"] #dashSamagriContainer .grid-2 > div > h4,
+    [dir="rtl"] #tab-samagri .dash-panel > h3,
+    [dir="rtl"] #tab-samagri .dash-info-card > p,
+    [dir="rtl"] #tab-samagri .dash-feed-body strong,
+    [dir="rtl"] #tab-samagri .dash-feed-body span {
+        text-align: center;
+    }
 }
 
 @media (max-width: 680px) {
+    .dash-metrics.dash-metrics-3 {
+        grid-template-columns: 1fr;
+    }
+
     .table-wrap {
         border: none;
         background: transparent;

@@ -167,7 +167,7 @@
                 <div class="dash-panel">
                     <div class="dash-panel-header">
                         <h3 style="font-size:1.1rem;">Upcoming &amp; Recent Ritual Bookings</h3>
-                        <button type="button" class="btn btn-primary btn-sm" onclick="switchDashTab('book')">+ Book New Ritual</button>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="switchDashTab('book')"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Book New Ritual</span></button>
                     </div>
                     <div class="table-wrap">
                         <table class="clean-table">
@@ -370,7 +370,7 @@
                                     </label>
                                 </div>
 
-                                <div style="margin-top:20px;padding:16px;border-radius:var(--radius-md);background:var(--bg-alt);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                                <div class="dash-booking-total" style="margin-top:20px;padding:16px;border-radius:var(--radius-md);background:var(--bg-alt);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
                                     <span style="font-size:0.88rem;color:var(--text-secondary);">Total Booking Dakshina:</span>
                                     <strong id="bk-total-label" style="font-family:var(--font-heading);font-size:1.35rem;color:var(--primary);">₹3,950</strong>
                                 </div>
@@ -387,15 +387,15 @@
                     </div>
                     <div class="grid-3 odd-3" style="gap:16px;">
                         <div class="dash-info-card">
-                            <h4><i class="fa-solid fa-clock" aria-hidden="true"></i> 25-Min Early Arrival</h4>
+                            <h4><i class="fa-solid fa-clock" aria-hidden="true"></i> <span>25-Min Early Arrival</span></h4>
                             <p>Verified Pathashala priests arrive 25 minutes before your Muhurat window to arrange the copper Kalash and Kundam calmly.</p>
                         </div>
                         <div class="dash-info-card">
-                            <h4><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Fixed Dakshina Pledge</h4>
+                            <h4><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span>Fixed Dakshina Pledge</span></h4>
                             <p>Zero surprise charges or last-minute addendums — priest dakshina, sealed herbs, and regional travel are itemized upfront.</p>
                         </div>
                         <div class="dash-info-card">
-                            <h4><i class="fa-solid fa-compass" aria-hidden="true"></i> Tradition-Exact Vidhi</h4>
+                            <h4><i class="fa-solid fa-compass" aria-hidden="true"></i> <span>Tradition-Exact Vidhi</span></h4>
                             <p>Select Smartas, Shukla/Krishna Yajurveda, Marathi, Bengali, or Vaishnava recitation styles matched to your home lineage.</p>
                         </div>
                     </div>
@@ -687,7 +687,7 @@
             <!-- ============ TAB 6: SETTINGS ============ -->
             <div class="dash-tab-content" id="tab-settings">
                 <div class="grid-2">
-                    <div class="dash-panel" style="margin-bottom:0;">
+                    <div class="dash-panel dash-settings-panel" style="margin-bottom:0;">
                         <h2 style="font-size:1.15rem;margin-bottom:16px;">Devotee &amp; Family Sankalpa Details</h2>
                         <form onsubmit="event.preventDefault(); showToast('Sankalpa & household details saved.');">
                             <div class="form-group">
@@ -708,6 +708,16 @@
                             </div>
                             <button type="submit" class="btn btn-primary w-full">Save Profile Settings</button>
                         </form>
+                        <div class="dash-info-card dash-sankalpa-note">
+                            <div class="dash-kv-row compact dash-kv-bordered">
+                                <span style="color:var(--text-muted);">Co-Yajamana</span>
+                                <strong>Meera Nair (Rohini)</strong>
+                            </div>
+                            <div class="dash-kv-row compact" style="margin-top:6px;">
+                                <span style="color:var(--text-muted);">Primary Contact</span>
+                                <strong>+91 98450 22190</strong>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="dash-panel dash-settings-panel" style="margin-bottom:0;">
