@@ -20,37 +20,79 @@
 <div id="navbar-placeholder"></div>
 
 <main>
-    <!-- ========== SECTION 1: PANORAMIC MANDAP HERO + LIVE PANCHANG STRIP ========== -->
-    <section class="h2-hero" aria-label="Concierge Hero">
-        <img class="h2-hero-bg" src="assets/images/home2-hero-mandap.png" alt="Ornate royal temple mandap lit with oil lamps">
-        <div class="h2-hero-scrim"></div>
+    <!-- ========== SECTION 1: 3-SLIDE SACRED ARCH HERO + QUICK RITUAL FINDER ========== -->
+    <section class="h1-hero" id="h1HeroSlider" aria-label="Featured Rituals Slideshow">
         <div class="container">
-            <div class="h2-hero-content">
-                <div class="section-eyebrow" style="background:rgba(217,119,6,0.2);color:#FCD34D;border-color:rgba(252,211,77,0.35);">
-                    Premium Devotional Concierge
-                </div>
-                <h1>Private Temple Ceremonies &amp; Custom Vedic Yagnas</h1>
-                <p class="lead">
-                    Designed for multi-priest Homas, ancestral Samskaras, seasonal festival worship, and global NRI families seeking authentic sanctuary rituals.
-                </p>
-                <div class="btn-group centered">
-                    <a href="dashboard.html?tab=book" class="btn btn-primary btn-lg">Reserve Concierge Pooja</a>
-                    <a href="pricing.html" class="btn btn-on-dark-secondary btn-lg">Compare Dakshina Plans</a>
-                </div>
-            </div>
+            <div class="h1-hero-grid">
+                <div class="h1-hero-copy">
+                    <div class="h1-slide-stage" id="h1HeroSlideCopy" aria-live="polite">
+                        <div class="section-eyebrow" id="h1SlideEyebrow">
+                            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                            <span>Verified Vedic Acharyas &amp; Sealed Samagri</span>
+                        </div>
+                        <h1 id="h1SlideTitle">Sacred Rituals Performed With <span class="text-accent">Vedic Precision</span></h1>
+                        <p class="lead" id="h1SlideDesc">
+                            Reserve Pathashala-certified priests matched to your regional tradition, language, and Shubh Muhurat — complete with pure temple-grade Samagri delivered to your doorstep.
+                        </p>
+                    </div>
 
-            <div class="h2-panchang-bar">
-                <div class="h2-panchang-pill">
-                    <span>Upcoming Shubh Tithi</span>
-                    <strong>Shukla Ekadashi • Dec 12</strong>
+                    <div class="h1-hero-actions">
+                        <div class="btn-group">
+                            <a href="services.html" class="btn btn-primary btn-lg">Explore Pooja Services</a>
+                            <a href="priests.html" class="btn btn-secondary btn-lg">Browse Vedic Priests</a>
+                        </div>
+
+                        <div class="h1-slide-dots" role="tablist" aria-label="Hero showcase slides">
+                            <button type="button" class="h1-slide-dot active" data-h1-slide="0" role="tab" aria-selected="true" aria-label="Slide 1: Sacred Rituals"></button>
+                            <button type="button" class="h1-slide-dot" data-h1-slide="1" role="tab" aria-selected="false" aria-label="Slide 2: Vedic Priests"></button>
+                            <button type="button" class="h1-slide-dot" data-h1-slide="2" role="tab" aria-selected="false" aria-label="Slide 3: Sealed Samagri"></button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Ritual Finder -->
+                    <form class="h1-finder-bar" onsubmit="event.preventDefault(); window.location.href='dashboard.html?tab=book&ritual=' + encodeURIComponent(this.ritual.value) + '&date=' + encodeURIComponent(this.date.value);">
+                        <div class="finder-field">
+                            <label for="quick-ritual">Select Ritual</label>
+                            <select id="quick-ritual" name="ritual">
+                                <option value="Satyanarayan Katha">Satyanarayan Pooja</option>
+                                <option value="Griha Pravesh Pooja">Griha Pravesh</option>
+                                <option value="Ganapati Homa">Ganapati Homa</option>
+                                <option value="Rudrabhishek">Rudrabhishek</option>
+                                <option value="Navagraha Shanti">Navagraha Shanti</option>
+                            </select>
+                        </div>
+                        <div class="finder-field">
+                            <label for="quick-date">Muhurat Date</label>
+                            <input type="date" id="quick-date" name="date" required>
+                        </div>
+                        <div class="finder-field">
+                            <label for="quick-tradition">Tradition</label>
+                            <select id="quick-tradition" name="tradition">
+                                <option>North Indian</option>
+                                <option>South Indian</option>
+                                <option>Marathi Vidhi</option>
+                                <option>Bengali Purohit</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Find Priest</button>
+                    </form>
                 </div>
-                <div class="h2-panchang-pill">
-                    <span>Brahma Muhurat Window</span>
-                    <strong>05:14 AM – 06:02 AM</strong>
-                </div>
-                <div class="h2-panchang-pill">
-                    <span>Concierge Availability</span>
-                    <strong>18 Cities &amp; Live Global</strong>
+
+                <div class="sacred-arch-wrap">
+                    <div class="sacred-arch-frame">
+                        <div class="sacred-arch-stage" id="h1ArchStage">
+                            <img src="assets/images/home1-hero-arch.png" alt="Sacred brass Kalash with fresh mango leaves and marigold garlands on wooden altar" class="is-active" data-arch-slide="0">
+                            <img src="assets/images/home1-promise-priest.png" alt="Pathashala-certified Vedic Acharya ready for home sanctuary worship" class="is-portrait-top" data-arch-slide="1">
+                            <img src="assets/images/home1-promise-samagri.png" alt="Pre-measured pure Vedic pooja samagri jars, camphor, kumkum and brass bell" data-arch-slide="2">
+                        </div>
+                    </div>
+                    <div class="muhurat-ribbon">
+                        <div class="muhurat-ribbon-label">
+                            <span class="muhurat-dot"></span>
+                            <span id="h1RibbonLabel">Today's Abhijit Muhurat</span>
+                        </div>
+                        <span class="muhurat-time" id="h1RibbonTime">11:48 AM – 12:36 PM</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -378,16 +420,135 @@
         </div>
     </section>
 
-    <!-- ========== SECTION 10: FLUSH CONCIERGE SPLIT CTA ========== -->
-    <section class="cta-banner-section" aria-label="Schedule Concierge">
-        <img class="cta-banner-bg" src="assets/images/home2-cta-kalash.png" alt="" aria-hidden="true">
+    <!-- ========== SECTION 10: CONCIERGE CEREMONY COORDINATION TIMELINE ========== -->
+    <section class="section" aria-label="Concierge Execution Timeline">
         <div class="container">
-            <div class="cta-banner-inner">
-                <h2 class="h2-lg">Let Our Vedic Concierge Prepare Your Next Sacred Milestone</h2>
-                <p>Access our Devotee Dashboard to pick your ritual, view complete Samagri lists, and manage family bookings effortlessly.</p>
-                <div class="btn-group centered">
-                    <a href="dashboard.html" class="btn btn-primary btn-lg">Enter Devotee Dashboard</a>
-                    <a href="pricing.html" class="btn btn-on-dark-secondary btn-lg">Explore Family Plans</a>
+            <div class="section-header">
+                <div class="section-eyebrow">White-Glove Choreography</div>
+                <h2 class="h2-lg">From Drik Panchang Audit to Sacred Conclusion</h2>
+                <p>Complex multi-priest Homams require serene behind-the-scenes sequencing so families focus purely on devotion.</p>
+            </div>
+            <div class="concierge-timeline-rail">
+                <article class="timeline-step-card reveal">
+                    <div class="timeline-marker"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> T–7 Days</div>
+                    <h3>Kundali &amp; Panchang Lock</h3>
+                    <p>Our Jyotisha chair confirms Nakshatra compatibility across participating family members and freezes priest allocation.</p>
+                </article>
+                <article class="timeline-step-card reveal">
+                    <div class="timeline-marker"><i class="fa-solid fa-box" aria-hidden="true"></i> T–48 Hours</div>
+                    <h3>Botanicals &amp; A2 Ghee Dispatch</h3>
+                    <p>Custom dry Samidha bundles, temple lotus garlands, and Gaushala Bilona ghee ship sealed with digital batch verification.</p>
+                </article>
+                <article class="timeline-step-card reveal">
+                    <div class="timeline-marker"><i class="fa-solid fa-gopuram" aria-hidden="true"></i> Ceremony Morning</div>
+                    <h3>Mandap &amp; Acoustic Setup</h3>
+                    <p>Lead Acharya arrives 45 minutes early to construct the brick/copper Kund, mandala rangoli, and NRI dual-camera tripod.</p>
+                </article>
+                <article class="timeline-step-card reveal">
+                    <div class="timeline-marker"><i class="fa-solid fa-scroll" aria-hidden="true"></i> T+24 Hours</div>
+                    <h3>Blessing Archive &amp; Prasad</h3>
+                    <p>Delivered cleanly: edited ceremony video link, Sanskrit Sankalpa transcript, and packed sacred Vibhuti &amp; Kumkum.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 11: GLOBAL NRI & CITY CONCIERGE COVERAGE ========== -->
+    <section class="section section-alt" aria-label="Regional & Global Concierge Coverage">
+        <div class="container">
+            <div class="section-header left" style="margin-bottom:28px;">
+                <div class="section-eyebrow">Global Sanctuary Desks</div>
+                <h2 class="h2-lg">Explore Local Hubs &amp; Live International Studio Coverage</h2>
+                <p>Select a geographic region to inspect spoken Vedic lineages, camera infrastructure, and Samagri dispatch timelines.</p>
+            </div>
+
+            <div class="global-desk-split reveal">
+                <div class="desk-tab-list" role="tablist" aria-label="Geographic Concierge Hubs">
+                    <button type="button" class="desk-tab-btn active" data-desk-key="india">
+                        <span class="mono-badge-sm"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span>
+                        <span>
+                            <strong>India Heritage Hubs (18 Cities)</strong>
+                            <span>Chennai, Bengaluru, Mumbai, Pune, Kashi, Delhi NCR</span>
+                        </span>
+                    </button>
+                    <button type="button" class="desk-tab-btn" data-desk-key="northamerica">
+                        <span class="mono-badge-sm"><i class="fa-solid fa-video" aria-hidden="true"></i></span>
+                        <span>
+                            <strong>North America NRI Live Studio</strong>
+                            <span>Synchronized EST &amp; PST Live Sankalpa + Prasadam</span>
+                        </span>
+                    </button>
+                    <button type="button" class="desk-tab-btn" data-desk-key="emea">
+                        <span class="mono-badge-sm"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+                        <span>
+                            <strong>UK, Europe &amp; Singapore Desk</strong>
+                            <span>Weekend Gurukul Match &amp; Hybrid Temple Streaming</span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="desk-detail-panel">
+                    <div>
+                        <h3 class="h3-md" id="deskTitle">India Heritage Hubs (18 Cities)</h3>
+                        <p id="deskSummary" style="margin-top:8px;">Direct in-person Acharya dispatch with sealed vacuum Samagri boxes arriving 24 hours before your Muhurat window.</p>
+                        <div class="desk-detail-meta">
+                            <div>
+                                <span>Primary Traditions</span>
+                                <strong id="deskTraditions">Yajurveda, Agama, Marathi &amp; Purohit</strong>
+                            </div>
+                            <div>
+                                <span>Arrival &amp; Dispatch SLA</span>
+                                <strong id="deskSla">Samagri arrives T-24 hrs; Priest T-30 mins</strong>
+                            </div>
+                            <div>
+                                <span>Execution Format</span>
+                                <strong id="deskSetup">In-Person Home, Mandap or Apartment</strong>
+                            </div>
+                            <div>
+                                <span>Active Panchang Zone</span>
+                                <strong id="deskTimezone">IST (UTC +05:30) Daily</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="dashboard.html?tab=book" class="btn btn-primary">Schedule Concierge Desk</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 12: TWO-CARD CONCIERGE DUO CTA ========== -->
+    <section class="section cta-duo-section" aria-label="Schedule Concierge">
+        <div class="container">
+            <div class="cta-duo-grid reveal">
+                <div class="cta-duo-main">
+                    <div class="cta-guild-kicker">Vedic Concierge Desk</div>
+                    <h2 class="h2-lg">Let Our Vedic Concierge Prepare Your Next Sacred Milestone</h2>
+                    <p>Access our Devotee Dashboard to pick your ritual, view complete Samagri lists, and manage family bookings effortlessly.</p>
+                    <div class="btn-group">
+                        <a href="dashboard.html" class="btn btn-primary btn-lg">Enter Devotee Dashboard</a>
+                        <a href="pricing.html" class="btn btn-secondary btn-lg">Explore Family Plans</a>
+                    </div>
+                </div>
+
+                <div class="cta-duo-visual">
+                    <div class="cta-duo-photo">
+                        <img src="assets/images/home2-cta-kalash.png" alt="Hammered brass Kalash illuminated by golden oil lamp and lotus blossoms">
+                    </div>
+                    <div class="cta-duo-footer">
+                        <div>
+                            <div class="cta-duo-status">
+                                <span class="cta-guild-dot" aria-hidden="true"></span>
+                                Global Concierge Active
+                            </div>
+                            <div class="cta-duo-meta-title">18 Cities • 22 NRI Countries</div>
+                            <div class="cta-duo-meta-sub">Samagri T-24 hrs • Dual-camera live Sankalpa</div>
+                        </div>
+                        <div class="cta-duo-icon" aria-hidden="true">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -399,6 +560,14 @@
 <script src="components.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    // Set sensible default date on quick finder
+    const dateInput = document.getElementById('quick-date');
+    if (dateInput) {
+        const d = new Date();
+        d.setDate(d.getDate() + 7);
+        dateInput.value = d.toISOString().split('T')[0];
+    }
+
     // Festival time filter
     const fTabs = document.querySelectorAll('[data-fest-filter]');
     const fCards = document.querySelectorAll('#festivalGrid article');

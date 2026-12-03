@@ -41,7 +41,27 @@
     </div>
 </header>
 
-<main class="fullscreen-content">
+<main class="fullscreen-content" id="comingSoonStage">
+    <div class="coming-bg-layer" aria-hidden="true">
+        <div class="coming-aura coming-aura-1"></div>
+        <div class="coming-aura coming-aura-2"></div>
+        <div class="coming-spotlight"></div>
+        <div class="coming-mandala-ring">
+            <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="300" cy="300" r="286" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 8"/>
+                <circle cx="300" cy="300" r="244" stroke="currentColor" stroke-width="1"/>
+                <circle cx="300" cy="300" r="184" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 6"/>
+                <circle cx="300" cy="300" r="120" stroke="currentColor" stroke-width="1"/>
+                <polygon points="300,32 532,434 68,434" stroke="currentColor" stroke-width="0.9"/>
+                <polygon points="300,568 532,166 68,166" stroke="currentColor" stroke-width="0.9"/>
+                <polygon points="300,82 489,409 111,409" stroke="currentColor" stroke-width="0.8"/>
+                <polygon points="300,518 489,191 111,191" stroke="currentColor" stroke-width="0.8"/>
+                <rect x="132" y="132" width="336" height="336" rx="18" stroke="currentColor" stroke-width="0.7" transform="rotate(45 300 300)"/>
+                <rect x="132" y="132" width="336" height="336" rx="18" stroke="currentColor" stroke-width="0.7"/>
+            </svg>
+        </div>
+        <canvas id="comingBgCanvas" class="coming-bg-canvas"></canvas>
+    </div>
     <div class="fullscreen-glow" aria-hidden="true"></div>
     <div class="fullscreen-box">
         <span class="section-eyebrow">

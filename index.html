@@ -20,64 +20,64 @@
 <div id="navbar-placeholder"></div>
 
 <main>
-    <!-- ========== SECTION 1: SACRED ARCH HERO + QUICK RITUAL FINDER ========== -->
-    <section class="h1-hero" aria-label="Hero">
+    <!-- ========== SECTION 1: INTERACTIVE 3D SANCTUARY ALTAR HERO ========== -->
+    <section class="h2-hero" id="h2Hero" data-mood="dawn" aria-label="Interactive 3D Concierge Hero">
+        <div class="h2-3d-backdrop" aria-hidden="true">
+            <img class="h2-3d-tex" src="assets/images/home2-hero-mandap.png" alt="Ornate royal temple mandap lit with oil lamps">
+            <div class="h2-3d-atmosphere"></div>
+            <div class="h2-3d-spotlight"></div>
+            <canvas id="h2Scene3D" class="h2-scene-canvas"></canvas>
+        </div>
+
         <div class="container">
-            <div class="h1-hero-grid">
-                <div class="h1-hero-copy">
-                    <div class="section-eyebrow">
-                        <i class="fa-solid fa-sun" aria-hidden="true"></i>
-                        Verified Vedic Acharyas &amp; Sealed Samagri
+            <div class="h2-3d-grid">
+                <!-- Left Editorial Control Column -->
+                <div class="h2-3d-copy h2-enter h2-delay-1">
+                    <div class="h2-cinema-eyebrow">
+                        <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+                        Interactive 3D Sanctuary Altar
                     </div>
-                    <h1>Sacred Rituals Performed With <span class="text-accent">Vedic Precision</span></h1>
+                    <h1>Private Temple Ceremonies &amp; <span class="h2-cinema-accent">Custom Vedic Yagnas</span></h1>
                     <p class="lead">
-                        Reserve Pathashala-certified priests matched to your regional tradition, language, and Shubh Muhurat — complete with pure temple-grade Samagri delivered to your doorstep.
+                        Designed for multi-priest Homas, ancestral Samskaras, seasonal festival worship, and global NRI families seeking authentic sanctuary rituals.
                     </p>
+
                     <div class="btn-group">
-                        <a href="services.html" class="btn btn-primary btn-lg">Explore Pooja Services</a>
-                        <a href="priests.html" class="btn btn-secondary btn-lg">Browse Vedic Priests</a>
+                        <a href="dashboard.html?tab=book" class="btn btn-primary btn-lg">Reserve Concierge Pooja</a>
+                        <a href="pricing.html" class="btn btn-on-dark-secondary btn-lg">Compare Dakshina Plans</a>
                     </div>
 
-                    <!-- Quick Ritual Finder -->
-                    <form class="h1-finder-bar" onsubmit="event.preventDefault(); window.location.href='dashboard.html?tab=book&ritual=' + encodeURIComponent(this.ritual.value) + '&date=' + encodeURIComponent(this.date.value);">
-                        <div class="finder-field">
-                            <label for="quick-ritual">Select Ritual</label>
-                            <select id="quick-ritual" name="ritual">
-                                <option value="Satyanarayan Katha">Satyanarayan Pooja</option>
-                                <option value="Griha Pravesh Pooja">Griha Pravesh</option>
-                                <option value="Ganapati Homa">Ganapati Homa</option>
-                                <option value="Rudrabhishek">Rudrabhishek</option>
-                                <option value="Navagraha Shanti">Navagraha Shanti</option>
-                            </select>
+                    <!-- Interactive 3D Lighting & Ceremony Switcher -->
+                    <div class="h2-3d-switcher" role="tablist" aria-label="3D Altar Ceremony Lighting">
+                        <button type="button" class="h2-3d-pill active" data-h2-orbit="dawn" role="tab" aria-selected="true">
+                            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                            <span>Dawn Arghya</span>
+                        </button>
+                        <button type="button" class="h2-3d-pill" data-h2-orbit="agni" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-fire" aria-hidden="true"></i>
+                            <span>Agni Yagna</span>
+                        </button>
+                        <button type="button" class="h2-3d-pill" data-h2-orbit="pradosh" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                            <span>Pradosh Deepam</span>
+                        </button>
+                    </div>
+
+                    <div class="h2-3d-readout" id="h2LivePreview" role="tabpanel">
+                        <div class="h2-readout-head">
+                            <span class="h2-dock-badge" id="h2PreviewBadge">
+                                <span class="h2-live-pulse" aria-hidden="true"></span>
+                                Dawn Arghya Sankalpa
+                            </span>
                         </div>
-                        <div class="finder-field">
-                            <label for="quick-date">Muhurat Date</label>
-                            <input type="date" id="quick-date" name="date" required>
-                        </div>
-                        <div class="finder-field">
-                            <label for="quick-tradition">Tradition</label>
-                            <select id="quick-tradition" name="tradition">
-                                <option>North Indian</option>
-                                <option>South Indian</option>
-                                <option>Marathi Vidhi</option>
-                                <option>Bengali Purohit</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Find Priest</button>
-                    </form>
+                        <h2 class="h3-md" id="h2PreviewTitle">Ekadashi Vishnu Archana &amp; Kalash Sthapana</h2>
+                        <p id="h2PreviewDesc">Synchronized to sunrise with Tulsi garlands, sealed Panchamrit kit &amp; Pathashala priests.</p>
+                    </div>
                 </div>
 
-                <div class="sacred-arch-wrap">
-                    <div class="sacred-arch-frame">
-                        <img src="assets/images/home1-hero-arch.png" alt="Sacred brass Kalash with fresh mango leaves and marigold garlands on wooden altar">
-                    </div>
-                    <div class="muhurat-ribbon">
-                        <div class="muhurat-ribbon-label">
-                            <span class="muhurat-dot"></span>
-                            <span>Today's Abhijit Muhurat</span>
-                        </div>
-                        <span class="muhurat-time">11:48 AM – 12:36 PM</span>
-                    </div>
+                <!-- Right Interactive 3D Viewport Target -->
+                <div class="h2-3d-viewport" id="h2StageHitbox" aria-label="Interactive 3D Brass Nilavilakku Temple Lamp and Prabhavali Sanctum Arch — drag to rotate">
+                    <div class="h2-3d-reticle" aria-hidden="true"></div>
                 </div>
             </div>
         </div>
@@ -162,7 +162,7 @@
                         <p>Threshold Kalash Sthapana, Vastu Purusha pacification, and Navagraha Homa to bless your newly built or rented residence.</p>
                         <div class="ritual-footer">
                             <span class="ritual-price">₹6,500</span>
-                            <a href="dashboard.html?tab=book&ritual=Griha%20Pravesh%20Pooja" class="btn btn-primary btn-sm">Book Ritual</a>
+                            <a href="dashboard.html?tab=book&ritual=Griha%20Pravesh%20Pooja" class="btn btn-secondary btn-sm">Book Ritual</a>
                         </div>
                     </div>
                 </article>
@@ -552,16 +552,147 @@
         </div>
     </section>
 
-    <!-- ========== SECTION 10: SACRED SANKALPA FLUSH CTA BANNER ========== -->
-    <section class="cta-banner-section" aria-label="Book Your Ritual">
-        <img class="cta-banner-bg" src="assets/images/home1-cta-banner.png" alt="" aria-hidden="true">
+    <!-- ========== SECTION 10: VEDIC MUHURAT & PANCHANG GLOSSARY ========== -->
+    <section class="section section-alt" aria-label="Panchang Timing Reference">
         <div class="container">
-            <div class="cta-banner-inner">
-                <h2 class="h2-lg">Ready to Reserve Your Auspicious Ceremony?</h2>
-                <p>Open your Devotee Dashboard to match with a Pathashala-verified priest, review your Samagri checklist, and confirm your Muhurat slot today.</p>
-                <div class="btn-group centered">
-                    <a href="dashboard.html" class="btn btn-primary btn-lg">Open Devotee Dashboard</a>
-                    <a href="contact.html" class="btn btn-on-dark-secondary btn-lg">Request Muhurat Call</a>
+            <div class="section-header">
+                <div class="section-eyebrow">Panchang Reference</div>
+                <h2 class="h2-lg">Understanding Auspicious Ritual Timings</h2>
+                <p>Every VedaSetu booking respects solar sunrise offsets for your exact city so ceremonies conclude cleanly inside positive planetary hours.</p>
+            </div>
+            <div class="muhurat-glossary-grid">
+                <article class="muhurat-ref-card reveal">
+                    <div class="muhurat-time-chip"><i class="fa-solid fa-sun" aria-hidden="true"></i> 04:36 AM – 05:24 AM</div>
+                    <h3>Brahma Muhurat</h3>
+                    <p>Tranquil pre-dawn hours naturally suited for Rudrabhishek, Maha Mrityunjaya Japam, and personal Sankalpa vows.</p>
+                </article>
+                <article class="muhurat-ref-card reveal">
+                    <div class="muhurat-time-chip"><i class="fa-solid fa-clock" aria-hidden="true"></i> 11:48 AM – 12:36 PM</div>
+                    <h3>Abhijit Muhurat</h3>
+                    <p>Solar midday window universally honored for Griha Pravesh housewarmings, Bhoomi Pooja, and office openings.</p>
+                </article>
+                <article class="muhurat-ref-card reveal">
+                    <div class="muhurat-time-chip"><i class="fa-solid fa-moon" aria-hidden="true"></i> 05:45 PM – 07:15 PM</div>
+                    <h3>Pradosh Kaal</h3>
+                    <p>Sacred twilight transition surrounding sunset, traditionally observed for Shiva Abhishekam and Deepa worship.</p>
+                </article>
+                <article class="muhurat-ref-card reveal">
+                    <div class="muhurat-time-chip"><i class="fa-solid fa-compass" aria-hidden="true"></i> Filtered Daily</div>
+                    <h3>Rahu Kaal Exclusion</h3>
+                    <p>Inauspicious 90-minute planetary windows calculated per city latitude are automatically blocked from start times.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 11: 30-MINUTE FAMILY PREP CHECKLIST ========== -->
+    <section class="section" aria-label="Home Preparation Checklist">
+        <div class="container">
+            <div class="prep-board-layout">
+                <div class="reveal">
+                    <div class="section-header left" style="margin-bottom:14px;">
+                        <div class="section-eyebrow">Home Readiness</div>
+                        <h2 class="h2-lg">30-Minute Family Prep Checklist</h2>
+                        <p>While your priest handles Sanskrit chanting and complete Vedic Samagri kits, setting aside these simple household items keeps your morning peaceful.</p>
+                    </div>
+                    <div class="prep-progress-card">
+                        <div class="prep-progress-head">
+                            <span>Household Readiness</span>
+                            <span id="prep-counter">0 / 6 items ready</span>
+                        </div>
+                        <div class="prep-bar-track">
+                            <div class="prep-bar-fill" id="prep-bar-fill"></div>
+                        </div>
+                        <p style="font-size:0.84rem;margin:0;"><i class="fa-solid fa-compass" aria-hidden="true"></i> Place the low wooden Chowki facing East or North whenever floor space allows.</p>
+                    </div>
+                </div>
+
+                <div class="prep-checklist reveal">
+                    <button type="button" class="prep-check-btn" aria-pressed="false">
+                        <span class="prep-check-box"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                        <span class="prep-check-copy">
+                            <strong>Clean Prayer Corner</strong>
+                            <span>Clear a 5x5 ft floor mat or wooden chowki space with fresh cloth spread.</span>
+                        </span>
+                    </button>
+                    <button type="button" class="prep-check-btn" aria-pressed="false">
+                        <span class="prep-check-box"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                        <span class="prep-check-copy">
+                            <strong>Seasonal Fruits &amp; Milk</strong>
+                            <span>Arrange 2 bananas, apples, or boiled milk bowl for fresh Naivedyam offering.</span>
+                        </span>
+                    </button>
+                    <button type="button" class="prep-check-btn" aria-pressed="false">
+                        <span class="prep-check-box"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                        <span class="prep-check-copy">
+                            <strong>Pure Drinking Water</strong>
+                            <span>Keep a filled copper or steel pitcher with two clean bowls for Achamaniyam.</span>
+                        </span>
+                    </button>
+                    <button type="button" class="prep-check-btn" aria-pressed="false">
+                        <span class="prep-check-box"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                        <span class="prep-check-copy">
+                            <strong>Family Gotra &amp; Nakshatra</strong>
+                            <span>Jot down full names and birth stars of participating family members for Sankalpa.</span>
+                        </span>
+                    </button>
+                    <button type="button" class="prep-check-btn" aria-pressed="false">
+                        <span class="prep-check-box"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                        <span class="prep-check-copy">
+                            <strong>Doorway &amp; Ventilation</strong>
+                            <span>Open a nearby balcony door or exhaust fan smoothly before small Havan lighting.</span>
+                        </span>
+                    </button>
+                    <button type="button" class="prep-check-btn" aria-pressed="false">
+                        <span class="prep-check-box"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                        <span class="prep-check-copy">
+                            <strong>Floor Asanas / Cushions</strong>
+                            <span>Place dry grass mats or cotton cushions cleanly for elders and the officiating priest.</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 12: SACRED SANKALPA SPLIT SHOWCASE CTA ========== -->
+    <section class="section section-alt cta-showcase-section" aria-label="Book Your Ritual">
+        <div class="container">
+            <div class="cta-showcase-card reveal">
+                <div class="cta-showcase-copy">
+                    <div class="cta-eyebrow">
+                        <i class="fa-solid fa-spa" aria-hidden="true"></i>
+                        Sankalpa &amp; Muhurat Desk
+                    </div>
+                    <h2 class="h2-lg">Ready to Reserve Your <span class="cta-title-accent">Auspicious Ceremony?</span></h2>
+                    <p>Open your Devotee Dashboard to match with a Pathashala-verified priest, review your Samagri checklist, and confirm your Muhurat slot today.</p>
+
+                    <div class="cta-trust-row">
+                        <span class="cta-trust-chip"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Pathashala Verified</span>
+                        <span class="cta-trust-chip"><i class="fa-solid fa-box" aria-hidden="true"></i> Sealed Samagri Kit</span>
+                        <span class="cta-trust-chip"><i class="fa-solid fa-clock" aria-hidden="true"></i> Free 48h Muhurat Shift</span>
+                    </div>
+
+                    <div class="btn-group">
+                        <a href="dashboard.html" class="btn btn-primary btn-lg">Open Devotee Dashboard</a>
+                        <a href="contact.html" class="btn btn-on-dark-secondary btn-lg">Request Muhurat Call</a>
+                    </div>
+                </div>
+
+                <div class="cta-showcase-media">
+                    <img src="assets/images/home1-hero-arch.png" alt="Sacred hammered brass Kalash with fresh mango leaves, marigold garland, lotus blossoms, and glowing brass diyas">
+                    <div class="cta-showcase-vignette" aria-hidden="true"></div>
+                    <div class="cta-muhurat-dock">
+                        <div class="cta-dock-status">
+                            <span class="h2-live-pulse" aria-hidden="true"></span>
+                            Shubh Muhurat Slots Open
+                        </div>
+                        <div class="cta-dock-title">Same-Day Panchang &amp; Priest Match</div>
+                        <div class="cta-dock-meta">
+                            <span><i class="fa-solid fa-users" aria-hidden="true"></i> 420+ Vedic Acharyas</span>
+                            <span><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9 Family Rating</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -570,6 +701,7 @@
 
 <div id="footer-placeholder"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="components.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -589,14 +721,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (target) target.classList.add('active');
         });
     });
-
-    // Set sensible default date on quick finder
-    const dateInput = document.getElementById('quick-date');
-    if (dateInput) {
-        const d = new Date();
-        d.setDate(d.getDate() + 7);
-        dateInput.value = d.toISOString().split('T')[0];
-    }
 });
 </script>
 </body>

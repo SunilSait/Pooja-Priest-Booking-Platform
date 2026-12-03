@@ -492,6 +492,1161 @@ function initCounters() {
     els.forEach(el => observer.observe(el));
 }
 
+/* ---- Supplemental Interactive Sections ---- */
+function initSupplementalSections() {
+    // 1. Home 1: 30-Min Prep Checklist
+    const prepBtns = document.querySelectorAll('.prep-check-btn');
+    const prepCounter = document.getElementById('prep-counter');
+    const prepFill = document.getElementById('prep-bar-fill');
+    if (prepBtns.length && prepCounter && prepFill) {
+        const updatePrep = () => {
+            const total = prepBtns.length;
+            const checked = document.querySelectorAll('.prep-check-btn.checked').length;
+            prepCounter.textContent = `${checked} / ${total} items ready`;
+            prepFill.style.width = `${Math.round((checked / total) * 100)}%`;
+        };
+        prepBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const on = btn.classList.toggle('checked');
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                updatePrep();
+            });
+        });
+        updatePrep();
+    }
+
+    // 2. Home 2: Regional Concierge Desk Switcher
+    const deskBtns = document.querySelectorAll('[data-desk-key]');
+    const deskTitle = document.getElementById('deskTitle');
+    const deskSummary = document.getElementById('deskSummary');
+    const deskTraditions = document.getElementById('deskTraditions');
+    const deskSla = document.getElementById('deskSla');
+    const deskSetup = document.getElementById('deskSetup');
+    const deskTimezone = document.getElementById('deskTimezone');
+    const deskData = {
+        india: {
+            title: 'India Heritage Hubs (18 Cities)',
+            summary: 'Direct in-person Acharya dispatch with sealed vacuum Samagri boxes arriving 24 hours before your Muhurat window.',
+            traditions: 'Yajurveda, Agama, Marathi & Purohit',
+            sla: 'Samagri arrives T-24 hrs; Priest T-30 mins',
+            setup: 'In-Person Home, Mandap or Apartment',
+            timezone: 'IST (UTC +05:30) Daily'
+        },
+        northamerica: {
+            title: 'North America NRI Live Studio',
+            summary: 'Synchronized Kashi and Chennai temple sanctuary broadcasts aligned cleanly with US Eastern & Pacific morning or evening slots.',
+            traditions: 'Sanskrit Sankalpa + English Explanation',
+            sla: '7-Day Express Temple Prasadam Dispatch',
+            setup: '4K Dual-Camera Zoom / YouTube Unlisted',
+            timezone: 'EST / PST Evening & Weekend Windows'
+        },
+        emea: {
+            title: 'UK, Europe & Singapore Desk',
+            summary: 'Partner temple sanctuaries and resident Gurukul priests matched to weekend morning Muhurat slots across London, Frankfurt, and Singapore.',
+            traditions: 'Smartha, Shukla Yajurveda & Tamil Vidhi',
+            sla: 'Real-Time Digital Sankalpa Receipt',
+            setup: 'Hybrid Resident Visit or Live Temple Link',
+            timezone: 'GMT / CET / SGT Local Panchang'
+        }
+    };
+    if (deskBtns.length && deskTitle) {
+        deskBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                deskBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const item = deskData[btn.dataset.deskKey];
+                if (!item) return;
+                deskTitle.textContent = item.title;
+                deskSummary.textContent = item.summary;
+                deskTraditions.textContent = item.traditions;
+                deskSla.textContent = item.sla;
+                deskSetup.textContent = item.setup;
+                deskTimezone.textContent = item.timezone;
+            });
+        });
+    }
+
+    // 3. Services: Occasion Matrix Switcher
+    const occTabs = document.querySelectorAll('[data-occasion-key]');
+    const occTitle = document.getElementById('occTitle');
+    const occDesc = document.getElementById('occDesc');
+    const occRituals = document.getElementById('occRituals');
+    const occDuration = document.getElementById('occDuration');
+    const occTithi = document.getElementById('occTithi');
+    const occCrew = document.getElementById('occCrew');
+    const occData = {
+        home: {
+            title: 'New Home, Vastu & Threshold Sanctification',
+            desc: 'Recommended before moving belongings or hosting guests so fire, Kalash Sthapana, and Ganapati blessings settle harmonious Vastu energy.',
+            rituals: 'Ganapati Homa + Vastu Shanti + Punyahavachanam',
+            duration: '3.5 – 4.0 Hours',
+            tithi: 'Shukla Paksha Morning Muhurat',
+            crew: '2 Pathashala Pandits + 28-Item Kit'
+        },
+        family: {
+            title: 'Childhood Samskaras & Milestone Naming',
+            desc: 'Gentle infant-friendly morning ceremonies performed with minimal smoke, honey-gold rituals, and calm bilingual narration for grandparents and children.',
+            rituals: 'Namakaran + Annaprashan + Ayushya Homam',
+            duration: '1.5 – 2.5 Hours',
+            tithi: 'Rohini, Ashwini or Pushya Nakshatra',
+            crew: '1 Senior Pandit + Clean Cradle Altar Kit'
+        },
+        peace: {
+            title: 'Graha Shanti, Recovery & Ancestral Harmony',
+            desc: 'Focused planetary pacification and healing Vedic chanting selected around individual Janma Nakshatra dates.',
+            rituals: 'Navagraha Shanti + Maha Mrityunjaya Japam',
+            duration: '3.0 – 4.5 Hours',
+            tithi: 'Ekadashi, Pradosh or Monday/Saturday',
+            crew: '2–3 Veda Parayana Scholars'
+        },
+        career: {
+            title: 'Venture Opening, Dharma Prosperity & Office Pooja',
+            desc: 'Punctual sunrise ceremonies tailored to office interiors, clinics, retail floors, and factory inaugurals with clean apartment-safe Kunds.',
+            rituals: 'Lakshmi Kubera Pooja + Ganapati + Ayudha Vidhi',
+            duration: '1.5 – 2.5 Hours',
+            tithi: 'Abhijit Midday or Thursday / Friday AM',
+            crew: '1–2 Pandits + Corporate Samagri Kit'
+        }
+    };
+    if (occTabs.length && occTitle) {
+        occTabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                occTabs.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const item = occData[btn.dataset.occasionKey];
+                if (!item) return;
+                occTitle.textContent = item.title;
+                occDesc.textContent = item.desc;
+                occRituals.textContent = item.rituals;
+                occDuration.textContent = item.duration;
+                occTithi.textContent = item.tithi;
+                occCrew.textContent = item.crew;
+            });
+        });
+    }
+
+    // 4. Contact: Prefill Consultation Template Helper
+    const prefillBtn = document.getElementById('prefillInquiryBtn');
+    const msgBox = document.getElementById('contact-msg');
+    if (prefillBtn && msgBox) {
+        prefillBtn.addEventListener('click', () => {
+            msgBox.value = 'City & Venue: [Bengaluru • Apartment]\nPrimary Gotra / Nakshatra: [e.g., Bharadwaja / Rohini]\nPreferred Window: [Next Shukla Paksha Morning]\nExpected Guests: [20 family members]';
+            msgBox.focus();
+            msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('Consultation template inserted into the inquiry form.');
+        });
+    }
+
+    // 5. Home 2: Real-Time 3D WebGL Sanctuary Altar (Three.js Carved Brass Prabhavali Arch, 5-Wick Nilavilakku Temple Lamp, Swinging Sanctuary Bells & Basalt Mirror Urli)
+    const h2Hero = document.getElementById('h2Hero');
+    const canvas3d = document.getElementById('h2Scene3D');
+    const hitbox3d = document.getElementById('h2StageHitbox');
+    const moodPills = document.querySelectorAll('.h2-3d-pill');
+    const previewCard = document.getElementById('h2LivePreview');
+    const previewBadge = document.getElementById('h2PreviewBadge');
+    const previewTitle = document.getElementById('h2PreviewTitle');
+    const previewDesc = document.getElementById('h2PreviewDesc');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
+    const moodConfigs = {
+        dawn: {
+            badge: '<span class="h2-live-pulse" aria-hidden="true"></span> Dawn Arghya Sankalpa',
+            title: 'Ekadashi Vishnu Archana & Kalash Sthapana',
+            desc: 'Synchronized to sunrise with Tulsi garlands, sealed Panchamrit kit & Pathashala priests.',
+            keyColor: 0xFFE2A8,
+            rimColor: 0xD97706,
+            flameScale: 1.0,
+            particleHex: 0xFBBF24
+        },
+        agni: {
+            badge: '<span class="h2-live-pulse" aria-hidden="true"></span> Agni Yagna Invocation',
+            title: 'Pre-Dawn Ganapati, Ayushya & Chandi Homam',
+            desc: '2–5 Veda scholars fueled by Gaushala A2 Bilona ghee in smokeless copper Kunds.',
+            keyColor: 0xFFAE70,
+            rimColor: 0xEF4444,
+            flameScale: 1.48,
+            particleHex: 0xFB923C
+        },
+        pradosh: {
+            badge: '<span class="h2-live-pulse" aria-hidden="true"></span> Pradosh Twilight Deepam',
+            title: 'Home Mandap & Global NRI Pradosh Sankalpa',
+            desc: 'In-person ceremonies across 18 cities plus live temple stream & express Prasad parcel.',
+            keyColor: 0xDDD6FE,
+            rimColor: 0x6366F1,
+            flameScale: 1.18,
+            particleHex: 0xFDE047
+        }
+    };
+
+    let currentMood = 'dawn';
+    let targetRotX = 0.12;
+    let targetRotY = -0.18;
+    let currentRotX = 0.12;
+    let currentRotY = -0.18;
+    let dragVelocityX = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let pointerNormX = 0;
+    let pointerNormY = 0;
+
+    function applyMoodUI(mood) {
+        if (!h2Hero || !moodConfigs[mood]) return;
+        currentMood = mood;
+        h2Hero.setAttribute('data-mood', mood);
+        const cfg = moodConfigs[mood];
+        moodPills.forEach(p => {
+            const on = p.dataset.h2Orbit === mood;
+            p.classList.toggle('active', on);
+            p.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (previewCard) {
+            previewCard.classList.add('is-swapping');
+            setTimeout(() => {
+                if (previewBadge) previewBadge.innerHTML = cfg.badge;
+                if (previewTitle) previewTitle.textContent = cfg.title;
+                if (previewDesc) previewDesc.textContent = cfg.desc;
+                previewCard.classList.remove('is-swapping');
+            }, 130);
+        }
+    }
+
+    if (moodPills.length) {
+        moodPills.forEach(btn => {
+            btn.addEventListener('click', () => applyMoodUI(btn.dataset.h2Orbit));
+        });
+    }
+
+    if (h2Hero && finePointer && !reducedMotion) {
+        h2Hero.addEventListener('mousemove', (e) => {
+            const hr = h2Hero.getBoundingClientRect();
+            const nx = (e.clientX - hr.left) / hr.width;
+            const ny = (e.clientY - hr.top) / hr.height;
+            h2Hero.style.setProperty('--hx', `${(nx * 100).toFixed(1)}%`);
+            h2Hero.style.setProperty('--hy', `${(ny * 100).toFixed(1)}%`);
+            pointerNormX = (nx - 0.5) * 2;
+            pointerNormY = (ny - 0.5) * 2;
+        });
+    }
+
+    if (hitbox3d && !reducedMotion) {
+        hitbox3d.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            hitbox3d.classList.add('is-dragging');
+            if (hitbox3d.setPointerCapture) hitbox3d.setPointerCapture(e.pointerId);
+        });
+        hitbox3d.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            dragVelocityX = Math.max(-0.08, Math.min(0.08, dx * 0.0035));
+            targetRotY += dx * 0.011;
+            targetRotX = Math.max(-0.30, Math.min(0.55, targetRotX + dy * 0.008));
+        });
+        const stopDrag = () => {
+            isDragging = false;
+            hitbox3d.classList.remove('is-dragging');
+        };
+        hitbox3d.addEventListener('pointerup', stopDrag);
+        hitbox3d.addEventListener('pointercancel', stopDrag);
+    }
+
+    function run2DFallback3D() {
+        if (!canvas3d || !canvas3d.getContext || !hitbox3d) return;
+        const ctx = canvas3d.getContext('2d');
+        let cw = 0;
+        let ch = 0;
+        const sync = () => {
+            const r = canvas3d.parentElement.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            cw = r.width;
+            ch = r.height;
+            canvas3d.width = Math.max(1, Math.floor(cw * dpr));
+            canvas3d.height = Math.max(1, Math.floor(ch * dpr));
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        sync();
+        window.addEventListener('resize', sync);
+        const pts = Array.from({ length: 40 }, (_, i) => ({
+            a: (i / 40) * Math.PI * 2,
+            r: 42 + (i % 3) * 26,
+            y: ((i % 5) - 2) * 20
+        }));
+        let angle = 0;
+        const draw = () => {
+            ctx.clearRect(0, 0, cw, ch);
+            const hb = hitbox3d.getBoundingClientRect();
+            const hr = h2Hero.getBoundingClientRect();
+            const ox = hb.left - hr.left + hb.width * 0.5;
+            const oy = hb.top - hr.top + hb.height * 0.44;
+            if (!reducedMotion && !isDragging) angle += 0.01;
+            const ry = angle + targetRotY;
+            for (const p of pts) {
+                const px = Math.cos(p.a + ry) * p.r;
+                const pz = Math.sin(p.a + ry) * p.r;
+                const scale = 300 / (300 + pz);
+                const sx = ox + px * scale;
+                const sy = oy + (p.y * Math.cos(targetRotX) - pz * 0.35 * Math.sin(targetRotX)) * scale;
+                ctx.fillStyle = `rgba(251, 191, 36, ${(0.22 + 0.45 * scale).toFixed(2)})`;
+                ctx.beginPath();
+                ctx.arc(sx, sy, Math.max(1.2, 2.6 * scale), 0, Math.PI * 2);
+                ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+    }
+
+    if (h2Hero && canvas3d && hitbox3d) {
+        let webglReady = false;
+        if (typeof THREE !== 'undefined') {
+            try {
+                const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, alpha: true, antialias: true, powerPreference: 'high-performance' });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.outputEncoding = THREE.sRGBEncoding;
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 1.08;
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+                camera.position.set(0, 0.85, 7.2);
+                camera.lookAt(0, 0.05, 0);
+
+                // Procedural Warm Temple Reflection Environment Map
+                const makeCanvas = (w, h) => {
+                    const c = document.createElement('canvas');
+                    c.width = w;
+                    c.height = h;
+                    return c;
+                };
+
+                const createTempleEnvTexture = () => {
+                    const c = makeCanvas(512, 256);
+                    const g = c.getContext('2d');
+                    const bg = g.createLinearGradient(0, 0, 0, 256);
+                    bg.addColorStop(0.0, '#1D0F0B');
+                    bg.addColorStop(0.32, '#3D2016');
+                    bg.addColorStop(0.58, '#170B08');
+                    bg.addColorStop(1.0, '#090403');
+                    g.fillStyle = bg;
+                    g.fillRect(0, 0, 512, 256);
+
+                    const spots = [
+                        { x: 112, y: 74, r: 68, c0: 'rgba(255, 228, 158, 0.94)', c1: 'rgba(217, 119, 6, 0.36)' },
+                        { x: 382, y: 80, r: 62, c0: 'rgba(254, 215, 130, 0.88)', c1: 'rgba(180, 83, 9, 0.32)' },
+                        { x: 256, y: 118, r: 84, c0: 'rgba(255, 200, 108, 0.50)', c1: 'rgba(124, 45, 18, 0.18)' },
+                        { x: 52, y: 152, r: 48, c0: 'rgba(251, 146, 60, 0.65)', c1: 'rgba(124, 45, 18, 0.12)' },
+                        { x: 460, y: 148, r: 48, c0: 'rgba(251, 146, 60, 0.65)', c1: 'rgba(124, 45, 18, 0.12)' }
+                    ];
+                    for (const sp of spots) {
+                        const rg = g.createRadialGradient(sp.x, sp.y, 2, sp.x, sp.y, sp.r);
+                        rg.addColorStop(0, sp.c0);
+                        rg.addColorStop(0.45, sp.c1);
+                        rg.addColorStop(1, 'rgba(0,0,0,0)');
+                        g.fillStyle = rg;
+                        g.beginPath();
+                        g.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+                        g.fill();
+                    }
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    tex.mapping = THREE.EquirectangularReflectionMapping;
+                    return tex;
+                };
+
+                const pmrem = new THREE.PMREMGenerator(renderer);
+                pmrem.compileEquirectangularShader();
+                const envSourceTex = createTempleEnvTexture();
+                const envRT = pmrem.fromEquirectangular(envSourceTex);
+                scene.environment = envRT.texture;
+                envSourceTex.dispose();
+                pmrem.dispose();
+
+                // Procedural Material & Sacred Geometry Textures
+                const createBrassTextures = () => {
+                    const bumpC = makeCanvas(256, 256);
+                    const roughC = makeCanvas(256, 256);
+                    const bg = bumpC.getContext('2d');
+                    const rg = roughC.getContext('2d');
+
+                    bg.fillStyle = '#808080';
+                    bg.fillRect(0, 0, 256, 256);
+                    rg.fillStyle = '#bcbcbc';
+                    rg.fillRect(0, 0, 256, 256);
+
+                    for (let y = 0; y < 256; y += 2) {
+                        const v = 120 + Math.floor(Math.sin(y * 0.72) * 11 + ((y * 17) % 10));
+                        bg.fillStyle = `rgb(${v},${v},${v})`;
+                        bg.fillRect(0, y, 256, 1);
+                        const rv = 158 + ((y * 11) % 34);
+                        rg.fillStyle = `rgb(${rv},${rv},${rv})`;
+                        rg.fillRect(0, y, 256, 1);
+                    }
+                    const bumpMap = new THREE.CanvasTexture(bumpC);
+                    bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+                    bumpMap.repeat.set(3, 1);
+
+                    const roughnessMap = new THREE.CanvasTexture(roughC);
+                    roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+                    roughnessMap.repeat.set(3, 1);
+                    return { bumpMap, roughnessMap };
+                };
+
+                const createBasaltTextures = () => {
+                    const colC = makeCanvas(512, 512);
+                    const bmpC = makeCanvas(512, 512);
+                    const cg = colC.getContext('2d');
+                    const bg = bmpC.getContext('2d');
+
+                    cg.fillStyle = '#181314';
+                    cg.fillRect(0, 0, 512, 512);
+                    bg.fillStyle = '#808080';
+                    bg.fillRect(0, 0, 512, 512);
+
+                    // Fine carved volcanic basalt & mineral grain speckles
+                    for (let i = 0; i < 3200; i++) {
+                        const x = (i * 79 + ((i * i) % 29)) % 512;
+                        const y = (i * 113) % 512;
+                        const s = 1 + (i % 3);
+                        const t = i % 4;
+                        cg.fillStyle = t === 0 ? 'rgba(54, 42, 44, 0.55)' : t === 1 ? 'rgba(10, 7, 8, 0.65)' : t === 2 ? 'rgba(84, 65, 58, 0.28)' : 'rgba(34, 26, 28, 0.5)';
+                        cg.fillRect(x, y, s, s);
+                        const bv = t === 0 || t === 2 ? 175 : t === 1 ? 65 : 130;
+                        bg.fillStyle = `rgba(${bv},${bv},${bv},0.48)`;
+                        bg.fillRect(x, y, s, s);
+                    }
+                    // Subtle carved concentric stone turning bands
+                    for (let y = 0; y < 512; y += 16) {
+                        cg.fillStyle = 'rgba(255, 224, 180, 0.025)';
+                        cg.fillRect(0, y, 512, 2);
+                    }
+                    const map = new THREE.CanvasTexture(colC);
+                    map.encoding = THREE.sRGBEncoding;
+                    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+                    map.repeat.set(2, 1);
+
+                    const bumpMap = new THREE.CanvasTexture(bmpC);
+                    bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+                    bumpMap.repeat.set(2, 1);
+                    return { map, bumpMap };
+                };
+
+                const createWaterRippleBump = () => {
+                    const c = makeCanvas(256, 256);
+                    const g = c.getContext('2d');
+                    g.fillStyle = '#808080';
+                    g.fillRect(0, 0, 256, 256);
+                    for (let r = 8; r < 126; r += 9) {
+                        const a = Math.max(0.05, 0.48 * (1 - r / 128));
+                        g.strokeStyle = `rgba(215, 215, 215, ${a.toFixed(2)})`;
+                        g.lineWidth = 2.5;
+                        g.beginPath();
+                        g.arc(128, 128, r, 0, Math.PI * 2);
+                        g.stroke();
+                    }
+                    const tex = new THREE.CanvasTexture(c);
+                    return tex;
+                };
+
+                const createRadialGlowTexture = (innerRGBA, midRGBA) => {
+                    const c = makeCanvas(128, 128);
+                    const g = c.getContext('2d');
+                    const rg = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+                    rg.addColorStop(0.0, innerRGBA);
+                    rg.addColorStop(0.32, midRGBA);
+                    rg.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+                    g.fillStyle = rg;
+                    g.fillRect(0, 0, 128, 128);
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                };
+
+                // Lighting Rig: Warm Sanctuary Rim, Directional Key & Elevated Chalice Flame Glow
+                const hemiLight = new THREE.HemisphereLight(0xFFF3D8, 0x3D1F18, 0.65);
+                scene.add(hemiLight);
+
+                const keyLight = new THREE.DirectionalLight(0xFFE2AD, 1.55);
+                keyLight.position.set(3.8, 5.2, 6.2);
+                scene.add(keyLight);
+
+                const rimLight = new THREE.PointLight(0xD97706, 2.1, 16);
+                rimLight.position.set(-4.2, 3.0, -2.8);
+                scene.add(rimLight);
+
+                const diyaGlowLight = new THREE.PointLight(0xFF9F1C, 2.2, 8.0);
+                diyaGlowLight.position.set(0, 0.35, 0.65);
+                scene.add(diyaGlowLight);
+
+                // PBR Architectural Materials
+                const brassTex = createBrassTextures();
+                const brassMat = new THREE.MeshStandardMaterial({
+                    color: 0xD69934,
+                    metalness: 0.92,
+                    roughness: 0.28,
+                    roughnessMap: brassTex.roughnessMap,
+                    bumpMap: brassTex.bumpMap,
+                    bumpScale: 0.011,
+                    envMapIntensity: 1.45
+                });
+                const antiqueBrassMat = new THREE.MeshStandardMaterial({
+                    color: 0xAA7524,
+                    metalness: 0.88,
+                    roughness: 0.32,
+                    bumpMap: brassTex.bumpMap,
+                    bumpScale: 0.010,
+                    envMapIntensity: 1.25
+                });
+                const basaltTex = createBasaltTextures();
+                const basaltMat = new THREE.MeshStandardMaterial({
+                    color: 0xFFFFFF,
+                    map: basaltTex.map,
+                    bumpMap: basaltTex.bumpMap,
+                    bumpScale: 0.018,
+                    metalness: 0.16,
+                    roughness: 0.46,
+                    envMapIntensity: 0.85
+                });
+                const mirrorWaterMat = new THREE.MeshStandardMaterial({
+                    color: 0x160C0E,
+                    bumpMap: createWaterRippleBump(),
+                    bumpScale: 0.005,
+                    metalness: 0.48,
+                    roughness: 0.07,
+                    envMapIntensity: 1.95
+                });
+                const lotusIvoryMat = new THREE.MeshStandardMaterial({
+                    color: 0xF8E4D0,
+                    metalness: 0.04,
+                    roughness: 0.38,
+                    envMapIntensity: 0.9
+                });
+                const lotusRoseMat = new THREE.MeshStandardMaterial({
+                    color: 0xC94A58,
+                    metalness: 0.04,
+                    roughness: 0.42,
+                    envMapIntensity: 0.8
+                });
+                const lotusGoldMat = new THREE.MeshStandardMaterial({
+                    color: 0xFBBF24,
+                    metalness: 0.82,
+                    roughness: 0.25
+                });
+                const gheeMat = new THREE.MeshStandardMaterial({
+                    color: 0x8A3E06,
+                    metalness: 0.10,
+                    roughness: 0.10,
+                    envMapIntensity: 1.45
+                });
+                const wickMat = new THREE.MeshStandardMaterial({
+                    color: 0x241711,
+                    roughness: 0.95
+                });
+
+                const altarGroup = new THREE.Group();
+                altarGroup.position.y = -0.22;
+                scene.add(altarGroup);
+
+                // 0. Soft Ambient Floor Pool melting pedestal seamlessly into hero darkness
+                const floorGlowTex = createRadialGlowTexture('rgba(217, 119, 6, 0.22)', 'rgba(80, 32, 16, 0.12)');
+                const floorGlowPlane = new THREE.Mesh(
+                    new THREE.PlaneGeometry(4.4, 4.4),
+                    new THREE.MeshBasicMaterial({ map: floorGlowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+                );
+                floorGlowPlane.rotation.x = -Math.PI / 2;
+                floorGlowPlane.position.y = -1.045;
+                altarGroup.add(floorGlowPlane);
+
+                // 1. Carved Black Basalt Pedestal & Concave Lotus Urli Mirror Basin
+                const basaltBase = new THREE.Mesh(new THREE.CylinderGeometry(1.36, 1.46, 0.11, 56), basaltMat);
+                basaltBase.position.y = -0.985;
+                altarGroup.add(basaltBase);
+
+                const baseBrassTrim = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.019, 14, 64), antiqueBrassMat);
+                baseBrassTrim.rotation.x = Math.PI / 2;
+                baseBrassTrim.position.y = -0.928;
+                altarGroup.add(baseBrassTrim);
+
+                const urliPts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(1.08, 0.0),
+                    new THREE.Vector2(1.22, 0.12),
+                    new THREE.Vector2(1.26, 0.21),
+                    new THREE.Vector2(1.18, 0.24),
+                    new THREE.Vector2(1.12, 0.18),
+                    new THREE.Vector2(0.0, 0.08)
+                ];
+                const urliMesh = new THREE.Mesh(new THREE.LatheGeometry(urliPts, 64), basaltMat);
+                urliMesh.position.y = -0.93;
+                altarGroup.add(urliMesh);
+
+                const urliRimTrim = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.016, 12, 64), brassMat);
+                urliRimTrim.rotation.x = Math.PI / 2;
+                urliRimTrim.position.y = -0.71;
+                altarGroup.add(urliRimTrim);
+
+                const waterMirror = new THREE.Mesh(new THREE.CylinderGeometry(1.13, 1.13, 0.014, 56), mirrorWaterMat);
+                waterMirror.position.y = -0.775;
+                altarGroup.add(waterMirror);
+
+                // Central Padma Peetha Island Pedestal inside Urli
+                const centerIsland = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.16, 40), basaltMat);
+                centerIsland.position.y = -0.77;
+                altarGroup.add(centerIsland);
+
+                const islandRing = new THREE.Mesh(new THREE.TorusGeometry(0.315, 0.015, 12, 48), brassMat);
+                islandRing.rotation.x = Math.PI / 2;
+                islandRing.position.y = -0.69;
+                altarGroup.add(islandRing);
+
+                // Sculpted Floating Temple Lotus Blossoms on Mirror Water
+                const petalGeo = new THREE.SphereGeometry(0.11, 14, 10);
+                petalGeo.scale(0.42, 1.0, 0.16);
+                petalGeo.translate(0, 0.09, 0);
+
+                const createLotusBloom = (x, z, rotY) => {
+                    const bloom = new THREE.Group();
+                    bloom.position.set(x, -0.766, z);
+                    bloom.rotation.y = rotY;
+                    for (let p = 0; p < 7; p++) {
+                        const a = (p / 7) * Math.PI * 2;
+                        const outerP = new THREE.Mesh(petalGeo, lotusRoseMat);
+                        outerP.rotation.order = 'YXZ';
+                        outerP.rotation.y = a;
+                        outerP.rotation.x = 1.05;
+                        bloom.add(outerP);
+                    }
+                    for (let p = 0; p < 5; p++) {
+                        const a = (p / 5) * Math.PI * 2 + 0.3;
+                        const innerP = new THREE.Mesh(petalGeo, lotusIvoryMat);
+                        innerP.scale.setScalar(0.76);
+                        innerP.rotation.order = 'YXZ';
+                        innerP.rotation.y = a;
+                        innerP.rotation.x = 0.62;
+                        bloom.add(innerP);
+                    }
+                    const seed = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), lotusGoldMat);
+                    seed.scale.set(1, 0.6, 1);
+                    seed.position.y = 0.025;
+                    bloom.add(seed);
+                    return bloom;
+                };
+                altarGroup.add(
+                    createLotusBloom(0.74, 0.46, 0.4),
+                    createLotusBloom(-0.76, 0.40, 1.9),
+                    createLotusBloom(0.06, -0.82, 3.1)
+                );
+
+                // 2. Soaring Fluted Brass Nilavilakku Standing Temple Oil Lamp
+                const lampPts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(0.30, 0.0),
+                    new THREE.Vector2(0.28, 0.05),
+                    new THREE.Vector2(0.16, 0.11),
+                    new THREE.Vector2(0.085, 0.17),
+                    new THREE.Vector2(0.078, 0.30),
+                    new THREE.Vector2(0.145, 0.35),
+                    new THREE.Vector2(0.072, 0.40),
+                    new THREE.Vector2(0.068, 0.54),
+                    new THREE.Vector2(0.158, 0.60),
+                    new THREE.Vector2(0.066, 0.66),
+                    new THREE.Vector2(0.070, 0.82),
+                    new THREE.Vector2(0.142, 0.88),
+                    new THREE.Vector2(0.22, 0.94),
+                    new THREE.Vector2(0.45, 1.00),
+                    new THREE.Vector2(0.49, 1.05),
+                    new THREE.Vector2(0.46, 1.08),
+                    new THREE.Vector2(0.41, 1.02),
+                    new THREE.Vector2(0.095, 0.97),
+                    new THREE.Vector2(0.062, 1.15),
+                    new THREE.Vector2(0.125, 1.32),
+                    new THREE.Vector2(0.055, 1.44),
+                    new THREE.Vector2(0.025, 1.54),
+                    new THREE.Vector2(0.0, 1.64)
+                ];
+                const nilavilakku = new THREE.Mesh(new THREE.LatheGeometry(lampPts, 64), brassMat);
+                nilavilakku.position.y = -0.69;
+                altarGroup.add(nilavilakku);
+
+                const gheePool = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.40, 0.014, 36), gheeMat);
+                gheePool.position.y = 0.325;
+                altarGroup.add(gheePool);
+
+                // 5 Panchamukhi Lamp Wicks & Organic Glowing Flames around Oil Chalice
+                const spoutGeo = new THREE.CylinderGeometry(0.042, 0.022, 0.11, 12);
+                const outerFlamePts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(0.036, 0.026),
+                    new THREE.Vector2(0.030, 0.078),
+                    new THREE.Vector2(0.011, 0.140),
+                    new THREE.Vector2(0.0, 0.168)
+                ];
+                const innerFlamePts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(0.019, 0.020),
+                    new THREE.Vector2(0.014, 0.064),
+                    new THREE.Vector2(0.0, 0.100)
+                ];
+                const outerFlameGeo = new THREE.LatheGeometry(outerFlamePts, 18);
+                const innerFlameGeo = new THREE.LatheGeometry(innerFlamePts, 14);
+                const outerFlameMat = new THREE.MeshBasicMaterial({ color: 0xFFA21A, transparent: true, opacity: 0.92 });
+                const innerFlameMat = new THREE.MeshBasicMaterial({ color: 0xFFF7D6 });
+                const flameGlowTex = createRadialGlowTexture('rgba(255, 224, 130, 0.88)', 'rgba(249, 115, 22, 0.36)');
+
+                const flames = [];
+                for (let d = 0; d < 5; d++) {
+                    const angle = (d / 5) * Math.PI * 2 + Math.PI * 0.1;
+                    const spoutGroup = new THREE.Group();
+                    spoutGroup.rotation.y = -angle;
+
+                    const spout = new THREE.Mesh(spoutGeo, brassMat);
+                    spout.position.set(0.455, 0.37, 0);
+                    spout.rotation.z = -0.58;
+                    spoutGroup.add(spout);
+
+                    const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.010, 0.048, 8), wickMat);
+                    wick.position.set(0.482, 0.388, 0);
+                    wick.rotation.z = -0.35;
+                    spoutGroup.add(wick);
+
+                    const flameGroup = new THREE.Group();
+                    flameGroup.position.set(0.492, 0.405, 0);
+                    const outerF = new THREE.Mesh(outerFlameGeo, outerFlameMat);
+                    const innerF = new THREE.Mesh(innerFlameGeo, innerFlameMat);
+                    innerF.position.y = 0.005;
+
+                    const glowSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                        map: flameGlowTex,
+                        color: 0xFBBF24,
+                        transparent: true,
+                        opacity: 0.82,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }));
+                    glowSprite.position.y = 0.075;
+                    glowSprite.scale.set(0.42, 0.42, 1);
+
+                    flameGroup.add(outerF, innerF, glowSprite);
+                    spoutGroup.add(flameGroup);
+                    altarGroup.add(spoutGroup);
+                    flames.push({ group: flameGroup, sprite: glowSprite, phase: d * 1.35 });
+                }
+
+                // 3. Carved Bronze Prabhavali Sacred Temple Arch & Crown Kalash Finial
+                const archZ = -0.18;
+                const pillarX = 1.26;
+                for (const side of [-1, 1]) {
+                    const px = side * pillarX;
+                    const pFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.135, 0.12, 24), antiqueBrassMat);
+                    pFoot.position.set(px, -0.87, archZ);
+                    altarGroup.add(pFoot);
+
+                    const pShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.068, 1.08, 24), brassMat);
+                    pShaft.position.set(px, -0.28, archZ);
+                    altarGroup.add(pShaft);
+
+                    const pKnop = new THREE.Mesh(new THREE.TorusGeometry(0.074, 0.018, 10, 24), brassMat);
+                    pKnop.rotation.x = Math.PI / 2;
+                    pKnop.position.set(px, -0.28, archZ);
+                    altarGroup.add(pKnop);
+
+                    const pCapital = new THREE.Mesh(new THREE.CylinderGeometry(0.102, 0.062, 0.10, 24), antiqueBrassMat);
+                    pCapital.position.set(px, 0.25, archZ);
+                    altarGroup.add(pCapital);
+                }
+
+                const outerArch = new THREE.Mesh(new THREE.TorusGeometry(pillarX, 0.048, 16, 80, Math.PI), brassMat);
+                outerArch.position.set(0, 0.26, archZ);
+                altarGroup.add(outerArch);
+
+                const innerArch = new THREE.Mesh(new THREE.TorusGeometry(pillarX - 0.12, 0.020, 12, 72, Math.PI), antiqueBrassMat);
+                innerArch.position.set(0, 0.26, archZ);
+                altarGroup.add(innerArch);
+
+                // Brass bracket joints uniting inner arch rail cleanly to left & right column capitals
+                for (const bSide of [-1, 1]) {
+                    const archBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.14, 12), antiqueBrassMat);
+                    archBridge.rotation.z = Math.PI / 2;
+                    archBridge.position.set(bSide * (pillarX - 0.06), 0.26, archZ);
+                    altarGroup.add(archBridge);
+
+                    const archJointStud = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), brassMat);
+                    archJointStud.position.set(bSide * (pillarX - 0.12), 0.26, archZ);
+                    altarGroup.add(archJointStud);
+                }
+
+                // Radial Flame Crenellations along Outer Prabhavali Arch Crest
+                const crestRayGeo = new THREE.ConeGeometry(0.036, 0.14, 12);
+                for (let c = 0; c <= 12; c++) {
+                    const ca = (c / 12) * Math.PI * 0.86 + Math.PI * 0.07;
+                    const prong = new THREE.Mesh(crestRayGeo, brassMat);
+                    prong.position.set(Math.cos(ca) * (pillarX + 0.07), 0.26 + Math.sin(ca) * (pillarX + 0.07), archZ);
+                    prong.rotation.z = ca - Math.PI / 2;
+                    altarGroup.add(prong);
+                }
+
+                // Arch Apex Kalash Temple Crest Finial
+                const crownPts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(0.11, 0.0),
+                    new THREE.Vector2(0.075, 0.05),
+                    new THREE.Vector2(0.105, 0.12),
+                    new THREE.Vector2(0.045, 0.18),
+                    new THREE.Vector2(0.0, 0.28)
+                ];
+                const crownFinial = new THREE.Mesh(new THREE.LatheGeometry(crownPts, 28), brassMat);
+                crownFinial.position.set(0, 0.26 + pillarX + 0.04, archZ);
+                altarGroup.add(crownFinial);
+
+                // 4. Two Swinging Brass Sanctuary Temple Bells (Ghanta) Suspended from Inner Arch
+                const bellPts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(0.024, 0.0),
+                    new THREE.Vector2(0.052, -0.045),
+                    new THREE.Vector2(0.066, -0.105),
+                    new THREE.Vector2(0.108, -0.185),
+                    new THREE.Vector2(0.114, -0.20),
+                    new THREE.Vector2(0.094, -0.195),
+                    new THREE.Vector2(0.052, -0.10),
+                    new THREE.Vector2(0.0, -0.04)
+                ];
+                const bellGeo = new THREE.LatheGeometry(bellPts, 32);
+                const bellPivots = [];
+                for (const bSide of [-1, 1]) {
+                    const bx = bSide * 0.72;
+                    const by = 0.26 + Math.sqrt(Math.pow(pillarX - 0.12, 2) - 0.72 * 0.72);
+                    const pivot = new THREE.Group();
+                    pivot.position.set(bx, by, archZ);
+
+                    const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.17, 8), antiqueBrassMat);
+                    chain.position.y = -0.085;
+                    const bellBody = new THREE.Mesh(bellGeo, brassMat);
+                    bellBody.position.y = -0.16;
+                    const clapper = new THREE.Mesh(new THREE.SphereGeometry(0.020, 12, 12), antiqueBrassMat);
+                    clapper.position.y = -0.355;
+
+                    pivot.add(chain, bellBody, clapper);
+                    altarGroup.add(pivot);
+                    bellPivots.push(pivot);
+                }
+
+                // 5. Soft Floating Golden Sanctum Embers
+                const emberTex = createRadialGlowTexture('rgba(255, 244, 196, 1.0)', 'rgba(251, 191, 36, 0.42)');
+                const sparkCount = 95;
+                const sparkPos = new Float32Array(sparkCount * 3);
+                const sparkVel = [];
+                for (let s = 0; s < sparkCount; s++) {
+                    sparkPos[s * 3] = (Math.random() - 0.5) * 9.5;
+                    sparkPos[s * 3 + 1] = (Math.random() - 0.5) * 4.4;
+                    sparkPos[s * 3 + 2] = (Math.random() - 0.5) * 3.8 - 0.5;
+                    sparkVel.push({
+                        vy: 0.003 + Math.random() * 0.006,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+                const sparkGeo = new THREE.BufferGeometry();
+                sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+                const sparkMat = new THREE.PointsMaterial({
+                    color: 0xFBBF24,
+                    map: emberTex,
+                    size: 0.095,
+                    transparent: true,
+                    opacity: 0.85,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                const sparkPoints = new THREE.Points(sparkGeo, sparkMat);
+                scene.add(sparkPoints);
+
+                // Responsive View Offset centering Architectural Sanctum over #h2StageHitbox
+                const syncViewport = () => {
+                    const hr = h2Hero.getBoundingClientRect();
+                    const hb = hitbox3d.getBoundingClientRect();
+                    const w = Math.max(1, hr.width);
+                    const h = Math.max(1, hr.height);
+                    renderer.setSize(w, h, false);
+                    camera.aspect = w / h;
+                    const cx = hb.left - hr.left + hb.width * 0.5;
+                    const cy = hb.top - hr.top + hb.height * 0.50;
+                    const offX = w * 0.5 - cx;
+                    const offY = h * 0.5 - cy;
+                    camera.setViewOffset(w, h, offX, offY, w, h);
+                    camera.updateProjectionMatrix();
+                    const altarScale = window.innerWidth <= 540 ? 0.72 : window.innerWidth <= 1024 ? 0.84 : 0.96;
+                    altarGroup.scale.setScalar(altarScale);
+                };
+                syncViewport();
+                window.addEventListener('resize', syncViewport);
+
+                let t = 0;
+                let bellAngle = 0;
+                let bellVel = 0;
+                const renderLoop = () => {
+                    t += 0.016;
+                    const cfg = moodConfigs[currentMood];
+
+                    // Smooth mood transitions on lights & embers
+                    keyLight.color.lerp(new THREE.Color(cfg.keyColor), 0.06);
+                    rimLight.color.lerp(new THREE.Color(cfg.rimColor), 0.06);
+                    sparkMat.color.lerp(new THREE.Color(cfg.particleHex), 0.06);
+
+                    const idleDrift = (!isDragging && !reducedMotion) ? Math.sin(t * 0.45) * 0.24 : 0;
+                    const parallaxX = pointerNormY * 0.06;
+                    const parallaxY = pointerNormX * 0.10;
+                    currentRotX += (targetRotX + parallaxX - currentRotX) * 0.08;
+                    currentRotY += (targetRotY + idleDrift + parallaxY - currentRotY) * 0.08;
+
+                    altarGroup.rotation.x = currentRotX;
+                    altarGroup.rotation.y = currentRotY;
+                    altarGroup.position.y = -0.24 + (reducedMotion ? 0 : Math.sin(t * 1.25) * 0.022);
+
+                    // Pendulum physics for Hanging Sanctuary Bells
+                    bellVel += (-bellAngle * 0.065 - bellVel * 0.045 - dragVelocityX * 0.45);
+                    bellAngle += bellVel;
+                    dragVelocityX *= 0.82;
+                    const breeze = reducedMotion ? 0 : Math.sin(t * 1.8) * 0.025;
+                    bellPivots.forEach((bp, idx) => {
+                        bp.rotation.z = bellAngle + breeze * (idx === 0 ? 1 : -1);
+                    });
+
+                    // Dynamic flickering 5-wick Nilavilakku flames
+                    const fTarget = cfg.flameScale;
+                    diyaGlowLight.intensity = 1.95 + Math.sin(t * 9.0) * 0.26 + (currentMood === 'agni' ? 0.75 : 0);
+                    for (const fl of flames) {
+                        const flicker = reducedMotion ? 1 : (0.9 + 0.16 * Math.sin(t * 10.5 + fl.phase));
+                        fl.group.scale.set(fTarget * 0.94, fTarget * flicker, fTarget * 0.94);
+                        fl.sprite.material.opacity = 0.72 + 0.16 * Math.sin(t * 12 + fl.phase);
+                    }
+
+                    // Floating sanctum embers
+                    if (!reducedMotion) {
+                        const arr = sparkGeo.attributes.position.array;
+                        const sMult = currentMood === 'agni' ? 1.65 : 1.0;
+                        for (let i = 0; i < sparkCount; i++) {
+                            arr[i * 3 + 1] += sparkVel[i].vy * sMult;
+                            arr[i * 3] += Math.sin(t * 1.4 + sparkVel[i].phase) * 0.002;
+                            if (arr[i * 3 + 1] > 2.4) {
+                                arr[i * 3 + 1] = -2.2;
+                                arr[i * 3] = (Math.random() - 0.5) * 9.5;
+                            }
+                        }
+                        sparkGeo.attributes.position.needsUpdate = true;
+                    }
+
+                    renderer.render(scene, camera);
+                    requestAnimationFrame(renderLoop);
+                };
+                requestAnimationFrame(renderLoop);
+                webglReady = true;
+            } catch (e) {
+                webglReady = false;
+            }
+        }
+        if (!webglReady) {
+            run2DFallback3D();
+        }
+    }
+}
+
+// 6. Home 2: 3-Slide Hero Content + Arch Image Auto-Carousel (5s per slide)
+function initHeroSlideshow() {
+    const hero = document.getElementById('h1HeroSlider');
+    if (!hero) return;
+
+    const copyWrap = document.getElementById('h1HeroSlideCopy');
+    const eyebrowEl = document.getElementById('h1SlideEyebrow');
+    const titleEl = document.getElementById('h1SlideTitle');
+    const descEl = document.getElementById('h1SlideDesc');
+    const ribbonLabelEl = document.getElementById('h1RibbonLabel');
+    const ribbonTimeEl = document.getElementById('h1RibbonTime');
+    const dots = hero.querySelectorAll('[data-h1-slide]');
+    const archImages = hero.querySelectorAll('[data-arch-slide]');
+
+    const slides = [
+        {
+            icon: 'fa-sun',
+            eyebrow: 'Verified Vedic Acharyas & Sealed Samagri',
+            title: 'Sacred Rituals Performed With <span class="text-accent">Vedic Precision</span>',
+            desc: 'Reserve Pathashala-certified priests matched to your regional tradition, language, and Shubh Muhurat — complete with pure temple-grade Samagri delivered to your doorstep.',
+            ribbonLabel: "Today's Abhijit Muhurat",
+            ribbonTime: '11:48 AM – 12:36 PM'
+        },
+        {
+            icon: 'fa-users',
+            eyebrow: '420+ Pathashala Certified Scholars',
+            title: 'Experienced Priests Matched to Your <span class="text-accent">Lineage &amp; Tradition</span>',
+            desc: 'Every VedaSetu Acharya is vetted across Rig, Yajur, and Sama Veda shakhas for punctual Sankalpa, authentic mantra intonation, and guided home ceremonies.',
+            ribbonLabel: 'Next Acharya Window',
+            ribbonTime: '06:00 AM – 09:30 AM'
+        },
+        {
+            icon: 'fa-box',
+            eyebrow: 'Zero-Haggle Sealed Samagri Kits',
+            title: 'Temple-Grade Samagri Delivered <span class="text-accent">Fresh &amp; Sealed</span>',
+            desc: 'Skip last-minute bazaar errands with curated Gaushala Bilona ghee, pure sandalwood, Bhimseni camphor, and brass ritual items pre-packed cleanly for your pooja.',
+            ribbonLabel: 'Samagri Purity Standard',
+            ribbonTime: '100% Pure & Sealed'
+        }
+    ];
+
+    let activeIdx = 0;
+    let swapTimer = null;
+    let autoInterval = null;
+
+    function restartProgressDot(idx) {
+        dots.forEach((dot, i) => {
+            dot.classList.remove('active');
+            dot.setAttribute('aria-selected', 'false');
+            if (i === idx) {
+                void dot.offsetWidth;
+                dot.classList.add('active');
+                dot.setAttribute('aria-selected', 'true');
+            }
+        });
+    }
+
+    function applySlide(idx) {
+        const nextIdx = (idx + slides.length) % slides.length;
+        const s = slides[nextIdx];
+        activeIdx = nextIdx;
+
+        archImages.forEach(img => {
+            img.classList.toggle('is-active', parseInt(img.dataset.archSlide, 10) === nextIdx);
+        });
+        restartProgressDot(nextIdx);
+
+        if (swapTimer) clearTimeout(swapTimer);
+        if (copyWrap) copyWrap.classList.add('is-swapping');
+
+        swapTimer = setTimeout(() => {
+            if (eyebrowEl) {
+                eyebrowEl.innerHTML = `<i class="fa-solid ${s.icon}" aria-hidden="true"></i> <span>${s.eyebrow}</span>`;
+            }
+            if (titleEl) titleEl.innerHTML = s.title;
+            if (descEl) descEl.textContent = s.desc;
+            if (ribbonLabelEl) ribbonLabelEl.textContent = s.ribbonLabel;
+            if (ribbonTimeEl) ribbonTimeEl.textContent = s.ribbonTime;
+            if (copyWrap) copyWrap.classList.remove('is-swapping');
+        }, 210);
+    }
+
+    function startAutoRotate() {
+        if (autoInterval) clearInterval(autoInterval);
+        autoInterval = setInterval(() => {
+            applySlide(activeIdx + 1);
+        }, 5000);
+    }
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const idx = parseInt(dot.dataset.h1Slide, 10);
+            if (idx === activeIdx) return;
+            applySlide(idx);
+            startAutoRotate();
+        });
+    });
+
+    startAutoRotate();
+}
+
+// 7. Coming Soon Page Animated Sacred Ember & Interactive Spotlight Background
+function initComingSoonBg() {
+    const stage = document.getElementById('comingSoonStage');
+    const canvas = document.getElementById('comingBgCanvas');
+    if (!stage || !canvas || !canvas.getContext) return;
+
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let mouseOffsetX = 0;
+    let mouseOffsetY = 0;
+
+    function resize() {
+        const rect = stage.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(1, rect.width);
+        h = Math.max(1, rect.height);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    if (fine && !reduced) {
+        stage.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / w;
+            const ny = (e.clientY - rect.top) / h;
+            stage.style.setProperty('--cx', `${(nx * 100).toFixed(1)}%`);
+            stage.style.setProperty('--cy', `${(ny * 100).toFixed(1)}%`);
+            mouseOffsetX = (nx - 0.5) * 18;
+            mouseOffsetY = (ny - 0.5) * 12;
+        });
+    }
+
+    const particles = Array.from({ length: 58 }, (_, idx) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1.4 + (idx % 4) * 0.85,
+        vy: 0.00022 + Math.random() * 0.00045,
+        swayAmp: 0.00025 + Math.random() * 0.0003,
+        phase: Math.random() * Math.PI * 2,
+        warmGold: idx % 3 !== 0,
+        alpha: 0.25 + (idx % 5) * 0.11
+    }));
+
+    let tick = 0;
+    function drawFrame() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains('dark');
+        tick += 0.018;
+
+        for (const p of particles) {
+            if (!reduced) {
+                p.y -= p.vy;
+                p.x += Math.sin(tick + p.phase) * p.swayAmp;
+                if (p.y < -0.05) {
+                    p.y = 1.05;
+                    p.x = Math.random();
+                }
+            }
+            const px = p.x * w + mouseOffsetX * (p.r * 0.4);
+            const py = p.y * h + mouseOffsetY * (p.r * 0.4);
+            const pulse = 0.72 + 0.28 * Math.sin(tick * 1.8 + p.phase);
+            const a = p.alpha * pulse * (isDark ? 1.0 : 0.65);
+
+            const colorRGB = p.warmGold
+                ? (isDark ? '251, 191, 36' : '180, 83, 9')
+                : (isDark ? '248, 113, 113' : '122, 28, 36');
+
+            const rg = ctx.createRadialGradient(px, py, 0, px, py, p.r * 3.4);
+            rg.addColorStop(0, `rgba(${colorRGB}, ${(a * 0.95).toFixed(2)})`);
+            rg.addColorStop(0.4, `rgba(${colorRGB}, ${(a * 0.38).toFixed(2)})`);
+            rg.addColorStop(1, `rgba(${colorRGB}, 0)`);
+
+            ctx.fillStyle = rg;
+            ctx.beginPath();
+            ctx.arc(px, py, p.r * 3.4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        if (!reduced) {
+            requestAnimationFrame(drawFrame);
+        }
+    }
+    drawFrame();
+}
+
 /* ---- Global Exports ---- */
 window.toggleTheme = toggleDark;
 window.toggleDark = toggleDark;
@@ -520,4 +1675,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initFAQ();
     initScrollReveal();
     initCounters();
+    initSupplementalSections();
+    initHeroSlideshow();
+    initComingSoonBg();
 });
