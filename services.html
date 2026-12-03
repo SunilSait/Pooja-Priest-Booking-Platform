@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pooja Services | VedaSetu — Sacred Ritual Catalog</title>
+    <meta name="description" content="Explore Griha Pravesh, Satyanarayan Katha, Ganapati Homam, Navagraha Shanti, Rudrabhishek, and Namakaran pooja services with sealed Samagri.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function(){try{if(localStorage.getItem('vs-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('vs-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();
+    </script>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<main>
+    <!-- SECTION 1: HERO BANNER -->
+    <section class="page-banner" aria-label="Services Hero">
+        <img class="page-banner-img" src="assets/images/services-hero.png" alt="Sacred brass altar items and fresh flowers for pooja services">
+        <div class="page-banner-overlay"></div>
+        <div class="container">
+            <div class="page-banner-inner">
+                <nav class="breadcrumb-row" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Pooja Services</span>
+                </nav>
+                <h1>Authentic Vedic Pooja &amp; Homa Services</h1>
+                <p>Select your home, office, or virtual ritual — complete with verified priest assignment, sealed Samagri, and auspicious Muhurat scheduling.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE SERVICE CATALOG -->
+    <section class="section" aria-label="Ritual Catalog">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Ritual Directory</div>
+                <h2 class="h2-lg">Browse Ceremonies by Occasion</h2>
+                <p>Filter sacred ceremonies below and click Book Now to confirm your date and preferred priest in the Devotee Dashboard.</p>
+            </div>
+
+            <div class="samagri-tabs" role="tablist" aria-label="Filter rituals by category">
+                <button type="button" class="tab-pill active" data-service-filter="all">All Rituals</button>
+                <button type="button" class="tab-pill" data-service-filter="home">Home &amp; Vastu</button>
+                <button type="button" class="tab-pill" data-service-filter="homa">Homa &amp; Shanti</button>
+                <button type="button" class="tab-pill" data-service-filter="samskara">Family Samskaras</button>
+            </div>
+
+            <div class="grid-3" id="servicesCatalog">
+                <article class="ritual-card reveal" data-cat="home">
+                    <div class="ritual-media">
+                        <img src="assets/images/services-ritual-1.png" alt="Griha Pravesh Vastu ritual">
+                        <span class="ritual-tag">Home &amp; Vastu</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>3.5 Hours</span><span>2 Pandits + Kit</span></div>
+                        <h3>Sampoorna Griha Pravesh</h3>
+                        <p>Dwarapuja, Gau Pooja Sankalpa, Vastu Mandala Sthapana, and Ganapati Homa for new homes.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹6,500</span>
+                            <a href="dashboard.html?tab=book&ritual=Griha%20Pravesh%20Pooja" class="btn btn-primary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal" data-cat="homa">
+                    <div class="ritual-media">
+                        <img src="assets/images/services-ritual-2.png" alt="Sudarshana Narasimha Homam fire">
+                        <span class="ritual-tag">Homa &amp; Shanti</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>3 Hours</span><span>2 Pandits + Kit</span></div>
+                        <h3>Sudarshana Homam</h3>
+                        <p>Protective Vedic fire offering invoking Lord Sudarshana for clarity, courage, and negativity removal.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹5,800</span>
+                            <a href="dashboard.html?tab=book&ritual=Ganapati%20Homa" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal" data-cat="samskara">
+                    <div class="ritual-media">
+                        <img src="assets/images/services-ritual-3.png" alt="Namakaran baby naming ceremony">
+                        <span class="ritual-tag">Family Samskara</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>2 Hours</span><span>1 Pandit + Kit</span></div>
+                        <h3>Namakaran &amp; Annaprashan</h3>
+                        <p>Auspicious infant naming Samskara or first solid-grain blessing performed with gentle family chants.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹3,400</span>
+                            <a href="dashboard.html?tab=book&ritual=Satyanarayan%20Katha" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal" data-cat="home">
+                    <div class="ritual-media">
+                        <img src="assets/images/services-ritual-4.png" alt="Satyanarayan Katha home altar">
+                        <span class="ritual-tag">Home &amp; Gratitude</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>2.5 Hours</span><span>1 Pandit + Kit</span></div>
+                        <h3>Satyanarayan Maha Pooja</h3>
+                        <p>Complete five-chapter Katha with Kalash Sthapana, Navagraha archana, and Prasad sanctification.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹3,100</span>
+                            <a href="dashboard.html?tab=book&ritual=Satyanarayan%20Katha" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal" data-cat="homa">
+                    <div class="ritual-media">
+                        <img src="assets/images/services-ritual-5.png" alt="Maha Mrityunjaya Japam ceremony">
+                        <span class="ritual-tag">Healing &amp; Health</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>4 Hours</span><span>3 Pandits + Kit</span></div>
+                        <h3>Maha Mrityunjaya Homam</h3>
+                        <p>Dedicated longevity and healing prayer with 1,008 Tryambakam recitations and Til-Ghee Ahuti.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹7,200</span>
+                            <a href="dashboard.html?tab=book&ritual=Rudrabhishek" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal" data-cat="samskara">
+                    <div class="ritual-media">
+                        <img src="assets/images/services-ritual-6.png" alt="Vahan New Vehicle Pooja garland ritual">
+                        <span class="ritual-tag">Milestones</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>1 Hour</span><span>1 Pandit + Kit</span></div>
+                        <h3>Vahan &amp; Bhoomi Pooja</h3>
+                        <p>Blessing ceremony for new vehicles or foundation-stone laying (Bhoomi Pujan) at construction sites.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹2,400</span>
+                            <a href="dashboard.html?tab=book&ritual=Ganapati%20Homa" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: SEALED SAMAGRI PREPARATION SPLIT -->
+    <section class="section section-alt" aria-label="Samagri Preparation">
+        <div class="container">
+            <div class="split-grid">
+                <div class="samagri-visual reveal">
+                    <img src="assets/images/services-samagri-spread.png" alt="Organized sealed Samagri ingredients spread for rituals" style="aspect-ratio:4/3;">
+                </div>
+                <div>
+                    <div class="section-header left" style="margin-bottom:18px;">
+                        <div class="section-eyebrow">Zero Errands</div>
+                        <h2 class="h2-lg">Complete Altar &amp; Samagri Fulfillment</h2>
+                        <p>Every booked ritual unlocks an interactive Samagri Checklist inside your Devotee Dashboard, separating items VedaSetu dispatches from fresh flowers or fruits.</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="dashboard.html?tab=samagri" class="btn btn-primary">Preview Samagri Lists</a>
+                        <a href="pricing.html" class="btn btn-secondary">See Package Pricing</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: IN-PERSON VS VIRTUAL E-POOJA COMPARISON -->
+    <section class="section" aria-label="Service Formats">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Flexible Formats</div>
+                <h2 class="h2-lg">Home Visit vs. Live Virtual E-Pooja</h2>
+                <p>Compare our two ceremony modes designed for local households and global families alike.</p>
+            </div>
+
+            <div class="table-wrap reveal">
+                <table class="clean-table">
+                    <thead>
+                        <tr>
+                            <th>Ceremony Feature</th>
+                            <th>In-Person Home / Office Visit</th>
+                            <th>Live HD Virtual E-Pooja</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Vedic Priest Presence</strong></td>
+                            <td>Arrives 20 min before Muhurat at your home</td>
+                            <td>Conducted live from sacred Kashi/Chennai Sanctum</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Family Sankalpa Recitation</strong></td>
+                            <td>Direct Gotra &amp; Nakshatra recitation in person</td>
+                            <td>Interactive live audio/video Sankalpa for all members</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Samagri &amp; Sacred Items</strong></td>
+                            <td>Sealed box delivered 24 hours before pooja</td>
+                            <td>All Homa &amp; Abhishekam materials arranged at altar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Blessed Prasadam</strong></td>
+                            <td>Handed directly upon Purnahuti &amp; Aarti</td>
+                            <td>Couriered globally in sealed brass/food-grade pack</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: MUHURAT & KUNDALI ALIGNMENT -->
+    <section class="section section-alt" aria-label="Muhurat Consultation">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Panchang Precision</div>
+                <h2 class="h2-lg">Three Steps to Your Ideal Muhurat</h2>
+            </div>
+
+            <div class="grid-3 odd-3">
+                <div class="step-card reveal">
+                    <div class="step-badge">01</div>
+                    <h3>Share Birth Nakshatra</h3>
+                    <p>Enter the primary devotee's Janma Nakshatra or preferred month inside your booking request.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-badge">02</div>
+                    <h3>Cross-Check Rahu Kalam</h3>
+                    <p>Our scholars verify Shukla Paksha Tithi, Hora, and avoid inauspicious Rahu or Yamagandam windows.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-badge">03</div>
+                    <h3>Lock Priest &amp; Calendar</h3>
+                    <p>Receive instant calendar invites and SMS preparation reminders 48 hours ahead of your ritual.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CORPORATE & OFFICE FESTIVE POOJAS -->
+    <section class="section" aria-label="Office Ceremonies">
+        <div class="container">
+            <div class="split-grid">
+                <div>
+                    <div class="section-header left" style="margin-bottom:18px;">
+                        <div class="section-eyebrow">Workplace Sanctity</div>
+                        <h2 class="h2-lg">Office Opening, Ayudha Pooja &amp; Diwali Lakshmi Homa</h2>
+                        <p>Schedule punctual morning rituals for startups, factories, clinics, and retail openings with bilingual explanation for your team and GST invoicing inside your account.</p>
+                    </div>
+                    <a href="contact.html" class="btn btn-primary">Request Corporate Pooja Quote</a>
+                </div>
+                <div class="samagri-visual reveal">
+                    <img src="assets/images/services-corporate-pooja.png" alt="Modern office lobby decorated with marigold garlands for Lakshmi Pooja" style="aspect-ratio:4/3;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: FLUSH CTA BANNER -->
+    <section class="cta-banner-section" aria-label="Book Ritual Now">
+        <img class="cta-banner-bg" src="assets/images/services-cta.png" alt="" aria-hidden="true">
+        <div class="container">
+            <div class="cta-banner-inner">
+                <h2 class="h2-lg">Reserve Your Ritual Date &amp; Preferred Priest Today</h2>
+                <p>Log into the Devotee Dashboard to pick your exact Muhurat window, view Samagri lists, and track your booking.</p>
+                <div class="btn-group centered">
+                    <a href="dashboard.html?tab=book" class="btn btn-primary btn-lg">Book in Dashboard</a>
+                    <a href="priests.html" class="btn btn-on-dark-secondary btn-lg">View Priests Directory</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('[data-service-filter]');
+    const cards = document.querySelectorAll('#servicesCatalog article');
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const f = btn.dataset.serviceFilter;
+            cards.forEach(card => {
+                card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &amp; Muhurat Desk | VedaSetu</title>
+    <meta name="description" content="Contact VedaSetu for Muhurat consultation, priest matching, corporate poojas, and Samagri queries.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function(){try{if(localStorage.getItem('vs-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('vs-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();
+    </script>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<main>
+    <!-- SECTION 1: HERO BANNER -->
+    <section class="page-banner" aria-label="Contact Hero">
+        <img class="page-banner-img" src="assets/images/contact-hero.png" alt="Serene temple courtyard consultation desk">
+        <div class="page-banner-overlay"></div>
+        <div class="container">
+            <div class="page-banner-inner">
+                <nav class="breadcrumb-row" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Contact</span>
+                </nav>
+                <h1>Contact Our Panchang &amp; Devotee Desk</h1>
+                <p>Reach out for free Muhurat confirmation, regional priest requests, multi-day Samskaras, or Samagri delivery support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: CONTACT INFO + INQUIRY FORM GRID -->
+    <section class="section" aria-label="Contact Form">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-card reveal">
+                    <h2 class="h3-md">Get In Touch</h2>
+                    <p style="font-size:0.875rem;margin-top:6px;">Our Acharya coordination desk responds daily between 05:30 AM and 09:30 PM IST.</p>
+
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size:0.95rem;">Central Sanctum &amp; Samagri Hub</h4>
+                                <p style="font-size:0.85rem;">42 Temple Avenue, Malleswaram, Bengaluru 560003</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size:0.95rem;">Devotee Helpline</h4>
+                                <p style="font-size:0.85rem;">+91 80 4123 9800 (Toll-Free) • +91 98450 22190</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size:0.95rem;">Email Support</h4>
+                                <p style="font-size:0.85rem;">sankalpa@vedasetu.org • acharya@vedasetu.org</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-photo-box">
+                        <img src="assets/images/contact-support-desk.png" alt="VedaSetu Acharya support coordinator preparing Panchang consultation">
+                    </div>
+                </div>
+
+                <div class="contact-card reveal">
+                    <h2 class="h3-md" style="margin-bottom:18px;">Send a Muhurat or Ritual Inquiry</h2>
+                    <form onsubmit="event.preventDefault(); showToast('Namaste! Your inquiry has been received. An Acharya coordinator will call within 2 hours.'); this.reset();">
+                        <div class="form-group">
+                            <label class="form-label" for="contact-name">Devotee Full Name</label>
+                            <input type="text" id="contact-name" class="form-input" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" class="form-input" placeholder="devotee@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-phone">Phone Number</label>
+                            <input type="tel" id="contact-phone" class="form-input" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-ritual">Ritual or Inquiry Type</label>
+                            <select id="contact-ritual" class="form-input">
+                                <option>Griha Pravesh &amp; Vastu Pooja</option>
+                                <option>Satyanarayan Vrat Katha</option>
+                                <option>Maha Ganapati / Navagraha Homam</option>
+                                <option>Muhurat Consultation (Free)</option>
+                                <option>Corporate / Temple Event</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-msg">Ceremony Date, City &amp; Notes</label>
+                            <textarea id="contact-msg" class="form-input" rows="4" placeholder="Share preferred dates, language tradition, or Nakshatra notes..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-full">Send Consultation Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: LIVE INTERACTIVE SANCTUM MAP -->
+    <section class="section section-alt" aria-label="Sanctum Location Map">
+        <div class="container">
+            <div class="map-frame-box reveal">
+                <iframe
+                    src="https://maps.google.com/maps?q=Malleswaram,Bengaluru,India&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="400"
+                    style="border:0;display:block;"
+                    allowfullscreen=""
+                   
+                    title="VedaSetu Central Hub Map">
+                </iframe>
+                <div class="map-floating-card">
+                    <div class="section-eyebrow" style="margin-bottom:8px;">Open 05:30 AM – 09:30 PM</div>
+                    <h4 style="margin-bottom:4px;">VedaSetu Malleswaram Hub</h4>
+                    <p style="font-size:0.84rem;margin-bottom:12px;">Samagri inspection counter &amp; walk-in Muhurat consultation desk.</p>
+                    <a href="dashboard.html?tab=book" class="btn btn-primary btn-sm w-full">Schedule In-Person Visit</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: REGIONAL DESKS (3 CENTERED CARDS) -->
+    <section class="section" aria-label="Regional Service Desks">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Regional Hubs</div>
+                <h2 class="h2-lg">Dedicated Zone Coordination</h2>
+            </div>
+
+            <div class="grid-3 odd-3">
+                <div class="step-card reveal">
+                    <h3>South Zone Desk</h3>
+                    <p style="margin:8px 0;">Bengaluru, Chennai, Hyderabad &amp; Kochi — Smartha, Iyer, Iyengar &amp; Telugu Vidhi.</p>
+                    <span class="link-primary">+91 80 4123 9801</span>
+                </div>
+                <div class="step-card reveal">
+                    <h3>North &amp; West Desk</h3>
+                    <p style="margin:8px 0;">Delhi NCR, Mumbai, Pune &amp; Ahmedabad — Shukla Yajurveda &amp; Panchang Vidhi.</p>
+                    <span class="link-primary">+91 22 6120 4412</span>
+                </div>
+                <div class="step-card reveal">
+                    <h3>Global NRI E-Pooja Desk</h3>
+                    <p style="margin:8px 0;">USA, UK, Singapore &amp; UAE — Live HD Sankalpa &amp; International Prasad Courier.</p>
+                    <span class="link-primary">nri@vedasetu.org</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: CONSULTATION STEPS -->
+    <section class="section section-alt" aria-label="Consultation Process">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Free Muhurat Guidance</div>
+                <h2 class="h2-lg">What Happens After You Reach Out</h2>
+            </div>
+
+            <div class="grid-3 odd-3">
+                <div class="step-card reveal">
+                    <div class="step-badge">01</div>
+                    <h3>15-Min Panchang Review</h3>
+                    <p>Our Jyotish desk checks auspicious dates against your family members' Janma Rashis.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-badge">02</div>
+                    <h3>Priest &amp; Samagri Match</h3>
+                    <p>We shortlist 2 available senior Acharyas fluent in your language and send exact kit details.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-badge">03</div>
+                    <h3>Dashboard Confirmation</h3>
+                    <p>Your confirmed booking, checklist, and payment invoice appear immediately in your portal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT FAQS -->
+    <section class="section" aria-label="Support FAQs">
+        <div class="container" style="max-width:820px;">
+            <div class="section-header">
+                <div class="section-eyebrow">Quick Answers</div>
+                <h2 class="h2-lg">Urgent Ritual &amp; Travel Inquiries</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <button type="button" class="faq-question" aria-expanded="true">
+                        Can I book a priest for an urgent ceremony within 24 hours?
+                        <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes, call our Devotee Helpline directly for same-day or next-morning emergency availability across major metro zones.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        Do priests travel to apartments, gated communities, and banquet halls?
+                        <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes! Our priests carry smokeless copper Havan Kund options approved for indoor apartment rituals and gated community clubhouses.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: FLUSH CTA BANNER -->
+    <section class="cta-banner-section" aria-label="Direct Booking">
+        <img class="cta-banner-bg" src="assets/images/contact-cta.png" alt="" aria-hidden="true">
+        <div class="container">
+            <div class="cta-banner-inner">
+                <h2 class="h2-lg">Prefer Self-Service Muhurat Booking?</h2>
+                <p>Open the Devotee Dashboard directly to pick your ritual, date, verified priest, and sealed Samagri box in minutes.</p>
+                <div class="btn-group centered">
+                    <a href="dashboard.html" class="btn btn-primary btn-lg">Open Devotee Dashboard</a>
+                    <a href="services.html" class="btn btn-on-dark-secondary btn-lg">Browse Rituals</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+</body>
+</html>

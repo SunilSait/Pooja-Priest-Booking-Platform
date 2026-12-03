@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VedaSetu — Pooja &amp; Priest Booking Platform</title>
+    <meta name="description" content="Book Pathashala-verified Vedic priests, temple-grade Samagri kits, and Shubh Muhurat poojas for home and family ceremonies.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function(){try{if(localStorage.getItem('vs-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('vs-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();
+    </script>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<main>
+    <!-- ========== SECTION 1: SACRED ARCH HERO + QUICK RITUAL FINDER ========== -->
+    <section class="h1-hero" aria-label="Hero">
+        <div class="container">
+            <div class="h1-hero-grid">
+                <div class="h1-hero-copy">
+                    <div class="section-eyebrow">
+                        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                        Verified Vedic Acharyas &amp; Sealed Samagri
+                    </div>
+                    <h1>Sacred Rituals Performed With <span class="text-accent">Vedic Precision</span></h1>
+                    <p class="lead">
+                        Reserve Pathashala-certified priests matched to your regional tradition, language, and Shubh Muhurat — complete with pure temple-grade Samagri delivered to your doorstep.
+                    </p>
+                    <div class="btn-group">
+                        <a href="services.html" class="btn btn-primary btn-lg">Explore Pooja Services</a>
+                        <a href="priests.html" class="btn btn-secondary btn-lg">Browse Vedic Priests</a>
+                    </div>
+
+                    <!-- Quick Ritual Finder -->
+                    <form class="h1-finder-bar" onsubmit="event.preventDefault(); window.location.href='dashboard.html?tab=book&ritual=' + encodeURIComponent(this.ritual.value) + '&date=' + encodeURIComponent(this.date.value);">
+                        <div class="finder-field">
+                            <label for="quick-ritual">Select Ritual</label>
+                            <select id="quick-ritual" name="ritual">
+                                <option value="Satyanarayan Katha">Satyanarayan Pooja</option>
+                                <option value="Griha Pravesh Pooja">Griha Pravesh</option>
+                                <option value="Ganapati Homa">Ganapati Homa</option>
+                                <option value="Rudrabhishek">Rudrabhishek</option>
+                                <option value="Navagraha Shanti">Navagraha Shanti</option>
+                            </select>
+                        </div>
+                        <div class="finder-field">
+                            <label for="quick-date">Muhurat Date</label>
+                            <input type="date" id="quick-date" name="date" required>
+                        </div>
+                        <div class="finder-field">
+                            <label for="quick-tradition">Tradition</label>
+                            <select id="quick-tradition" name="tradition">
+                                <option>North Indian</option>
+                                <option>South Indian</option>
+                                <option>Marathi Vidhi</option>
+                                <option>Bengali Purohit</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Find Priest</button>
+                    </form>
+                </div>
+
+                <div class="sacred-arch-wrap">
+                    <div class="sacred-arch-frame">
+                        <img src="assets/images/home1-hero-arch.png" alt="Sacred brass Kalash with fresh mango leaves and marigold garlands on wooden altar">
+                    </div>
+                    <div class="muhurat-ribbon">
+                        <div class="muhurat-ribbon-label">
+                            <span class="muhurat-dot"></span>
+                            <span>Today's Abhijit Muhurat</span>
+                        </div>
+                        <span class="muhurat-time">11:48 AM – 12:36 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 2: AUSPICIOUS METRICS BAND ========== -->
+    <section class="metrics-band" aria-label="Platform Trust Metrics">
+        <div class="container">
+            <div class="metrics-grid-4">
+                <div class="metric-tile reveal">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    </div>
+                    <div class="metric-val" data-count="18500" data-suffix="+">18,500+</div>
+                    <div class="metric-lbl">Sacred Rituals Completed</div>
+                </div>
+                <div class="metric-tile reveal">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                    </div>
+                    <div class="metric-val" data-count="420" data-suffix="+">420+</div>
+                    <div class="metric-lbl">Pathashala Certified Priests</div>
+                </div>
+                <div class="metric-tile reveal">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-box" aria-hidden="true"></i>
+                    </div>
+                    <div class="metric-val" data-count="100" data-suffix="%">100%</div>
+                    <div class="metric-lbl">Pure Sealed Samagri</div>
+                </div>
+                <div class="metric-tile reveal">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                    </div>
+                    <div class="metric-val"><span data-count="4.9" data-decimals="1">4.9</span> <i class="fa-solid fa-star" style="font-size:0.65em;vertical-align:0.08em;" aria-hidden="true"></i></div>
+                    <div class="metric-lbl">Devotee Family Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: POPULAR RITUALS SHOWCASE ========== -->
+    <section class="section" aria-label="Popular Rituals">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Popular Sacred Ceremonies</div>
+                <h2 class="h2-lg">Auspicious Poojas For Every Milestone</h2>
+                <p>Select a traditional ceremony curated with step-by-step Sankalpa, verified Samagri checklists, and transparent Dakshina.</p>
+            </div>
+
+            <div class="grid-3">
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home1-ritual-satyanarayan.png" alt="Satyanarayan Katha setup with banana leaves and brass kalash">
+                        <span class="ritual-tag">Most Booked</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta">
+                            <span>Duration: 2.5 Hours</span>
+                            <span>1 Senior Pandit</span>
+                        </div>
+                        <h3>Satyanarayan Vrat Katha</h3>
+                        <p>Full-moon and milestone thanksgiving ceremony with complete five-chapter Katha recitation and Panchamrit offering.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹3,100</span>
+                            <a href="dashboard.html?tab=book&ritual=Satyanarayan%20Katha" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home1-ritual-grihapravesh.png" alt="Griha Pravesh housewarming ceremony with marigold toran and kalash">
+                        <span class="ritual-tag">New Home</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta">
+                            <span>Duration: 3.5 Hours</span>
+                            <span>2 Vedic Pandits</span>
+                        </div>
+                        <h3>Griha Pravesh &amp; Vastu Pooja</h3>
+                        <p>Threshold Kalash Sthapana, Vastu Purusha pacification, and Navagraha Homa to bless your newly built or rented residence.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹6,500</span>
+                            <a href="dashboard.html?tab=book&ritual=Griha%20Pravesh%20Pooja" class="btn btn-primary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home1-ritual-ganapati-homa.png" alt="Sacred Ganapati Homa fire offering with pure cow ghee">
+                        <span class="ritual-tag">New Ventures</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta">
+                            <span>Duration: 2 Hours</span>
+                            <span>1 Homa Acharya</span>
+                        </div>
+                        <h3>Maha Ganapati Homam</h3>
+                        <p>Sacred fire ritual invoking Lord Ganesha with Ashtadravya offerings before business launches, education, or auspicious beginnings.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹4,200</span>
+                            <a href="dashboard.html?tab=book&ritual=Ganapati%20Homa" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home1-ritual-navagraha.png" alt="Navagraha Shanti pooja altar with nine grains and lamps">
+                        <span class="ritual-tag">Planetary Peace</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta">
+                            <span>Duration: 3 Hours</span>
+                            <span>2 Vedic Pandits</span>
+                        </div>
+                        <h3>Navagraha Shanti Homa</h3>
+                        <p>Harmonizes all nine celestial grahas using Navadhanya, nine Samidha twigs, and traditional Vedic Sukta chanting.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹5,400</span>
+                            <a href="dashboard.html?tab=book&ritual=Navagraha%20Shanti" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home1-ritual-rudrabhishek.png" alt="Rudrabhishek Shiva abhishekam ceremony with bilva leaves">
+                        <span class="ritual-tag">Health &amp; Strength</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta">
+                            <span>Duration: 2.5 Hours</span>
+                            <span>1–3 Pandits</span>
+                        </div>
+                        <h3>Laghu Rudrabhishek</h3>
+                        <p>Sacred Sri Rudram Chamakam recitation accompanied by Panchamrit, milk, honey, and fresh Bilva leaf Abhishekam.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹4,800</span>
+                            <a href="dashboard.html?tab=book&ritual=Rudrabhishek" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home1-ritual-lakshmi.png" alt="Lakshmi Kubera pooja altar with lotus blossoms and diyas">
+                        <span class="ritual-tag">Prosperity</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta">
+                            <span>Duration: 2 Hours</span>
+                            <span>1 Acharya</span>
+                        </div>
+                        <h3>Lakshmi Kubera Pooja</h3>
+                        <p>Sri Suktam and Kanakadhara chanting with lotus offerings to invite abundance, ethical wealth, and family harmony.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹3,600</span>
+                            <a href="dashboard.html?tab=book&ritual=Lakshmi%20Kubera%20Pooja" class="btn btn-secondary btn-sm">Book Ritual</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="btn-group centered" style="margin-top:36px;">
+                <a href="services.html" class="btn btn-primary btn-lg">View All 40+ Rituals</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4: THREEFOLD SACRED PROMISE ========== -->
+    <section class="section section-alt" aria-label="Our Sacred Standard">
+        <div class="container">
+            <div class="split-grid">
+                <div>
+                    <div class="section-header left">
+                        <div class="section-eyebrow">The VedaSetu Charter</div>
+                        <h2 class="h2-lg">Devotion Without Logistical Worry</h2>
+                        <p>Every ceremony deserves unhurried Sankalpa, pure ingredients, and complete clarity from booking to Purnahuti.</p>
+                    </div>
+
+                    <div class="promise-list">
+                        <div class="promise-item reveal">
+                            <div class="promise-num">01</div>
+                            <div>
+                                <h4>Veda-Pathashala Certified Pandits</h4>
+                                <p>Each priest completes oral Swara verification, regional Vidhi screening, and background checks before joining our directory.</p>
+                            </div>
+                        </div>
+                        <div class="promise-item reveal">
+                            <div class="promise-num">02</div>
+                            <div>
+                                <h4>Pure Temple-Grade Samagri Boxes</h4>
+                                <p>Every herb, Samidha twig, Darbha blade, and pure A2 cow ghee is vacuum-sealed and pre-portioned for your exact ceremony.</p>
+                            </div>
+                        </div>
+                        <div class="promise-item reveal">
+                            <div class="promise-num">03</div>
+                            <div>
+                                <h4>Transparent Fixed Dakshina</h4>
+                                <p>Zero post-ritual surcharges or awkward negotiations. Dakshina, travel, and Samagri fees are itemized inside your Devotee Dashboard.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collage-pair reveal">
+                    <div class="collage-card">
+                        <img src="assets/images/home1-promise-samagri.png" alt="Vacuum-sealed Vedic Samagri herbs and copper pooja items">
+                    </div>
+                    <div class="collage-card offset">
+                        <img src="assets/images/home1-promise-priest.png" alt="Certified Vedic priest offering sacred blessings during ceremony">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: INTERACTIVE SAMAGRI COMPANION ========== -->
+    <section class="section" aria-label="Samagri Checklist Explorer">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Interactive Samagri Guide</div>
+                <h2 class="h2-lg">See Every Item Inside Your Sealed Ritual Kit</h2>
+                <p>Switch ceremonies below to inspect what VedaSetu delivers versus fresh perishable items kept ready at home.</p>
+            </div>
+
+            <div class="samagri-workbench">
+                <div class="samagri-tabs" role="tablist" aria-label="Ritual Samagri Tabs">
+                    <button type="button" class="tab-pill active" data-samagri-tab="griha" role="tab" aria-selected="true">Griha Pravesh Kit</button>
+                    <button type="button" class="tab-pill" data-samagri-tab="havan" role="tab" aria-selected="false">Havan &amp; Homa Kit</button>
+                    <button type="button" class="tab-pill" data-samagri-tab="satya" role="tab" aria-selected="false">Satyanarayan Kit</button>
+                </div>
+
+                <div class="samagri-panel active" id="samagri-griha">
+                    <div>
+                        <h3>Griha Pravesh 28-Item Sealed Box</h3>
+                        <p>Curated for threshold Vastu Sthapana, Navagraha Mandalam, and auspicious kitchen milk-boiling rituals.</p>
+                        <div class="samagri-checklist">
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Copper Kalash &amp; Panchapatra</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Navadhanya 9-Grain Pack</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> 500ml A2 Bilona Cow Ghee</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Vastu Copper Tortoise &amp; Yantra</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Haldi, Kumkum &amp; Ashtagandha</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Mango Samidha &amp; Darbha Grass</div>
+                        </div>
+                        <a href="dashboard.html?tab=samagri" class="btn btn-primary">View Full Checklist in Dashboard</a>
+                    </div>
+                    <div class="samagri-visual">
+                        <img src="assets/images/home1-samagri-griha.png" alt="Curated 28-item Griha Pravesh Samagri hamper box">
+                    </div>
+                </div>
+
+                <div class="samagri-panel" id="samagri-havan">
+                    <div>
+                        <h3>Vedic Havan &amp; Homa 24-Item Box</h3>
+                        <p>Prepared for Ganapati Homam, Navagraha Homa, and Sudarshana fire ceremonies with smokeless mango wood.</p>
+                        <div class="samagri-checklist">
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Sun-Dried Mango Samidha (2 kg)</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> 9 Navagraha Specific Twigs</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Pure Bhimseni Camphor</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Red &amp; Yellow Pattu Vastram</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Herbal Havan Kund Mix (500g)</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Purnahuti Dry Coconut &amp; Dates</div>
+                        </div>
+                        <a href="dashboard.html?tab=samagri" class="btn btn-primary">View Full Checklist in Dashboard</a>
+                    </div>
+                    <div class="samagri-visual">
+                        <img src="assets/images/home1-samagri-havan.png" alt="Vedic Havan Samidha and pure ghee Samagri box">
+                    </div>
+                </div>
+
+                <div class="samagri-panel" id="samagri-satya">
+                    <div>
+                        <h3>Satyanarayan Vrat 18-Item Kit</h3>
+                        <p>Everything needed for Lord Vishnu Kalash Sthapana, Navagraha Peeth, and authentic Sapada Bhakshya Prasad.</p>
+                        <div class="samagri-checklist">
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Tulsi &amp; Sandalwood Paste</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Sacred Yellow Rice &amp; Akshata</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Brass Akhand Diya &amp; Wicks</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> 20 Betel Nuts &amp; Sacred Thread</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Panchamrit Dry Fruit Sachet</div>
+                            <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Printed Katha Booklet</div>
+                        </div>
+                        <a href="dashboard.html?tab=samagri" class="btn btn-primary">View Full Checklist in Dashboard</a>
+                    </div>
+                    <div class="samagri-visual">
+                        <img src="assets/images/home1-samagri-satya.png" alt="Satyanarayan Pooja curated Samagri kit">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: HOW SACRED BOOKING WORKS (4-STEP TIMELINE) ========== -->
+    <section class="section section-alt" aria-label="Booking Process">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Simple 4-Step Flow</div>
+                <h2 class="h2-lg">From Muhurat Selection to Sacred Aarti</h2>
+                <p>Book a verified Acharya in under three minutes from your computer or mobile device.</p>
+            </div>
+
+            <div class="steps-row">
+                <div class="step-card reveal">
+                    <div class="step-badge">01</div>
+                    <h3>Pick Ritual &amp; Date</h3>
+                    <p>Choose your pooja and confirm an auspicious Muhurat slot using our live Panchang guide.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-badge">02</div>
+                    <h3>Match Regional Priest</h3>
+                    <p>Filter Acharyas by Vedic Sakha, language (Hindi, Tamil, Telugu, Kannada, Marathi, Bengali), and reviews.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-badge">03</div>
+                    <h3>Receive Samagri Kit</h3>
+                    <p>Your pre-packed sealed Samagri box arrives 24 hours early with a checklist of fresh fruits &amp; flowers.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-badge">04</div>
+                    <h3>Perform Sankalpa</h3>
+                    <p>Your priest arrives 20 minutes before Muhurat to arrange the altar and guide every mantra clearly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 7: VEDIC TRADITIONS & REGIONAL LINEAGES ========== -->
+    <section class="section" aria-label="Regional Traditions">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Regional Vidhi Accuracy</div>
+                <h2 class="h2-lg">Honoring Every Family Lineage</h2>
+                <p>Ritual customs vary beautifully across regions. Book priests trained specifically in your ancestral tradition.</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="tradition-card reveal">
+                    <div class="tradition-img">
+                        <img src="assets/images/home1-tradition-north.png" alt="North Indian Shukla Yajurveda pooja tradition">
+                    </div>
+                    <h4>Shukla Yajurveda</h4>
+                    <p>Kashi, Mithila &amp; North Indian Vidhi in Hindi and Sanskrit.</p>
+                </div>
+                <div class="tradition-card reveal">
+                    <div class="tradition-img">
+                        <img src="assets/images/home1-tradition-south.png" alt="South Indian Krishna Yajurveda and Agama tradition">
+                    </div>
+                    <h4>Smartha &amp; Agama</h4>
+                    <p>Iyer, Iyengar &amp; Telugu Vaidika ceremonies in Tamil, Telugu &amp; Kannada.</p>
+                </div>
+                <div class="tradition-card reveal">
+                    <div class="tradition-img">
+                        <img src="assets/images/home1-tradition-west.png" alt="Marathi and Gujarati Panchang pooja tradition">
+                    </div>
+                    <h4>Marathi &amp; Gujarati</h4>
+                    <p>Konkan, Deshastha &amp; Gujarati Grihya Sutra customs with Panchang precision.</p>
+                </div>
+                <div class="tradition-card reveal">
+                    <div class="tradition-img">
+                        <img src="assets/images/home1-tradition-east.png" alt="Bengali and Odia Purohit puja lineage">
+                    </div>
+                    <h4>Bengali &amp; Odia</h4>
+                    <p>Traditional Purohit rituals featuring Shankha, Alpona &amp; Devi worship.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 8: DEVOTEE STORIES (3 CENTERED CARDS) ========== -->
+    <section class="section section-alt" aria-label="Devotee Testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Devotee Reflections</div>
+                <h2 class="h2-lg">Trusted by Thousands of Families</h2>
+                <p>Warm words from families who welcomed our Acharyas into their homes for sacred milestones.</p>
+            </div>
+
+            <div class="grid-3 odd-3">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-avatar">
+                        <img src="assets/images/home1-devotee-1.png" alt="Meera and Karthik Iyer portrait">
+                    </div>
+                    <p class="testimonial-quote">"Vidwan Subramanian explained every Sanskrit mantra in Tamil and English so our children understood the entire Griha Pravesh significance."</p>
+                    <div class="testimonial-author">Meera &amp; Karthik Iyer</div>
+                    <div class="testimonial-ritual">Griha Pravesh Pooja • Bengaluru</div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-avatar">
+                        <img src="assets/images/home1-devotee-2.png" alt="Ananya Deshmukh portrait">
+                    </div>
+                    <p class="testimonial-quote">"Having every Samagri herb sealed and labeled saved our family hours of market errands. The Dashboard receipt and checklist made preparation peaceful."</p>
+                    <div class="testimonial-author">Ananya Deshmukh</div>
+                    <div class="testimonial-ritual">Satyanarayan Katha • Pune</div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-avatar">
+                        <img src="assets/images/home1-devotee-3.png" alt="Rohan and Priya Sharma portrait">
+                    </div>
+                    <p class="testimonial-quote">"Punctual arrival before the morning Muhurat, spotless etiquette, and pure cow ghee for the Ganapati Homa. Truly uplifting experience."</p>
+                    <div class="testimonial-author">Rohan &amp; Priya Sharma</div>
+                    <div class="testimonial-ritual">Maha Ganapati Homam • Gurugram</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 9: COMMON RITUAL QUESTIONS (FAQ SPLIT) ========== -->
+    <section class="section" aria-label="Frequently Asked Questions">
+        <div class="container">
+            <div class="faq-layout">
+                <div class="faq-photo-card reveal">
+                    <img src="assets/images/home1-faq-sanctuary.png" alt="Peaceful home pooja sanctuary prepared with oil lamps">
+                    <div class="faq-photo-caption">
+                        <h3>Need Muhurat Guidance?</h3>
+                        <p style="font-size:0.875rem;margin-top:6px;">Our Panchang desk helps confirm Nakshatra compatibility before you finalize a date.</p>
+                        <a href="contact.html" class="btn btn-secondary btn-sm" style="margin-top:14px;">Ask an Acharya</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-header left" style="margin-bottom:24px;">
+                        <div class="section-eyebrow">Devotee FAQ</div>
+                        <h2 class="h2-lg">Answers Before Your Ceremony</h2>
+                    </div>
+
+                    <div class="faq-list">
+                        <div class="faq-item active">
+                            <button type="button" class="faq-question" aria-expanded="true">
+                                Is the complete Pooja Samagri included in my booking?
+                                <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Yes. You can choose an all-inclusive package with our sealed temple-grade Samagri kit delivered ahead of time, or book Pandit Dakshina only and view your customized Samagri checklist in the Devotee Dashboard.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                Can I select a priest who speaks my regional language?
+                                <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Absolutely. On the Priests page and inside your Dashboard booking form, you can filter Acharyas by Sanskrit Sakha and spoken languages including Hindi, Tamil, Telugu, Kannada, Marathi, Gujarati, Bengali, and English.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                What if our family needs to reschedule the Muhurat date?
+                                <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Muhurat rescheduling is complimentary up to 48 hours prior to the ceremony directly from your Dashboard, with seamless preservation of your Samagri kit and Dakshina credit.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                Do you arrange online or temple Sankalpa for NRI families?
+                                <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Yes! Our Concierge Virtual Sankalpa allows families across the USA, UK, Singapore, and UAE to join live via HD stream while the priest recites your family's Gotra and Nakshatra, followed by international Prasadam dispatch.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 10: SACRED SANKALPA FLUSH CTA BANNER ========== -->
+    <section class="cta-banner-section" aria-label="Book Your Ritual">
+        <img class="cta-banner-bg" src="assets/images/home1-cta-banner.png" alt="" aria-hidden="true">
+        <div class="container">
+            <div class="cta-banner-inner">
+                <h2 class="h2-lg">Ready to Reserve Your Auspicious Ceremony?</h2>
+                <p>Open your Devotee Dashboard to match with a Pathashala-verified priest, review your Samagri checklist, and confirm your Muhurat slot today.</p>
+                <div class="btn-group centered">
+                    <a href="dashboard.html" class="btn btn-primary btn-lg">Open Devotee Dashboard</a>
+                    <a href="contact.html" class="btn btn-on-dark-secondary btn-lg">Request Muhurat Call</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Samagri Tab Switcher
+    const tabs = document.querySelectorAll('[data-samagri-tab]');
+    const panels = document.querySelectorAll('.samagri-panel');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            panels.forEach(p => p.classList.remove('active'));
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            const target = document.getElementById('samagri-' + tab.dataset.samagriTab);
+            if (target) target.classList.add('active');
+        });
+    });
+
+    // Set sensible default date on quick finder
+    const dateInput = document.getElementById('quick-date');
+    if (dateInput) {
+        const d = new Date();
+        d.setDate(d.getDate() + 7);
+        dateInput.value = d.toISOString().split('T')[0];
+    }
+});
+</script>
+</body>
+</html>

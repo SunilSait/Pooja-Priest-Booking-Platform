@@ -1,0 +1,9 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="14" fill="#7A1C24"/>
+  <!-- Sacred Arch -->
+  <path d="M16 48V28C16 19.163 23.163 12 32 12C40.837 12 48 19.163 48 28V48" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+  <!-- Sacred Kalash & Flame -->
+  <path d="M32 19C32 19 37 24.5 37 28.5C37 31.261 34.761 33.5 32 33.5C29.239 33.5 27 31.261 27 28.5C27 24.5 32 19 32 19Z" fill="#D97706"/>
+  <path d="M23 39C23 36.239 27.029 35 32 35C36.971 35 41 36.239 41 39C41 44.5 37.5 49 32 49C26.5 49 23 44.5 23 39Z" stroke="#FFFFFF" stroke-width="2.6"/>
+  <line x1="20" y1="51" x2="44" y2="51" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

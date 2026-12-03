@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedic Priests Directory | VedaSetu</title>
+    <meta name="description" content="Search and book verified Vedic Acharyas, Pandits, and Purohits by lineage, language, and specialization on VedaSetu.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function(){try{if(localStorage.getItem('vs-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('vs-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();
+    </script>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<main>
+    <!-- SECTION 1: HERO BANNER -->
+    <section class="page-banner" aria-label="Priests Hero">
+        <img class="page-banner-img" src="assets/images/priests-hero.png" alt="Learned Vedic priests reciting Sanskrit verses together">
+        <div class="page-banner-overlay"></div>
+        <div class="container">
+            <div class="page-banner-inner">
+                <nav class="breadcrumb-row" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Priests</span>
+                </nav>
+                <h1>Verified Vedic Acharyas &amp; Purohits</h1>
+                <p>Select a Pathashala-trained priest aligned with your family's Vedashakha, regional customs, and spoken language.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: FILTERABLE PRIESTS DIRECTORY -->
+    <section class="section" aria-label="Priest Profiles">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Scholar Directory</div>
+                <h2 class="h2-lg">Choose Your Ceremony Acharya</h2>
+                <p>Filter priests by Vedic tradition and reserve your preferred date directly inside the Devotee Dashboard.</p>
+            </div>
+
+            <div class="samagri-tabs" role="tablist" aria-label="Filter priests by lineage">
+                <button type="button" class="tab-pill active" data-priest-filter="all">All Lineages</button>
+                <button type="button" class="tab-pill" data-priest-filter="yajur">Yajurveda</button>
+                <button type="button" class="tab-pill" data-priest-filter="agama">Agama / Smartha</button>
+                <button type="button" class="tab-pill" data-priest-filter="panchang">Panchang &amp; Purohit</button>
+            </div>
+
+            <div class="grid-3" id="priestsDirectory">
+                <article class="acharya-card reveal" data-lineage="yajur">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/priests-acharya-1.png" alt="Acharya Raghavendra Shastri">
+                    </div>
+                    <span class="acharya-badge">Krishna Yajurveda • 22 Yrs</span>
+                    <h3>Acharya Raghavendra Shastri</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 14px;">Kannada, Sanskrit, Hindi, English • Griha Pravesh, Ayushya Homam, Upanayanam.</p>
+                    <a href="dashboard.html?tab=book&priest=Acharya%20Raghavendra%20Shastri" class="btn btn-primary btn-sm w-full">Book This Pandit</a>
+                </article>
+
+                <article class="acharya-card reveal" data-lineage="yajur">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/priests-acharya-2.png" alt="Pandit Vishwanath Dwivedi">
+                    </div>
+                    <span class="acharya-badge">Shukla Yajurveda • 18 Yrs</span>
+                    <h3>Pandit Vishwanath Dwivedi</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 14px;">Hindi, Bhojpuri, English • Kashi Rudrabhishek, Satyanarayan Katha, Vastu Shanti.</p>
+                    <a href="dashboard.html?tab=book&priest=Pandit%20Vishwanath%20Dwivedi" class="btn btn-secondary btn-sm w-full">Book This Pandit</a>
+                </article>
+
+                <article class="acharya-card reveal" data-lineage="agama">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/priests-acharya-3.png" alt="Vidwan Subramanian Ghanapatigal">
+                    </div>
+                    <span class="acharya-badge">Agama Shastra • 25 Yrs</span>
+                    <h3>Vidwan Subramanian S.</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 14px;">Tamil, Telugu, English • Navagraha Shanti, Sudarshana Homam, Sashtiabdapoorthi.</p>
+                    <a href="dashboard.html?tab=book&priest=Vidwan%20Subramanian" class="btn btn-secondary btn-sm w-full">Book This Pandit</a>
+                </article>
+
+                <article class="acharya-card reveal" data-lineage="panchang">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/priests-acharya-4.png" alt="Guruji Prasad Joshi">
+                    </div>
+                    <span class="acharya-badge">Marathi Panchang • 16 Yrs</span>
+                    <h3>Guruji Prasad Joshi</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 14px;">Marathi, Hindi, English • Vastu Shanti, Udak Shanti, Ganesh Atharvashirsha.</p>
+                    <a href="dashboard.html?tab=book&priest=Guruji%20Prasad%20Joshi" class="btn btn-secondary btn-sm w-full">Book This Pandit</a>
+                </article>
+
+                <article class="acharya-card reveal" data-lineage="panchang">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/priests-acharya-5.png" alt="Purohit Anirban Chatterjee">
+                    </div>
+                    <span class="acharya-badge">Bengali Purohit • 14 Yrs</span>
+                    <h3>Purohit Anirban Chatterjee</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 14px;">Bengali, Hindi, English • Lakshmi Puja, Saraswati Puja, Annaprashan &amp; Griha Pravesh.</p>
+                    <a href="dashboard.html?tab=book&priest=Purohit%20Anirban%20Chatterjee" class="btn btn-secondary btn-sm w-full">Book This Pandit</a>
+                </article>
+
+                <article class="acharya-card reveal" data-lineage="agama">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/priests-acharya-6.png" alt="Shastri Venkata Krishna Sharma">
+                    </div>
+                    <span class="acharya-badge">Smartha Vidhi • 19 Yrs</span>
+                    <h3>Shastri Venkata Krishna</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 14px;">Telugu, Kannada, Sanskrit • Chandi Homam, Lakshmi Kubera Pooja, Bhoomi Pujan.</p>
+                    <a href="dashboard.html?tab=book&priest=Shastri%20Venkata%20Krishna" class="btn btn-secondary btn-sm w-full">Book This Pandit</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: 5-STAGE PATHASHALA CERTIFICATION -->
+    <section class="section section-alt" aria-label="Certification Standard">
+        <div class="container">
+            <div class="split-grid">
+                <div class="samagri-visual reveal">
+                    <img src="assets/images/priests-certification.png" alt="Pathashala graduation palm-leaf parchment and certification seal" style="aspect-ratio:4/3;">
+                </div>
+                <div>
+                    <div class="section-header left" style="margin-bottom:18px;">
+                        <div class="section-eyebrow">Verified Credentials</div>
+                        <h2 class="h2-lg">Pathashala-Audited Sanskrit Mastery</h2>
+                        <p>Every priest card reflects verified Gurukul study, oral Swara mastery tested by senior elders, and verified household etiquette ratings.</p>
+                    </div>
+                    <a href="about.html" class="btn btn-secondary">Read Full Vetting Charter</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MULTILINGUAL COVERAGE -->
+    <section class="section" aria-label="Language Coverage">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Clear Guidance</div>
+                <h2 class="h2-lg">Sanskrit Chanting With Bilingual Explanation</h2>
+                <p>Select your family's preferred spoken language so children, elders, and guests understand every sacred vow.</p>
+            </div>
+
+            <div class="metrics-grid-4">
+                <div class="metric-tile reveal">
+                    <div class="metric-val" style="font-size:1.35rem;">Hindi &amp; Sanskrit</div>
+                    <div class="metric-lbl">165+ North &amp; Central Pandits</div>
+                </div>
+                <div class="metric-tile reveal">
+                    <div class="metric-val" style="font-size:1.35rem;">Tamil &amp; Telugu</div>
+                    <div class="metric-lbl">120+ Smartha &amp; Agama Acharyas</div>
+                </div>
+                <div class="metric-tile reveal">
+                    <div class="metric-val" style="font-size:1.35rem;">Marathi &amp; Gujarati</div>
+                    <div class="metric-lbl">85+ Panchang Specialists</div>
+                </div>
+                <div class="metric-tile reveal">
+                    <div class="metric-val" style="font-size:1.35rem;">Bengali &amp; Kannada</div>
+                    <div class="metric-lbl">50+ Regional Purohits</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: CEREMONY ETIQUETTE CHARTER -->
+    <section class="section section-alt" aria-label="Ceremony Etiquette">
+        <div class="container">
+            <div class="split-grid">
+                <div>
+                    <div class="section-header left" style="margin-bottom:18px;">
+                        <div class="section-eyebrow">Respectful Conduct</div>
+                        <h2 class="h2-lg">Unhurried Devotion &amp; Punctual Arrival</h2>
+                        <p>Our Acharyas arrive 20 minutes before Muhurat in traditional attire, help align the altar direction (East or North), and maintain an unhurried, serene pace without demanding hidden tips.</p>
+                    </div>
+                    <a href="pricing.html" class="btn btn-primary">View Fixed Dakshina Policy</a>
+                </div>
+                <div class="samagri-visual reveal">
+                    <img src="assets/images/priests-etiquette.png" alt="Priest calmly preparing sacred altar before family arrives" style="aspect-ratio:4/3;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: DEVOTEE REVIEWS ON PRIESTS -->
+    <section class="section" aria-label="Priest Reviews">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Family Feedback</div>
+                <h2 class="h2-lg">Rated 4.96/5 Across 18,500+ Ceremonies</h2>
+            </div>
+
+            <div class="grid-3 odd-3">
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"Pandit Vishwanath Dwivedi answered every question from our grandparents and explained the meaning of the Panchamrit steps in English."</p>
+                    <div class="testimonial-author">Kavita &amp; Suresh Verma</div>
+                    <div class="testimonial-ritual">Rudrabhishek • New Delhi</div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"Guruji Prasad Joshi arrived right at 6:40 AM for our new apartment Griha Pravesh with calm, uplifting recitation."</p>
+                    <div class="testimonial-author">Nikhil Kulkarni</div>
+                    <div class="testimonial-ritual">Vastu Shanti • Mumbai</div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"Purohit Anirban guided our baby's Annaprashan gracefully and honored every Bengali family tradition."</p>
+                    <div class="testimonial-author">Debolina Sen</div>
+                    <div class="testimonial-ritual">Annaprashan • Kolkata</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: FLUSH CTA BANNER -->
+    <section class="cta-banner-section" aria-label="Book Priest">
+        <img class="cta-banner-bg" src="assets/images/priests-cta.png" alt="" aria-hidden="true">
+        <div class="container">
+            <div class="cta-banner-inner">
+                <h2 class="h2-lg">Check Real-Time Acharya Availability for Your Date</h2>
+                <p>Select your ritual, choose your preferred language and date, and confirm instantly inside your Devotee Dashboard.</p>
+                <div class="btn-group centered">
+                    <a href="dashboard.html?tab=book" class="btn btn-primary btn-lg">Book Priest by Date</a>
+                    <a href="contact.html" class="btn btn-on-dark-secondary btn-lg">Request Custom Match</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('[data-priest-filter]');
+    const cards = document.querySelectorAll('#priestsDirectory article');
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const f = btn.dataset.priestFilter;
+            cards.forEach(card => {
+                card.style.display = (f === 'all' || card.dataset.lineage === f) ? 'flex' : 'none';
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>

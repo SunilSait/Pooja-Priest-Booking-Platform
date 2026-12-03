@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home 2 — Concierge Vedic Ceremonies | VedaSetu</title>
+    <meta name="description" content="Private temple ceremonies, festival Panchang calendars, live ritual estimator, and master Acharya concierge by VedaSetu.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function(){try{if(localStorage.getItem('vs-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('vs-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();
+    </script>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+
+<main>
+    <!-- ========== SECTION 1: PANORAMIC MANDAP HERO + LIVE PANCHANG STRIP ========== -->
+    <section class="h2-hero" aria-label="Concierge Hero">
+        <img class="h2-hero-bg" src="assets/images/home2-hero-mandap.png" alt="Ornate royal temple mandap lit with oil lamps">
+        <div class="h2-hero-scrim"></div>
+        <div class="container">
+            <div class="h2-hero-content">
+                <div class="section-eyebrow" style="background:rgba(217,119,6,0.2);color:#FCD34D;border-color:rgba(252,211,77,0.35);">
+                    Premium Devotional Concierge
+                </div>
+                <h1>Private Temple Ceremonies &amp; Custom Vedic Yagnas</h1>
+                <p class="lead">
+                    Designed for multi-priest Homas, ancestral Samskaras, seasonal festival worship, and global NRI families seeking authentic sanctuary rituals.
+                </p>
+                <div class="btn-group centered">
+                    <a href="dashboard.html?tab=book" class="btn btn-primary btn-lg">Reserve Concierge Pooja</a>
+                    <a href="pricing.html" class="btn btn-on-dark-secondary btn-lg">Compare Dakshina Plans</a>
+                </div>
+            </div>
+
+            <div class="h2-panchang-bar">
+                <div class="h2-panchang-pill">
+                    <span>Upcoming Shubh Tithi</span>
+                    <strong>Shukla Ekadashi • Dec 12</strong>
+                </div>
+                <div class="h2-panchang-pill">
+                    <span>Brahma Muhurat Window</span>
+                    <strong>05:14 AM – 06:02 AM</strong>
+                </div>
+                <div class="h2-panchang-pill">
+                    <span>Concierge Availability</span>
+                    <strong>18 Cities &amp; Live Global</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 2: UPCOMING AUSPICIOUS PANCHANG FESTIVALS ========== -->
+    <section class="section" aria-label="Panchang Calendar">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Panchang Calendar</div>
+                <h2 class="h2-lg">Upcoming Sacred Observances</h2>
+                <p>Filter upcoming monthly Tithis and reserve your home or temple priest before prime morning Muhurats fill.</p>
+            </div>
+
+            <div class="samagri-tabs" style="margin-bottom:28px;">
+                <button type="button" class="tab-pill active" data-fest-filter="all">All Tithis</button>
+                <button type="button" class="tab-pill" data-fest-filter="morning">Morning Muhurat</button>
+                <button type="button" class="tab-pill" data-fest-filter="evening">Pradosh / Evening</button>
+            </div>
+
+            <div class="grid-4" id="festivalGrid">
+                <article class="ritual-card reveal" data-fest-time="morning">
+                    <div class="ritual-media">
+                        <img src="assets/images/home2-fest-ekadashi.png" alt="Ekadashi Vishnu Archana altar">
+                        <span class="ritual-tag">Dec 12</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>06:30 AM</span><span>Morning</span></div>
+                        <h3>Ekadashi Vishnu Archana</h3>
+                        <p>Sahasranama recitation with fresh Tulsi garland and Shaligram Abhishekam.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹2,800</span>
+                            <a href="dashboard.html?tab=book" class="btn btn-secondary btn-sm">Reserve</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal" data-fest-time="evening">
+                    <div class="ritual-media">
+                        <img src="assets/images/home2-fest-pradosh.png" alt="Pradosh Rudrabhishek evening diya worship">
+                        <span class="ritual-tag">Dec 14</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>05:45 PM</span><span>Evening</span></div>
+                        <h3>Pradosh Kaal Rudrabhishek</h3>
+                        <p>Dusk Shiva Abhishekam timed precisely to the sacred Pradosh twilight hour.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹3,900</span>
+                            <a href="dashboard.html?tab=book" class="btn btn-secondary btn-sm">Reserve</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal" data-fest-time="evening">
+                    <div class="ritual-media">
+                        <img src="assets/images/home2-fest-sankashti.png" alt="Sankashti Chaturthi Ganesh worship">
+                        <span class="ritual-tag">Dec 18</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>07:00 PM</span><span>Evening</span></div>
+                        <h3>Sankashti Chaturthi Pooja</h3>
+                        <p>21-Avartan Ganesh Atharvashirsha chanting with Durva grass and Modak offering.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹2,600</span>
+                            <a href="dashboard.html?tab=book" class="btn btn-secondary btn-sm">Reserve</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal" data-fest-time="morning">
+                    <div class="ritual-media">
+                        <img src="assets/images/home2-fest-pournami.png" alt="Pournami Satyanarayan Pooja setup">
+                        <span class="ritual-tag">Dec 25</span>
+                    </div>
+                    <div class="ritual-body">
+                        <div class="ritual-meta"><span>08:00 AM</span><span>Morning</span></div>
+                        <h3>Pournami Satyanarayan</h3>
+                        <p>Full-moon family Sankalpa with traditional Katha and blessed Panchamrit Prasad.</p>
+                        <div class="ritual-footer">
+                            <span class="ritual-price">₹3,200</span>
+                            <a href="dashboard.html?tab=book" class="btn btn-secondary btn-sm">Reserve</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: BESPOKE CONCIERGE RITUAL SPLIT ========== -->
+    <section class="section section-alt" aria-label="Bespoke Multi-Pandit Ceremonies">
+        <div class="container">
+            <div class="split-grid">
+                <div class="samagri-visual reveal">
+                    <img src="assets/images/home2-concierge-homa.png" alt="Multi-priest Vedic homa with glowing copper havan kund" style="aspect-ratio:4/3;">
+                </div>
+                <div>
+                    <div class="section-header left" style="margin-bottom:20px;">
+                        <div class="section-eyebrow">Multi-Pandit Yagnas</div>
+                        <h2 class="h2-lg">Bespoke Grand Homams &amp; Shanti Ceremonies</h2>
+                        <p>For milestone birthdays (Shashtiabdapoorthi), Chandi Homam, or large estate Vastu Shanti, our Concierge assigns a Lead Acharya alongside Veda-Parayana scholars.</p>
+                    </div>
+                    <div class="samagri-checklist" style="margin-bottom:24px;">
+                        <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Dedicated Ritual Coordinator</div>
+                        <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Brass Homa Kund Included</div>
+                        <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Synchronized 3–5 Pandit Chanting</div>
+                        <div class="samagri-check-item"><i class="fa-solid fa-check" aria-hidden="true"></i> Bilingual Sankalpa Guidebook</div>
+                    </div>
+                    <a href="contact.html" class="btn btn-primary">Schedule Concierge Planning</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4: CURATED ACHARYA SPOTLIGHT (3 ARCHED PORTRAITS) ========== -->
+    <section class="section" aria-label="Senior Acharyas">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Senior Scholars</div>
+                <h2 class="h2-lg">Meet Our Featured Veda-Ghanapatigals</h2>
+                <p>Decades of lineage training in Sringeri, Kashi, and Kanchipuram Pathashalas with fluent family guidance.</p>
+            </div>
+
+            <div class="grid-3 odd-3">
+                <article class="acharya-card reveal">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/home2-priest-1.png" alt="Acharya Raghavendra Shastri portrait">
+                    </div>
+                    <span class="acharya-badge">22 Years Experience</span>
+                    <h3>Acharya Raghavendra Shastri</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 16px;">Krishna Yajurveda • Speaks Sanskrit, Kannada, Hindi &amp; English. Specializes in Griha Pravesh &amp; Ayushya Homam.</p>
+                    <a href="priests.html" class="btn btn-secondary btn-sm">View Profile</a>
+                </article>
+
+                <article class="acharya-card reveal">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/home2-priest-2.png" alt="Pandit Vishwanath Dwivedi portrait">
+                    </div>
+                    <span class="acharya-badge">18 Years Experience</span>
+                    <h3>Pandit Vishwanath Dwivedi</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 16px;">Kashi Shukla Yajurveda • Speaks Hindi, Bhojpuri &amp; English. Renowned for Rudrabhishek &amp; Satyanarayan Katha.</p>
+                    <a href="priests.html" class="btn btn-secondary btn-sm">View Profile</a>
+                </article>
+
+                <article class="acharya-card reveal">
+                    <div class="acharya-portrait">
+                        <img src="assets/images/home2-priest-3.png" alt="Vidwan Subramanian Ghanapatigal portrait">
+                    </div>
+                    <span class="acharya-badge">25 Years Experience</span>
+                    <h3>Vidwan Subramanian S.</h3>
+                    <p style="font-size:0.86rem;margin:8px 0 16px;">Agama &amp; Smartha Shastra • Speaks Tamil, Telugu &amp; English. Expert in Navagraha Shanti &amp; Sudarshana Homam.</p>
+                    <a href="priests.html" class="btn btn-secondary btn-sm">View Profile</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: INTERACTIVE RITUAL & DAKSHINA ESTIMATOR ========== -->
+    <section class="section section-alt" aria-label="Interactive Ritual Cost Estimator">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Transparent Estimator</div>
+                <h2 class="h2-lg">Plan Your Ceremony &amp; Samagri Offering</h2>
+                <p>Customize the ritual, priest count, and Samagri tier to preview exact transparent Dakshina before booking.</p>
+            </div>
+
+            <div class="estimator-box reveal">
+                <div class="estimator-controls">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label" for="est-ritual">1. Choose Sacred Ritual</label>
+                        <select id="est-ritual" class="form-input">
+                            <option value="3100" data-name="Satyanarayan Vrat Katha" data-hours="2.5 Hours">Satyanarayan Vrat Katha (Base ₹3,100)</option>
+                            <option value="5200" data-name="Griha Pravesh & Vastu Pooja" data-hours="3.5 Hours">Griha Pravesh &amp; Vastu Pooja (Base ₹5,200)</option>
+                            <option value="4000" data-name="Maha Ganapati Homam" data-hours="2.0 Hours">Maha Ganapati Homam (Base ₹4,000)</option>
+                            <option value="4500" data-name="Laghu Rudrabhishek" data-hours="2.5 Hours">Laghu Rudrabhishek (Base ₹4,500)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label" for="est-pandits">2. Number of Vedic Pandits</label>
+                        <select id="est-pandits" class="form-input">
+                            <option value="0">1 Lead Acharya (Included)</option>
+                            <option value="2200">2 Pandits — Synchronized Chanting (+₹2,200)</option>
+                            <option value="6500">4 Pandits — Grand Veda Parayana (+₹6,500)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label" for="est-samagri">3. Samagri &amp; Altar Tier</label>
+                        <select id="est-samagri" class="form-input">
+                            <option value="850">Sealed Temple-Grade Samagri Box (+₹850)</option>
+                            <option value="2100">Royal Brass Kalash + Pure A2 Ghee + Samagri (+₹2,100)</option>
+                            <option value="0">Checklist Only — Self-Arranged Samagri (₹0)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="estimator-summary">
+                    <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);font-weight:600;">Estimated All-Inclusive Offering</div>
+                    <div class="estimator-total" id="est-total">₹3,950</div>
+                    <p id="est-desc" style="font-size:0.875rem;margin-bottom:18px;">Includes 1 Lead Acharya, 2.5 Hours duration, Sealed Temple-Grade Samagri Box, and travel within city limits.</p>
+                    <a href="dashboard.html?tab=book" class="btn btn-primary w-full">Proceed With This Setup</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: TEMPLE-GRADE PURITY BENTO (3 HORIZONTAL PHOTO CARDS) ========== -->
+    <section class="section" aria-label="Samagri Purity Standards">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Ingredient Integrity</div>
+                <h2 class="h2-lg">Uncompromised Purity at the Altar</h2>
+                <p>No synthetic fillers or paraffin wax — every element entering your home prayer space is ethically temple-sourced.</p>
+            </div>
+
+            <div class="grid-3 odd-3">
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home2-quality-ghee.png" alt="Pure Bilona A2 cow ghee in brass container">
+                    </div>
+                    <div class="ritual-body">
+                        <h3>100% A2 Bilona Cow Ghee</h3>
+                        <p>Lab-tested pure Desi cow ghee sourced from indigenous Gaushalas for smokeless, fragrant Homa offerings.</p>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home2-quality-kalash.png" alt="Copper Kalash and sealed sacred Gangajal">
+                    </div>
+                    <div class="ritual-body">
+                        <h3>Sacred Gangajal &amp; Copper Vessels</h3>
+                        <p>Tamper-sealed Himalayan Gangajal and pure heavyweight copper vessels prepared for authentic Punyahavachanam.</p>
+                    </div>
+                </article>
+
+                <article class="ritual-card reveal">
+                    <div class="ritual-media">
+                        <img src="assets/images/home2-quality-incense.png" alt="Natural resin temple dhoop and cotton wicks">
+                    </div>
+                    <div class="ritual-body">
+                        <h3>Hand-Rolled Dhoop &amp; Wicks</h3>
+                        <p>Charcoal-free Loban, Chandan incense, and hand-spun organic cotton wicks free of artificial fragrance oils.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 7: LIVE VIRTUAL SANKALPA & PRASADAM ========== -->
+    <section class="section section-alt" aria-label="Live Virtual Sankalpa">
+        <div class="container">
+            <div class="split-grid">
+                <div>
+                    <div class="section-header left" style="margin-bottom:20px;">
+                        <div class="section-eyebrow">Global Devotee Access</div>
+                        <h2 class="h2-lg">Live E-Pooja With Blessed Prasadam Dispatch</h2>
+                        <p>Separated from family temples or residing overseas? Participate interactively via private HD video while our Acharya recites your family's Gotra and Nakshatra in real time.</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="dashboard.html?tab=book" class="btn btn-primary">Book Live Virtual Sankalpa</a>
+                        <a href="services.html" class="btn btn-secondary">View E-Pooja Catalog</a>
+                    </div>
+                </div>
+                <div class="samagri-visual reveal">
+                    <img src="assets/images/home2-virtual-pooja.png" alt="Priest conducting live streamed Vedic ritual for NRI family" style="aspect-ratio:4/3;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 8: DEVOTEE SANCTUARY MOSAIC ========== -->
+    <section class="section" aria-label="Ceremony Highlights Gallery">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Sanctuary Moments</div>
+                <h2 class="h2-lg">Glimpses of Home &amp; Temple Ceremonies</h2>
+                <p>Thoughtfully arranged altars prepared by VedaSetu priests across Indian homes and community spaces.</p>
+            </div>
+
+            <div class="mosaic-4">
+                <div class="mosaic-tile reveal">
+                    <img src="assets/images/home2-gallery-1.png" alt="Marigold and jasmine floral mandap decoration">
+                </div>
+                <div class="mosaic-tile reveal">
+                    <img src="assets/images/home2-gallery-2.png" alt="Sacred Kalash Sthapana arrangement at sunrise">
+                </div>
+                <div class="mosaic-tile reveal">
+                    <img src="assets/images/home2-gallery-3.png" alt="Vedic Purnahuti fire offering moment">
+                </div>
+                <div class="mosaic-tile reveal">
+                    <img src="assets/images/home2-gallery-4.png" alt="Traditional brass thali with blessed prasadam">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 9: TEMPLE & COMMUNITY ENDORSEMENTS ========== -->
+    <section class="section section-alt" aria-label="Temple Partner Endorsements">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">Community Trust</div>
+                <h2 class="h2-lg">Endorsed by Temples &amp; Heritage Homes</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-avatar">
+                        <img src="assets/images/home2-endorse-1.png" alt="Sri Vidya Trust representative">
+                    </div>
+                    <p class="testimonial-quote">"VedaSetu bridges young urban families with authentic Veda-Pathashala scholars without diluting a single Sanskrit verse or traditional Samagri standard."</p>
+                    <div class="testimonial-author">Sri Vidya Veda Trust</div>
+                    <div class="testimonial-ritual">Partner Endowment • Chennai</div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-avatar">
+                        <img src="assets/images/home2-endorse-2.png" alt="Kaveri Heritage Residence patron">
+                    </div>
+                    <p class="testimonial-quote">"We use the Annual Family Dharmic Pass for all four quarterly rituals, Ekadashi Archana, and ancestors' Shraddha dates seamlessly from one dashboard."</p>
+                    <div class="testimonial-author">Narayanan Family Residence</div>
+                    <div class="testimonial-ritual">Annual Pass Devotees • Hyderabad</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 10: FLUSH CONCIERGE SPLIT CTA ========== -->
+    <section class="cta-banner-section" aria-label="Schedule Concierge">
+        <img class="cta-banner-bg" src="assets/images/home2-cta-kalash.png" alt="" aria-hidden="true">
+        <div class="container">
+            <div class="cta-banner-inner">
+                <h2 class="h2-lg">Let Our Vedic Concierge Prepare Your Next Sacred Milestone</h2>
+                <p>Access our Devotee Dashboard to pick your ritual, view complete Samagri lists, and manage family bookings effortlessly.</p>
+                <div class="btn-group centered">
+                    <a href="dashboard.html" class="btn btn-primary btn-lg">Enter Devotee Dashboard</a>
+                    <a href="pricing.html" class="btn btn-on-dark-secondary btn-lg">Explore Family Plans</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Festival time filter
+    const fTabs = document.querySelectorAll('[data-fest-filter]');
+    const fCards = document.querySelectorAll('#festivalGrid article');
+    fTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            fTabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.festFilter;
+            fCards.forEach(card => {
+                card.style.display = (filter === 'all' || card.dataset.festTime === filter) ? 'flex' : 'none';
+            });
+        });
+    });
+
+    // Live Estimator
+    const ritualSel = document.getElementById('est-ritual');
+    const panditsSel = document.getElementById('est-pandits');
+    const samagriSel = document.getElementById('est-samagri');
+    const totalEl = document.getElementById('est-total');
+    const descEl = document.getElementById('est-desc');
+
+    function updateEstimate() {
+        if (!ritualSel || !panditsSel || !samagriSel) return;
+        const base = parseInt(ritualSel.value, 10);
+        const extraPandits = parseInt(panditsSel.value, 10);
+        const samagri = parseInt(samagriSel.value, 10);
+        const total = base + extraPandits + samagri;
+        const opt = ritualSel.options[ritualSel.selectedIndex];
+        const pLabel = panditsSel.options[panditsSel.selectedIndex].text.split('—')[0].trim();
+        const sLabel = samagriSel.options[samagriSel.selectedIndex].text.split('(')[0].trim();
+
+        totalEl.textContent = '₹' + total.toLocaleString('en-IN');
+        descEl.textContent = `Includes ${pLabel}, ${opt.dataset.hours} duration (${opt.dataset.name}), and ${sLabel}.`;
+    }
+
+    [ritualSel, panditsSel, samagriSel].forEach(el => {
+        if (el) el.addEventListener('change', updateEstimate);
+    });
+    updateEstimate();
+});
+</script>
+</body>
+</html>

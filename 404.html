@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Page Not Found | VedaSetu</title>
+    <meta name="description" content="This page could not be found on VedaSetu. Return to our sacred rituals and Vedic priest directory.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function(){try{if(localStorage.getItem('vs-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('vs-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();
+    </script>
+</head>
+<body class="fullscreen-page">
+
+<header class="fullscreen-topbar">
+    <a href="index.html" class="nav-logo" aria-label="VedaSetu Home">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#7A1C24"/>
+            <path d="M16 48V28C16 19.163 23.163 12 32 12C40.837 12 48 19.163 48 28V48" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 19C32 19 37 24.5 37 28.5C37 31.261 34.761 33.5 32 33.5C29.239 33.5 27 31.261 27 28.5C27 24.5 32 19 32 19Z" fill="#D97706"/>
+            <path d="M23 39C23 36.239 27.029 35 32 35C36.971 35 41 36.239 41 39C41 44.5 37.5 49 32 49C26.5 49 23 44.5 23 39Z" stroke="#FFFFFF" stroke-width="2.6"/>
+            <line x1="20" y1="51" x2="44" y2="51" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div class="nav-logo-text">
+            <span class="brand-top">Pooja &amp; Priest Booking</span>
+            <span class="brand-bottom">VedaSetu</span>
+        </div>
+    </a>
+    <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" onclick="toggleRTL()" class="nav-icon-btn auth-rtl-btn" title="Toggle RTL / LTR" aria-label="Toggle layout direction">
+            <span class="rtl-icon-wrap"><i class="fa-solid fa-right-left" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" onclick="toggleDark()" class="nav-icon-btn auth-dark-btn" title="Toggle Dark Mode" aria-label="Toggle dark mode">
+            <span class="theme-icon-wrap"><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
+        </button>
+    </div>
+</header>
+
+<main class="fullscreen-content">
+    <div class="fullscreen-glow" aria-hidden="true"></div>
+    <div class="fullscreen-box">
+        <div class="error-illustration">
+            <i class="fa-solid fa-dharmachakra error-bg-icon" aria-hidden="true"></i>
+            <div class="error-code">404</div>
+        </div>
+        <h1 class="error-subtitle">Sacred Page Not Found</h1>
+        <p class="error-desc">
+            The ritual guide or booking scroll you requested has moved or been archived. Return to our main sanctum to explore verified Vedic priests and auspicious Pooja services.
+        </p>
+        <div class="btn-group centered">
+            <a href="index.html" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                Back to Home
+            </a>
+            <a href="contact.html" class="btn btn-secondary btn-lg">Contact Support</a>
+        </div>
+        <div class="error-links-row">
+            <a href="services.html" class="link-primary">Pooja Services</a>
+            <span>•</span>
+            <a href="priests.html" class="link-primary">Vedic Priests</a>
+            <span>•</span>
+            <a href="pricing.html" class="link-primary">Dakshina Plans</a>
+            <span>•</span>
+            <a href="dashboard.html" class="link-primary">Devotee Dashboard</a>
+        </div>
+    </div>
+</main>
+
+<script src="components.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() { initAuthPage(); });
+</script>
+</body>
+</html>

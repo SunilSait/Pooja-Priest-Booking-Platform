@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devotee Dashboard | VedaSetu — Pooja &amp; Priest Booking</title>
+    <meta name="description" content="Book verified Vedic priests by ritual and date, inspect itemized Samagri checklists, and manage Dakshina payments in your VedaSetu Devotee Dashboard.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function(){try{if(localStorage.getItem('vs-dark')==='1'){document.documentElement.classList.add('dark')}if(localStorage.getItem('vs-rtl')==='1'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();
+    </script>
+</head>
+<body>
+
+<div class="dash-layout">
+    <div class="dash-sidebar-overlay" id="dashSidebarOverlay"></div>
+
+    <!-- Side Navigation Bar (Compact, No Unnecessary Scrolling) -->
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Dashboard Sidebar">
+        <div class="dash-sidebar-header">
+            <a href="index.html" class="nav-logo" aria-label="VedaSetu Home">
+                <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="64" height="64" rx="14" fill="#7A1C24"/>
+                    <path d="M16 48V28C16 19.163 23.163 12 32 12C40.837 12 48 19.163 48 28V48" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M32 19C32 19 37 24.5 37 28.5C37 31.261 34.761 33.5 32 33.5C29.239 33.5 27 31.261 27 28.5C27 24.5 32 19 32 19Z" fill="#D97706"/>
+                    <path d="M23 39C23 36.239 27.029 35 32 35C36.971 35 41 36.239 41 39C41 44.5 37.5 49 32 49C26.5 49 23 44.5 23 39Z" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <line x1="20" y1="51" x2="44" y2="51" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+                <div class="nav-logo-text">
+                    <span class="brand-top">Devotee Portal</span>
+                    <span class="brand-bottom">VedaSetu</span>
+                </div>
+            </a>
+        </div>
+
+        <nav class="dash-sidebar-nav">
+            <div class="dash-nav-label">Sacred Seva</div>
+            <button type="button" class="dash-nav-item active" data-tab="overview">
+                <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+                Overview
+            </button>
+            <button type="button" class="dash-nav-item" data-tab="book">
+                <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+                Book Priest &amp; Ritual
+            </button>
+            <button type="button" class="dash-nav-item" data-tab="bookings">
+                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                My Bookings
+            </button>
+            <button type="button" class="dash-nav-item" data-tab="samagri">
+                <i class="fa-solid fa-box" aria-hidden="true"></i>
+                Samagri Lists
+            </button>
+
+            <div class="dash-nav-label">Account</div>
+            <button type="button" class="dash-nav-item" data-tab="payments">
+                <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+                Payments &amp; Receipts
+            </button>
+            <button type="button" class="dash-nav-item" data-tab="settings">
+                <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                Settings
+            </button>
+        </nav>
+
+        <div class="dash-sidebar-footer">
+            <button type="button" class="dash-nav-item" id="logoutTriggerBtn">
+                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard Container -->
+    <div class="dash-main">
+        <header class="dash-header">
+            <div class="dash-header-left">
+                <button type="button" class="dash-mobile-toggle" id="dashMobileToggle" aria-label="Toggle dashboard menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <h1 class="dash-header-title" id="dashHeaderTitle">Devotee Dashboard Overview</h1>
+            </div>
+
+            <div class="dash-header-right">
+                <button type="button" class="nav-icon-btn" id="darkToggleNav" onclick="toggleDark()" aria-label="Toggle dark mode" title="Toggle Dark Mode">
+                    <span class="theme-icon-wrap"></span>
+                </button>
+                <button type="button" class="nav-icon-btn" id="rtlToggleNav" onclick="toggleRTL()" aria-label="Toggle RTL / LTR" title="Toggle RTL / LTR">
+                    <span class="rtl-icon-wrap"></span>
+                </button>
+                <div style="position:relative;">
+                    <button type="button" class="dash-notif-btn" id="notifBtn" aria-label="Notifications">
+                        <i class="fa-solid fa-bell" aria-hidden="true"></i>
+                        <span class="dash-notif-dot" id="notifDot"></span>
+                    </button>
+                    <div class="dash-notif-dropdown" id="notifDropdown">
+                        <div class="dash-notif-header">
+                            <h4 style="font-size:0.95rem;">Ritual Notifications</h4>
+                            <button type="button" style="background:none;border:none;color:var(--primary);font-size:0.78rem;font-weight:600;cursor:pointer;" onclick="document.getElementById('notifDot').style.display='none'; document.getElementById('notifDropdown').classList.remove('open');">Mark read</button>
+                        </div>
+                        <div>
+                            <div class="dash-notif-item">
+                                <strong style="display:block;margin-bottom:2px;">Samagri Box Dispatched</strong>
+                                Griha Pravesh 28-item sealed kit is out for delivery today.
+                            </div>
+                            <div class="dash-notif-item">
+                                <strong style="display:block;margin-bottom:2px;">Acharya Confirmed</strong>
+                                Acharya Raghavendra Shastri confirmed for Dec 14 (07:30 AM).
+                            </div>
+                            <div class="dash-notif-item">
+                                <strong style="display:block;margin-bottom:2px;">Pending Dakshina Balance</strong>
+                                Invoice #VS-2026-014 for Navagraha Shanti awaits confirmation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="dash-profile-btn" onclick="switchDashTab('settings')" aria-label="Devotee Profile" title="Aarav Nair — Profile Settings">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="dash-body">
+            <!-- ============ TAB 1: OVERVIEW ============ -->
+            <div class="dash-tab-content active" id="tab-overview">
+                <div class="dash-welcome">
+                    <h2>Namaste, Aarav Nair — Welcome to Your Devotee Dashboard</h2>
+                    <p>Your upcoming Griha Pravesh Pooja with Acharya Raghavendra Shastri is confirmed for Sunday, Dec 14 at 07:30 AM. Sealed Samagri status: Packed &amp; En Route.</p>
+                </div>
+
+                <div class="dash-metrics">
+                    <div class="dash-metric-card">
+                        <div class="metric-icon-box" style="margin-bottom:0;">
+                            <i class="fa-solid fa-calendar" aria-hidden="true"></i>
+                        </div>
+                        <div class="dash-metric-value" id="metric-upcoming">2</div>
+                        <div class="dash-metric-label">Upcoming Ceremonies</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="metric-icon-box" style="margin-bottom:0;">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        </div>
+                        <div class="dash-metric-value">14</div>
+                        <div class="dash-metric-label">Completed Rituals</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="metric-icon-box" style="margin-bottom:0;">
+                            <i class="fa-solid fa-box" aria-hidden="true"></i>
+                        </div>
+                        <div class="dash-metric-value">2 Kits</div>
+                        <div class="dash-metric-label">Samagri Kits Scheduled</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="metric-icon-box" style="margin-bottom:0;">
+                            <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+                        </div>
+                        <div class="dash-metric-value" id="metric-paid">₹18,400</div>
+                        <div class="dash-metric-label">Total Dakshina Paid (YTD)</div>
+                    </div>
+                </div>
+
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h3 style="font-size:1.1rem;">Upcoming &amp; Recent Ritual Bookings</h3>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="switchDashTab('book')">+ Book New Ritual</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Ceremony</th>
+                                    <th>Assigned Priest</th>
+                                    <th>Muhurat Date &amp; Time</th>
+                                    <th>Samagri Kit</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overviewBookingsBody">
+                                <tr>
+                                    <td><strong>Griha Pravesh &amp; Vastu Pooja</strong></td>
+                                    <td>Acharya Raghavendra Shastri</td>
+                                    <td>Dec 14, 2026 • 07:30 AM</td>
+                                    <td>28-Item Sealed Box</td>
+                                    <td><span class="dash-status completed"><span class="dash-status-dot"></span> Confirmed</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Navagraha Shanti Homa</strong></td>
+                                    <td>Vidwan Subramanian S.</td>
+                                    <td>Dec 25, 2026 • 09:00 AM</td>
+                                    <td>24-Item Homa Kit</td>
+                                    <td><span class="dash-status pending"><span class="dash-status-dot"></span> Payment Due</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Satyanarayan Vrat Katha</strong></td>
+                                    <td>Pandit Vishwanath Dwivedi</td>
+                                    <td>Nov 15, 2026 • 06:00 PM</td>
+                                    <td>18-Item Katha Kit</td>
+                                    <td><span class="dash-status active"><span class="dash-status-dot"></span> Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="dash-panel" style="margin-bottom:0;">
+                        <h3 style="font-size:1.05rem;margin-bottom:14px;">Quick Devotee Actions</h3>
+                        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+                            <button type="button" class="btn btn-secondary w-full" onclick="switchDashTab('book')">Book Priest by Date</button>
+                            <button type="button" class="btn btn-secondary w-full" onclick="switchDashTab('samagri')">Check Samagri List</button>
+                            <button type="button" class="btn btn-secondary w-full" onclick="switchDashTab('payments')">Manage Payments</button>
+                            <button type="button" class="btn btn-secondary w-full" onclick="switchDashTab('settings')">Update Gotra / Info</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel" style="margin-bottom:0;">
+                        <h3 style="font-size:1.05rem;margin-bottom:10px;">Family Sankalpa Profile</h3>
+                        <p style="font-size:0.88rem;margin-bottom:14px;">Saved once so your Priest has exact lineage details ready prior to ceremony.</p>
+                        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light);font-size:0.86rem;">
+                            <span style="color:var(--text-muted);">Gotra</span>
+                            <strong>Kashyapa Gotra</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light);font-size:0.86rem;">
+                            <span style="color:var(--text-muted);">Janma Nakshatra</span>
+                            <strong>Rohini (Vrishabha)</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.86rem;">
+                            <span style="color:var(--text-muted);">Preferred Vidhi</span>
+                            <strong>South Indian Smartha • Tamil</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ TAB 2: BOOK PRIEST BY RITUAL & DATE ============ -->
+            <div class="dash-tab-content" id="tab-book">
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 style="font-size:1.25rem;">Book a Verified Priest by Ritual &amp; Date</h2>
+                        <span class="dash-status active"><span class="dash-status-dot"></span> Instant Muhurat Confirmation</span>
+                    </div>
+
+                    <form id="bookPriestForm">
+                        <div class="grid-2" style="gap:24px;">
+                            <div>
+                                <div class="form-group">
+                                    <label class="form-label" for="bk-ritual">1. Select Sacred Ritual</label>
+                                    <select id="bk-ritual" class="form-input" required>
+                                        <option value="Satyanarayan Katha" data-fee="3100">Satyanarayan Vrat Katha (₹3,100)</option>
+                                        <option value="Griha Pravesh Pooja" data-fee="6500">Griha Pravesh &amp; Vastu Pooja (₹6,500)</option>
+                                        <option value="Ganapati Homa" data-fee="4200">Maha Ganapati Homam (₹4,200)</option>
+                                        <option value="Rudrabhishek" data-fee="4800">Laghu Rudrabhishek (₹4,800)</option>
+                                        <option value="Navagraha Shanti" data-fee="5400">Navagraha Shanti Homa (₹5,400)</option>
+                                        <option value="Lakshmi Kubera Pooja" data-fee="3600">Lakshmi Kubera Pooja (₹3,600)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="bk-date">2. Select Auspicious Date</label>
+                                    <input type="date" id="bk-date" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="bk-slot">3. Choose Shubh Muhurat Slot</label>
+                                    <select id="bk-slot" class="form-input">
+                                        <option value="06:30 AM">Brahma / Sunrise Muhurat (06:30 AM – 08:30 AM)</option>
+                                        <option value="09:15 AM">Abhijit Morning Slot (09:15 AM – 11:30 AM)</option>
+                                        <option value="05:45 PM">Pradosh Evening Slot (05:45 PM – 07:45 PM)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="bk-samagri">4. Samagri Kit Option</label>
+                                    <select id="bk-samagri" class="form-input">
+                                        <option value="Sealed Samagri Box Included (+₹850)" data-kit="850">Include VedaSetu Sealed Samagri Box (+₹850)</option>
+                                        <option value="Self-Arranged Checklist Only" data-kit="0">Use Checklist Only — Self-Arrange Samagri (₹0)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="form-label" style="margin-bottom:10px;">5. Select Available Vedic Priest</label>
+                                <div style="display:flex;flex-direction:column;gap:12px;" id="priestCardsPicker">
+                                    <label class="dash-priest-option selected">
+                                        <input type="radio" name="selectedPriest" value="Acharya Raghavendra Shastri" checked style="accent-color:var(--primary);">
+                                        <img src="assets/images/dash-priest-1.png" alt="Acharya Raghavendra Shastri">
+                                        <div>
+                                            <strong style="display:block;font-size:0.92rem;">Acharya Raghavendra Shastri</strong>
+                                            <span style="font-size:0.78rem;color:var(--text-muted);">Krishna Yajurveda • Kannada, Hindi, English • 4.98 <i class="fa-solid fa-star" style="font-size:0.7rem;" aria-hidden="true"></i></span>
+                                        </div>
+                                    </label>
+                                    <label class="dash-priest-option">
+                                        <input type="radio" name="selectedPriest" value="Pandit Vishwanath Dwivedi" style="accent-color:var(--primary);">
+                                        <img src="assets/images/dash-priest-2.png" alt="Pandit Vishwanath Dwivedi">
+                                        <div>
+                                            <strong style="display:block;font-size:0.92rem;">Pandit Vishwanath Dwivedi</strong>
+                                            <span style="font-size:0.78rem;color:var(--text-muted);">Shukla Yajurveda • Hindi, Sanskrit, English • 4.95 <i class="fa-solid fa-star" style="font-size:0.7rem;" aria-hidden="true"></i></span>
+                                        </div>
+                                    </label>
+                                    <label class="dash-priest-option">
+                                        <input type="radio" name="selectedPriest" value="Vidwan Subramanian S." style="accent-color:var(--primary);">
+                                        <img src="assets/images/dash-priest-3.png" alt="Vidwan Subramanian S.">
+                                        <div>
+                                            <strong style="display:block;font-size:0.92rem;">Vidwan Subramanian S.</strong>
+                                            <span style="font-size:0.78rem;color:var(--text-muted);">Agama &amp; Smartha • Tamil, Telugu, English • 4.97 <i class="fa-solid fa-star" style="font-size:0.7rem;" aria-hidden="true"></i></span>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div style="margin-top:20px;padding:16px;border-radius:var(--radius-md);background:var(--bg-alt);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-size:0.88rem;color:var(--text-secondary);">Total Booking Dakshina:</span>
+                                    <strong id="bk-total-label" style="font-family:var(--font-heading);font-size:1.35rem;color:var(--primary);">₹3,950</strong>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg w-full" style="margin-top:16px;">Confirm Priest &amp; Date Booking</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ============ TAB 3: MY BOOKINGS ============ -->
+            <div class="dash-tab-content" id="tab-bookings">
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h2 style="font-size:1.2rem;">My Scheduled Ceremonies</h2>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                            <input type="text" id="bookingSearchInput" class="form-input" style="height:38px;width:220px;" placeholder="Search ritual or priest...">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="switchDashTab('book')">New Booking</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Ritual</th>
+                                    <th>Priest</th>
+                                    <th>Muhurat Date</th>
+                                    <th>Samagri</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <tr>
+                                    <td><strong>#VS-842</strong></td>
+                                    <td>Griha Pravesh &amp; Vastu Pooja</td>
+                                    <td>Acharya Raghavendra Shastri</td>
+                                    <td>Dec 14, 2026 • 07:30 AM</td>
+                                    <td>Sealed Kit En Route</td>
+                                    <td><span class="dash-status completed"><span class="dash-status-dot"></span> Confirmed</span></td>
+                                    <td><button type="button" class="btn btn-secondary btn-sm" onclick="switchDashTab('samagri')">View Samagri</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#VS-851</strong></td>
+                                    <td>Navagraha Shanti Homa</td>
+                                    <td>Vidwan Subramanian S.</td>
+                                    <td>Dec 25, 2026 • 09:00 AM</td>
+                                    <td>24-Item Homa Kit</td>
+                                    <td><span class="dash-status pending"><span class="dash-status-dot"></span> Payment Due</span></td>
+                                    <td><button type="button" class="btn btn-primary btn-sm" onclick="switchDashTab('payments')">Pay Dakshina</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#VS-790</strong></td>
+                                    <td>Satyanarayan Vrat Katha</td>
+                                    <td>Pandit Vishwanath Dwivedi</td>
+                                    <td>Nov 15, 2026 • 06:00 PM</td>
+                                    <td>Delivered</td>
+                                    <td><span class="dash-status active"><span class="dash-status-dot"></span> Completed</span></td>
+                                    <td><button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Muhurat & Dakshina receipt downloaded.')">Receipt</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ TAB 4: SAMAGRI LISTS ============ -->
+            <div class="dash-tab-content" id="tab-samagri">
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <div>
+                            <h2 style="font-size:1.2rem;">Interactive Samagri Preparation Checklists</h2>
+                            <p style="font-size:0.86rem;">Track items included in your VedaSetu Sealed Box alongside fresh perishable items for your home altar.</p>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print();">Print Checklist</button>
+                    </div>
+
+                    <div class="samagri-tabs" style="justify-content:flex-start;margin-bottom:20px;">
+                        <button type="button" class="tab-pill active" data-dash-samagri="griha">Griha Pravesh (28 Items)</button>
+                        <button type="button" class="tab-pill" data-dash-samagri="satya">Satyanarayan (18 Items)</button>
+                        <button type="button" class="tab-pill" data-dash-samagri="homa">Ganapati Homa (24 Items)</button>
+                    </div>
+
+                    <div id="dashSamagriContainer"></div>
+                </div>
+            </div>
+
+            <!-- ============ TAB 5: PAYMENTS & RECEIPTS ============ -->
+            <div class="dash-tab-content" id="tab-payments">
+                <div class="dash-metrics dash-metrics-3">
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-value" id="pay-due-val">₹5,400</div>
+                        <div class="dash-metric-label">Current Pending Dakshina</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-value" id="pay-ytd-val">₹18,400</div>
+                        <div class="dash-metric-label">Year-to-Date Paid</div>
+                    </div>
+                    <div class="dash-metric-card">
+                        <div class="dash-metric-value">2 Credits</div>
+                        <div class="dash-metric-label">Annual Family Pass Balance</div>
+                    </div>
+                </div>
+
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <h3 style="font-size:1.1rem;">Dakshina Invoices &amp; Payment History</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Ceremony &amp; Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <tr>
+                                    <td><strong>INV-2026-014</strong></td>
+                                    <td>Navagraha Shanti Homa • Dec 25</td>
+                                    <td>₹5,400</td>
+                                    <td><span class="dash-status pending"><span class="dash-status-dot"></span> Due</span></td>
+                                    <td><button type="button" class="btn btn-primary btn-sm" onclick="markInvoicePaid(this, 5400)">Pay Now</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>INV-2026-011</strong></td>
+                                    <td>Griha Pravesh &amp; Vastu • Dec 14</td>
+                                    <td>₹6,500</td>
+                                    <td><span class="dash-status completed"><span class="dash-status-dot"></span> Paid</span></td>
+                                    <td><button type="button" class="btn btn-secondary btn-sm" onclick="showToast('PDF receipt INV-2026-011 downloaded.')">Download PDF</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>INV-2026-008</strong></td>
+                                    <td>Satyanarayan Katha • Nov 15</td>
+                                    <td>₹3,100</td>
+                                    <td><span class="dash-status completed"><span class="dash-status-dot"></span> Paid</span></td>
+                                    <td><button type="button" class="btn btn-secondary btn-sm" onclick="showToast('PDF receipt INV-2026-008 downloaded.')">Download PDF</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="dash-panel" style="margin-bottom:0;">
+                        <h3 style="font-size:1.05rem;margin-bottom:14px;">Saved Payment Methods</h3>
+                        <div style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+                            <div>
+                                <strong style="display:block;font-size:0.9rem;">UPI ID: aarav.nair@okicici</strong>
+                                <span style="font-size:0.78rem;color:var(--text-muted);">Primary Auto-Checkout • Verified</span>
+                            </div>
+                            <span class="dash-status completed">Default</span>
+                        </div>
+                        <div style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;justify-content:space-between;align-items:center;">
+                            <div>
+                                <strong style="display:block;font-size:0.9rem;">HDFC Visa ending in 4812</strong>
+                                <span style="font-size:0.78rem;color:var(--text-muted);">Expires 09/2028</span>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="showToast('HDFC Visa set as default method.')">Set Default</button>
+                        </div>
+                    </div>
+                    <div class="dash-panel" style="margin-bottom:0;">
+                        <h3 style="font-size:1.05rem;margin-bottom:14px;">Devotee Receipt Preferences</h3>
+                        <p style="font-size:0.86rem;margin-bottom:14px;">GST-compliant invoices and Sankalpa completion certificates are automatically emailed to <strong>aarav.nair@example.com</strong>.</p>
+                        <button type="button" class="btn btn-secondary" onclick="showToast('2026 YTD Dakshina ledger downloaded.');">Export 2026 Annual Ledger</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ TAB 6: SETTINGS ============ -->
+            <div class="dash-tab-content" id="tab-settings">
+                <div class="grid-2">
+                    <div class="dash-panel" style="margin-bottom:0;">
+                        <h2 style="font-size:1.15rem;margin-bottom:16px;">Devotee &amp; Family Sankalpa Details</h2>
+                        <form onsubmit="event.preventDefault(); showToast('Sankalpa & household details saved.');">
+                            <div class="form-group">
+                                <label class="form-label" for="set-name">Primary Yajamana Name</label>
+                                <input type="text" id="set-name" class="form-input" value="Aarav Nair">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="set-gotra">Family Gotra</label>
+                                <input type="text" id="set-gotra" class="form-input" value="Kashyapa Gotra">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="set-nakshatra">Janma Nakshatra &amp; Rashi</label>
+                                <input type="text" id="set-nakshatra" class="form-input" value="Rohini Nakshatra • Vrishabha Rashi">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="set-address">Ceremony Address</label>
+                                <input type="text" id="set-address" class="form-input" value="Apt 402, Lotus Enclave, Indiranagar, Bengaluru">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full">Save Profile Settings</button>
+                        </form>
+                    </div>
+
+                    <div class="dash-panel" style="margin-bottom:0;">
+                        <h2 style="font-size:1.15rem;margin-bottom:16px;">Alert &amp; Panchang Preferences</h2>
+                        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="al-muhurat" checked>
+                                <label for="al-muhurat">SMS &amp; WhatsApp Muhurat arrival updates</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="al-samagri" checked>
+                                <label for="al-samagri">Samagri kit dispatch tracking</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="al-ekadashi" checked>
+                                <label for="al-ekadashi">Monthly Ekadashi &amp; Pradosh reminders</label>
+                            </div>
+                        </div>
+                        <div style="padding:18px;border-radius:var(--radius-md);background:var(--bg-alt);border:1px solid var(--border);">
+                            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.86rem;">
+                                <span style="color:var(--text-muted);">Current Plan</span>
+                                <strong>Punya Sankalpa + Samagri</strong>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.86rem;">
+                                <span style="color:var(--text-muted);">Preferred Tradition</span>
+                                <strong>South Indian Smartha</strong>
+                            </div>
+                            <a href="pricing.html" class="btn btn-secondary w-full" style="margin-top:16px;">Explore Annual Family Pass</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<div class="dash-modal-overlay" id="logoutModalOverlay" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <div class="dash-modal">
+        <h3 id="logoutTitle" style="font-size:1.25rem;margin-bottom:8px;">Sign Out of VedaSetu Portal?</h3>
+        <p style="font-size:0.9rem;margin-bottom:22px;">Your scheduled Muhurat slots and Samagri checklists remain safely saved.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <button type="button" class="btn btn-secondary w-full" id="cancelLogoutBtn">Cancel</button>
+            <a href="login.html" class="btn btn-primary w-full">Yes, Log Out</a>
+        </div>
+    </div>
+</div>
+
+<script src="components.js"></script>
+<script>
+const SAMAGRI_DATA = {
+    griha: {
+        title: 'Griha Pravesh & Vastu Pooja Checklist',
+        packed: ['Heavyweight Copper Kalash', 'Vastu Copper Tortoise & Yantra', 'Navadhanya 9-Grain Pack', '500ml A2 Bilona Cow Ghee', 'Mango Samidha Wood Bundle (2kg)', 'Haldi, Kumkum, Ashtagandha', 'Sacred Akhand Diya & Cotton Wicks', 'Darbha Kusha Grass & Thread'],
+        home: ['Fresh Mango Leaves Bunch', '2 Whole Coconuts With Husk', '1 Litre Fresh Cow Milk (for kitchen boil)', '5 Types of Fresh Fruits & Betel Leaves', 'Marigold & Jasmine Door Toran']
+    },
+    satya: {
+        title: 'Satyanarayan Vrat Katha Checklist',
+        packed: ['Copper Panchapatra & Uddharani', 'Tulsi & Sandalwood Chandan', '20 Betel Nuts & Sacred Thread', 'Panchamrit Dry Fruit Sachet', 'Yellow Turmeric Akshata Rice', 'Printed Satyanarayan Katha Booklet'],
+        home: ['Semolina (Sooji), Sugar & Banana for Prasad', 'Fresh Tulsi Leaves & Rose Garland', '2 Coconuts & Betel Leaves', 'Raw Milk & Honey for Panchamrit']
+    },
+    homa: {
+        title: 'Maha Ganapati Homam Checklist',
+        packed: ['Sun-Dried Mango & Arka Samidha', '9 Navagraha Specific Wood Twigs', 'Herbal Havan Samagri (500g)', 'Pure Bhimseni Camphor', 'Purnahuti Dry Coconut & Red Silk Cloth', '750ml A2 Bilona Cow Ghee'],
+        home: ['Fresh Durva Grass (21 Blades)', 'Modak or Besan Laddu Naivedyam', 'Red Hibiscus & Marigold Flowers', '1 Banana Leaf & Brass Tray']
+    }
+};
+
+function renderSamagriList(key) {
+    const data = SAMAGRI_DATA[key] || SAMAGRI_DATA.griha;
+    const container = document.getElementById('dashSamagriContainer');
+    if (!container) return;
+
+    container.innerHTML = `
+        <h3 style="font-size:1.1rem;margin-bottom:14px;">${data.title}</h3>
+        <div class="grid-2" style="gap:20px;">
+            <div style="padding:18px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-alt);">
+                <h4 style="font-size:0.95rem;margin-bottom:12px;color:var(--primary);">Included in Sealed VedaSetu Kit</h4>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    ${data.packed.map((item, i) => `
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="pk-${key}-${i}" checked>
+                            <label for="pk-${key}-${i}">${item}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            <div style="padding:18px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-alt);">
+                <h4 style="font-size:0.95rem;margin-bottom:12px;color:var(--secondary-hover);">Fresh Perishable Items (Devotee Home)</h4>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    ${data.home.map((item, i) => `
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="hm-${key}-${i}">
+                            <label for="hm-${key}-${i}">${item}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function switchDashTab(tabId) {
+    const titles = {
+        overview: 'Devotee Dashboard Overview',
+        book: 'Book Priest & Ritual',
+        bookings: 'My Scheduled Bookings',
+        samagri: 'Samagri Checklists',
+        payments: 'Payments & Receipts',
+        settings: 'Devotee & Sankalpa Settings'
+    };
+
+    document.querySelectorAll('.dash-nav-item[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.dash-tab-content').forEach(tab => {
+        tab.classList.toggle('active', tab.id === 'tab-' + tabId);
+    });
+
+    const titleEl = document.getElementById('dashHeaderTitle');
+    if (titleEl && titles[tabId]) titleEl.textContent = titles[tabId];
+
+    document.getElementById('dashSidebar')?.classList.remove('open');
+    document.getElementById('dashSidebarOverlay')?.classList.remove('open');
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}
+window.switchDashTab = switchDashTab;
+
+let pendingDue = 5400;
+let ytdPaid = 18400;
+function markInvoicePaid(btn, amount) {
+    const row = btn.closest('tr');
+    if (!row) return;
+    const statusCell = row.cells[3];
+    const actionCell = row.cells[4];
+    statusCell.innerHTML = '<span class="dash-status completed"><span class="dash-status-dot"></span> Paid</span>';
+    actionCell.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" onclick="showToast('Receipt downloaded.')">Download PDF</button>`;
+    pendingDue = Math.max(0, pendingDue - amount);
+    ytdPaid += amount;
+    document.getElementById('pay-due-val').textContent = '₹' + pendingDue.toLocaleString('en-IN');
+    document.getElementById('pay-ytd-val').textContent = '₹' + ytdPaid.toLocaleString('en-IN');
+    document.getElementById('metric-paid').textContent = '₹' + ytdPaid.toLocaleString('en-IN');
+    showToast('Dakshina payment completed! Receipt generated.');
+}
+window.markInvoicePaid = markInvoicePaid;
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderSamagriList('griha');
+
+    document.querySelectorAll('.dash-nav-item[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchDashTab(btn.dataset.tab));
+    });
+
+    // Samagri tabs inside dashboard
+    document.querySelectorAll('[data-dash-samagri]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-dash-samagri]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderSamagriList(btn.dataset.dashSamagri);
+        });
+    });
+
+    // Priest card radio selection highlight & live total
+    const ritualSel = document.getElementById('bk-ritual');
+    const samagriSel = document.getElementById('bk-samagri');
+    const totalLabel = document.getElementById('bk-total-label');
+    function updateBookingPrice() {
+        if (!ritualSel || !samagriSel || !totalLabel) return;
+        const rFee = parseInt(ritualSel.options[ritualSel.selectedIndex].dataset.fee || '3100', 10);
+        const kFee = parseInt(samagriSel.options[samagriSel.selectedIndex].dataset.kit || '0', 10);
+        totalLabel.textContent = '₹' + (rFee + kFee).toLocaleString('en-IN');
+    }
+    ritualSel?.addEventListener('change', updateBookingPrice);
+    samagriSel?.addEventListener('change', updateBookingPrice);
+
+    document.querySelectorAll('#priestCardsPicker input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            document.querySelectorAll('.dash-priest-option').forEach(l => l.classList.remove('selected'));
+            radio.closest('.dash-priest-option')?.classList.add('selected');
+        });
+    });
+
+    // Default booking date + URL param prefill
+    const dateEl = document.getElementById('bk-date');
+    if (dateEl) {
+        const d = new Date();
+        d.setDate(d.getDate() + 10);
+        dateEl.value = d.toISOString().split('T')[0];
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tab')) switchDashTab(params.get('tab'));
+    if (params.get('ritual') && ritualSel) {
+        for (const opt of ritualSel.options) {
+            if (opt.value === params.get('ritual')) opt.selected = true;
+        }
+    }
+    if (params.get('date') && dateEl) dateEl.value = params.get('date');
+    if (params.get('priest')) {
+        document.querySelectorAll('#priestCardsPicker input[type="radio"]').forEach(r => {
+            if (r.value.toLowerCase().includes(params.get('priest').toLowerCase())) {
+                r.checked = true;
+                document.querySelectorAll('.dash-priest-option').forEach(l => l.classList.remove('selected'));
+                r.closest('.dash-priest-option')?.classList.add('selected');
+            }
+        });
+    }
+    updateBookingPrice();
+
+    // Live Booking Form Submission
+    document.getElementById('bookPriestForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ritual = ritualSel.value;
+        const dateVal = dateEl.value;
+        const slot = document.getElementById('bk-slot').value;
+        const samagri = samagriSel.value;
+        const priest = document.querySelector('#priestCardsPicker input:checked')?.value || 'Acharya Raghavendra Shastri';
+        const amount = parseInt(ritualSel.options[ritualSel.selectedIndex].dataset.fee, 10) +
+                       parseInt(samagriSel.options[samagriSel.selectedIndex].dataset.kit, 10);
+        const idNum = Math.floor(860 + Math.random() * 120);
+
+        // Append to My Bookings & Overview
+        const bookingRow = `<tr>
+            <td><strong>#VS-${idNum}</strong></td>
+            <td>${ritual}</td>
+            <td>${priest}</td>
+            <td>${dateVal} • ${slot}</td>
+            <td>${samagri.includes('Included') ? 'Sealed Kit Scheduled' : 'Self-Arranged'}</td>
+            <td><span class="dash-status pending"><span class="dash-status-dot"></span> Payment Due</span></td>
+            <td><button type="button" class="btn btn-primary btn-sm" onclick="switchDashTab('payments')">Pay Dakshina</button></td>
+        </tr>`;
+        document.getElementById('bookingsTableBody').insertAdjacentHTML('afterbegin', bookingRow);
+
+        document.getElementById('overviewBookingsBody').insertAdjacentHTML('afterbegin', `<tr>
+            <td><strong>${ritual}</strong></td>
+            <td>${priest}</td>
+            <td>${dateVal} • ${slot}</td>
+            <td>${samagri.includes('Included') ? 'Sealed Kit' : 'Checklist'}</td>
+            <td><span class="dash-status pending"><span class="dash-status-dot"></span> Payment Due</span></td>
+        </tr>`);
+
+        // Append Invoice
+        document.getElementById('paymentsTableBody').insertAdjacentHTML('afterbegin', `<tr>
+            <td><strong>INV-2026-0${idNum}</strong></td>
+            <td>${ritual} • ${dateVal}</td>
+            <td>₹${amount.toLocaleString('en-IN')}</td>
+            <td><span class="dash-status pending"><span class="dash-status-dot"></span> Due</span></td>
+            <td><button type="button" class="btn btn-primary btn-sm" onclick="markInvoicePaid(this, ${amount})">Pay Now</button></td>
+        </tr>`);
+
+        pendingDue += amount;
+        document.getElementById('pay-due-val').textContent = '₹' + pendingDue.toLocaleString('en-IN');
+        const upEl = document.getElementById('metric-upcoming');
+        upEl.textContent = String(parseInt(upEl.textContent, 10) + 1);
+
+        showToast(`Booking #VS-${idNum} reserved with ${priest}!`);
+        switchDashTab('bookings');
+    });
+
+    // Search bookings
+    document.getElementById('bookingSearchInput')?.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        document.querySelectorAll('#bookingsTableBody tr').forEach(tr => {
+            tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+    });
+
+    // Mobile sidebar drawer
+    const sidebar = document.getElementById('dashSidebar');
+    const overlay = document.getElementById('dashSidebarOverlay');
+    document.getElementById('dashMobileToggle')?.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('open');
+    });
+    overlay?.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+    });
+
+    // Notifications dropdown
+    const notifBtn = document.getElementById('notifBtn');
+    const notifDd = document.getElementById('notifDropdown');
+    notifBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifDd.classList.toggle('open');
+    });
+    document.addEventListener('click', () => notifDd?.classList.remove('open'));
+
+    // Logout modal
+    const modal = document.getElementById('logoutModalOverlay');
+    document.getElementById('logoutTriggerBtn')?.addEventListener('click', () => modal?.classList.add('open'));
+    document.getElementById('cancelLogoutBtn')?.addEventListener('click', () => modal?.classList.remove('open'));
+    modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
