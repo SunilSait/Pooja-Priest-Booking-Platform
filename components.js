@@ -397,6 +397,7 @@ function toggleRTL() {
         localStorage.setItem('vs-rtl', isRTL ? '0' : '1');
     } catch (e) {}
     updateRTLIndicators();
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 }
 
 function updateRTLIndicators() {
@@ -441,6 +442,33 @@ function initFAQ() {
                 btn.setAttribute('aria-expanded', 'true');
             }
         });
+    });
+}
+
+/* ---- Responsive Stacked Tables (Zero Mobile Sidescroll) ---- */
+function initResponsiveTables() {
+    const tables = document.querySelectorAll('.clean-table');
+    if (!tables.length) return;
+
+    const labelTableRows = (table) => {
+        const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        if (!headers.length) return;
+        table.querySelectorAll('tbody tr').forEach(tr => {
+            Array.from(tr.cells).forEach((td, idx) => {
+                if (headers[idx] && !td.dataset.label) {
+                    td.dataset.label = headers[idx];
+                }
+            });
+        });
+    };
+
+    tables.forEach(table => {
+        labelTableRows(table);
+        const tbody = table.querySelector('tbody');
+        if (tbody && 'MutationObserver' in window) {
+            const obs = new MutationObserver(() => labelTableRows(table));
+            obs.observe(tbody, { childList: true });
+        }
     });
 }
 
@@ -552,8 +580,12 @@ function initSupplementalSections() {
     if (deskBtns.length && deskTitle) {
         deskBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                deskBtns.forEach(b => b.classList.remove('active'));
+                deskBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
                 btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
                 const item = deskData[btn.dataset.deskKey];
                 if (!item) return;
                 deskTitle.textContent = item.title;
@@ -1673,6 +1705,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initFAQ();
+    initResponsiveTables();
     initScrollReveal();
     initCounters();
     initSupplementalSections();

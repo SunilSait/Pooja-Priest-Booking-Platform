@@ -210,7 +210,7 @@
                 <div class="grid-2">
                     <div class="dash-panel" style="margin-bottom:0;">
                         <h3 style="font-size:1.05rem;margin-bottom:14px;">Quick Devotee Actions</h3>
-                        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+                        <div class="dash-quick-grid">
                             <button type="button" class="btn btn-secondary w-full" onclick="switchDashTab('book')">Book Priest by Date</button>
                             <button type="button" class="btn btn-secondary w-full" onclick="switchDashTab('samagri')">Check Samagri List</button>
                             <button type="button" class="btn btn-secondary w-full" onclick="switchDashTab('payments')">Manage Payments</button>
@@ -227,15 +227,15 @@
                     <div class="dash-panel" style="margin-bottom:0;">
                         <h3 style="font-size:1.05rem;margin-bottom:10px;">Family Sankalpa Profile</h3>
                         <p style="font-size:0.88rem;margin-bottom:14px;">Saved once so your Priest has exact lineage details ready prior to ceremony.</p>
-                        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light);font-size:0.86rem;">
+                        <div class="dash-kv-row dash-kv-bordered">
                             <span style="color:var(--text-muted);">Gotra</span>
                             <strong>Kashyapa Gotra</strong>
                         </div>
-                        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light);font-size:0.86rem;">
+                        <div class="dash-kv-row dash-kv-bordered">
                             <span style="color:var(--text-muted);">Janma Nakshatra</span>
                             <strong>Rohini (Vrishabha)</strong>
                         </div>
-                        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.86rem;">
+                        <div class="dash-kv-row">
                             <span style="color:var(--text-muted);">Preferred Vidhi</span>
                             <strong>South Indian Smartha • Tamil</strong>
                         </div>
@@ -249,15 +249,15 @@
                             <span class="dash-status completed">Dec 14 • Shukla Panchami</span>
                         </div>
                         <div class="dash-info-card" style="margin-bottom:14px;">
-                            <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:6px;">
+                            <div class="dash-kv-row compact" style="margin-bottom:6px;">
                                 <span style="color:var(--text-muted);">Selected Ritual</span>
                                 <strong>Griha Pravesh &amp; Vastu Pooja</strong>
                             </div>
-                            <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:6px;">
+                            <div class="dash-kv-row compact" style="margin-bottom:6px;">
                                 <span style="color:var(--text-muted);">Muhurat Window</span>
                                 <strong>07:30 AM – 09:45 AM (Shravana)</strong>
                             </div>
-                            <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+                            <div class="dash-kv-row compact">
                                 <span style="color:var(--text-muted);">Rahu Kaal Safeguard</span>
                                 <strong>Cleared (04:30 PM – 06:00 PM)</strong>
                             </div>
@@ -385,7 +385,7 @@
                         <h3 style="font-size:1.08rem;">Pre-Booking Vedic Standards &amp; Guarantees</h3>
                         <span style="font-size:0.82rem;color:var(--text-muted);">Included with every confirmed reservation</span>
                     </div>
-                    <div class="grid-3" style="gap:16px;">
+                    <div class="grid-3 odd-3" style="gap:16px;">
                         <div class="dash-info-card">
                             <h4><i class="fa-solid fa-clock" aria-hidden="true"></i> 25-Min Early Arrival</h4>
                             <p>Verified Pathashala priests arrive 25 minutes before your Muhurat window to arrange the copper Kalash and Kundam calmly.</p>
@@ -407,8 +407,8 @@
                 <div class="dash-panel">
                     <div class="dash-panel-header">
                         <h2 style="font-size:1.2rem;">My Scheduled Ceremonies</h2>
-                        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-                            <input type="text" id="bookingSearchInput" class="form-input" style="height:38px;width:220px;" placeholder="Search ritual or priest...">
+                        <div class="dash-booking-tools">
+                            <input type="text" id="bookingSearchInput" class="form-input dash-booking-search" placeholder="Search ritual or priest...">
                             <button type="button" class="btn btn-primary btn-sm" onclick="switchDashTab('book')">New Booking</button>
                         </div>
                     </div>
@@ -488,15 +488,15 @@
                     <div class="dash-panel" style="margin-bottom:0;">
                         <h3 style="font-size:1.05rem;margin-bottom:12px;">Active Kit Dispatch &amp; Concierge Info</h3>
                         <div class="dash-info-card">
-                            <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:6px;">
+                            <div class="dash-kv-row compact" style="margin-bottom:6px;">
                                 <span style="color:var(--text-muted);">Booking Reference</span>
                                 <strong>#VS-842 • Griha Pravesh</strong>
                             </div>
-                            <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:6px;">
+                            <div class="dash-kv-row compact" style="margin-bottom:6px;">
                                 <span style="color:var(--text-muted);">Dispatch Status</span>
                                 <strong>Sacred Express • In Transit</strong>
                             </div>
-                            <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:12px;">
+                            <div class="dash-kv-row compact" style="margin-bottom:12px;">
                                 <span style="color:var(--text-muted);">Expected Drop-off</span>
                                 <strong>Dec 13, 2026 by 05:00 PM</strong>
                             </div>
@@ -572,15 +572,15 @@
                         <h3 style="font-size:1.05rem;margin-bottom:12px;">Quick Home Vessel Preparation Guide</h3>
                         <div class="dash-info-card">
                             <p style="margin-bottom:10px;">Completing these simple preparations ensures your Acharya begins Abhishekam &amp; Deepa Prajwalan right at the Muhurat start:</p>
-                            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
+                            <div class="dash-kv-row compact dash-kv-bordered">
                                 <span style="color:var(--text-muted);">Diya Cotton Wicks</span>
                                 <strong>Pre-soak 10 min in warm ghee</strong>
                             </div>
-                            <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
+                            <div class="dash-kv-row compact dash-kv-bordered">
                                 <span style="color:var(--text-muted);">Copper Kalash &amp; Panchapatri</span>
                                 <strong>Rinse &amp; dry with fresh cloth</strong>
                             </div>
-                            <div style="display:flex;justify-content:space-between;padding-top:6px;font-size:0.84rem;">
+                            <div class="dash-kv-row compact">
                                 <span style="color:var(--text-muted);">Panchamrit Base</span>
                                 <strong>Chill raw milk &amp; plain curd separately</strong>
                             </div>
@@ -651,14 +651,14 @@
                 <div class="grid-2">
                     <div class="dash-panel" style="margin-bottom:0;">
                         <h3 style="font-size:1.05rem;margin-bottom:14px;">Saved Payment Methods</h3>
-                        <div style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+                        <div class="dash-pay-row" style="margin-bottom:10px;">
                             <div>
                                 <strong style="display:block;font-size:0.9rem;">UPI ID: aarav.nair@okicici</strong>
                                 <span style="font-size:0.78rem;color:var(--text-muted);">Primary Auto-Checkout • Verified</span>
                             </div>
                             <span class="dash-status completed">Default</span>
                         </div>
-                        <div style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;justify-content:space-between;align-items:center;">
+                        <div class="dash-pay-row">
                             <div>
                                 <strong style="display:block;font-size:0.9rem;">HDFC Visa ending in 4812</strong>
                                 <span style="font-size:0.78rem;color:var(--text-muted);">Expires 09/2028</span>
@@ -727,18 +727,18 @@
                             </div>
                         </div>
                         <div style="padding:18px;border-radius:var(--radius-md);background:var(--bg-alt);border:1px solid var(--border);">
-                            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.86rem;">
+                            <div class="dash-kv-row" style="margin-bottom:6px;padding:0;">
                                 <span style="color:var(--text-muted);">Current Plan</span>
                                 <strong>Punya Sankalpa + Samagri</strong>
                             </div>
-                            <div style="display:flex;justify-content:space-between;font-size:0.86rem;">
+                            <div class="dash-kv-row" style="padding:0;">
                                 <span style="color:var(--text-muted);">Preferred Tradition</span>
                                 <strong>South Indian Smartha</strong>
                             </div>
                             <a href="pricing.html" class="btn btn-secondary w-full" style="margin-top:16px;">Explore Annual Family Pass</a>
                         </div>
                         <div class="dash-settings-visual">
-                            <img src="assets/images/home2-cta-kalash.png" alt="Sacred hammered brass vessel lit with oil diya and lotus blossoms">
+                            <img src="assets/images/dash-settings-sanctuary.png" alt="Sacred hammered brass vessel lit with oil diya and lotus blossoms">
                         </div>
                     </div>
                 </div>
@@ -755,7 +755,7 @@
         </div>
         <h3 id="logoutTitle" style="font-size:1.25rem;margin-bottom:8px;">Confirm Logout?</h3>
         <p style="font-size:0.9rem;margin-bottom:22px;">Choose whether to remain signed into your VedaSetu Devotee Portal or exit cleanly to the login screen.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="dash-modal-actions">
             <button type="button" class="btn btn-secondary w-full" id="cancelLogoutBtn">Stay Logged In</button>
             <a href="login.html" class="btn btn-danger w-full" id="confirmLogoutBtn">Yes, Log Out</a>
         </div>
