@@ -842,14 +842,22 @@ function initSupplementalSections() {
                 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 renderer.outputEncoding = THREE.sRGBEncoding;
                 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-                renderer.toneMappingExposure = 1.08;
+                renderer.toneMappingExposure = 1.04;
+                renderer.shadowMap.enabled = true;
+                renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
                 const scene = new THREE.Scene();
                 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
                 camera.position.set(0, 0.85, 7.2);
                 camera.lookAt(0, 0.05, 0);
 
-                // Procedural Warm Temple Reflection Environment Map
+                // Seeded deterministic PRNG for rich organic procedural textures
+                let randSeed = 1082026;
+                const sRand = () => {
+                    randSeed = (randSeed * 1664525 + 1013904223) >>> 0;
+                    return randSeed / 4294967296;
+                };
+
                 const makeCanvas = (w, h) => {
                     const c = document.createElement('canvas');
                     c.width = w;
@@ -857,34 +865,67 @@ function initSupplementalSections() {
                     return c;
                 };
 
+                // High-Detail Temple Sanctum Reflection Environment Map (Pillars, Archways & Warm Oil Lamps)
                 const createTempleEnvTexture = () => {
-                    const c = makeCanvas(512, 256);
+                    const c = makeCanvas(1024, 512);
                     const g = c.getContext('2d');
-                    const bg = g.createLinearGradient(0, 0, 0, 256);
-                    bg.addColorStop(0.0, '#1D0F0B');
-                    bg.addColorStop(0.32, '#3D2016');
-                    bg.addColorStop(0.58, '#170B08');
-                    bg.addColorStop(1.0, '#090403');
+                    const bg = g.createLinearGradient(0, 0, 0, 512);
+                    bg.addColorStop(0.00, '#0E0707');
+                    bg.addColorStop(0.28, '#26120D');
+                    bg.addColorStop(0.48, '#3B1C12');
+                    bg.addColorStop(0.56, '#140907');
+                    bg.addColorStop(1.00, '#050202');
                     g.fillStyle = bg;
-                    g.fillRect(0, 0, 512, 256);
+                    g.fillRect(0, 0, 1024, 512);
 
+                    // Subtle reflected temple colonnade pillars for realistic metallic vertical highlights
+                    for (let p = 0; p < 12; p++) {
+                        const px = 40 + p * 86;
+                        const pw = 22 + (p % 3) * 6;
+                        const pg = g.createLinearGradient(px, 90, px + pw, 90);
+                        pg.addColorStop(0, 'rgba(12, 6, 5, 0.92)');
+                        pg.addColorStop(0.45, 'rgba(110, 56, 30, 0.38)');
+                        pg.addColorStop(1, 'rgba(12, 6, 5, 0.92)');
+                        g.fillStyle = pg;
+                        g.fillRect(px, 85, pw, 260);
+                    }
+
+                    // Warm key highlight clusters & sanctuary diya arrays
                     const spots = [
-                        { x: 112, y: 74, r: 68, c0: 'rgba(255, 228, 158, 0.94)', c1: 'rgba(217, 119, 6, 0.36)' },
-                        { x: 382, y: 80, r: 62, c0: 'rgba(254, 215, 130, 0.88)', c1: 'rgba(180, 83, 9, 0.32)' },
-                        { x: 256, y: 118, r: 84, c0: 'rgba(255, 200, 108, 0.50)', c1: 'rgba(124, 45, 18, 0.18)' },
-                        { x: 52, y: 152, r: 48, c0: 'rgba(251, 146, 60, 0.65)', c1: 'rgba(124, 45, 18, 0.12)' },
-                        { x: 460, y: 148, r: 48, c0: 'rgba(251, 146, 60, 0.65)', c1: 'rgba(124, 45, 18, 0.12)' }
+                        { x: 220, y: 145, r: 120, c0: 'rgba(255, 236, 178, 0.95)', c1: 'rgba(217, 119, 6, 0.34)' },
+                        { x: 760, y: 158, r: 110, c0: 'rgba(255, 224, 146, 0.88)', c1: 'rgba(180, 83, 9, 0.30)' },
+                        { x: 512, y: 220, r: 160, c0: 'rgba(255, 206, 118, 0.56)', c1: 'rgba(124, 45, 18, 0.16)' },
+                        { x: 96, y: 292, r: 78, c0: 'rgba(251, 146, 60, 0.68)', c1: 'rgba(124, 45, 18, 0.12)' },
+                        { x: 928, y: 288, r: 78, c0: 'rgba(251, 146, 60, 0.68)', c1: 'rgba(124, 45, 18, 0.12)' },
+                        { x: 350, y: 74, r: 58, c0: 'rgba(226, 214, 255, 0.28)', c1: 'rgba(99, 102, 241, 0.08)' },
+                        { x: 675, y: 78, r: 58, c0: 'rgba(226, 214, 255, 0.28)', c1: 'rgba(99, 102, 241, 0.08)' }
                     ];
                     for (const sp of spots) {
                         const rg = g.createRadialGradient(sp.x, sp.y, 2, sp.x, sp.y, sp.r);
                         rg.addColorStop(0, sp.c0);
-                        rg.addColorStop(0.45, sp.c1);
+                        rg.addColorStop(0.42, sp.c1);
                         rg.addColorStop(1, 'rgba(0,0,0,0)');
                         g.fillStyle = rg;
                         g.beginPath();
                         g.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
                         g.fill();
                     }
+
+                    // Pinpoint temple oil lamp reflections along horizon
+                    for (let k = 0; k < 28; k++) {
+                        const lx = 30 + k * 36 + (sRand() - 0.5) * 14;
+                        const ly = 236 + (sRand() - 0.5) * 32;
+                        const lr = 7 + sRand() * 11;
+                        const lg = g.createRadialGradient(lx, ly, 1, lx, ly, lr);
+                        lg.addColorStop(0, 'rgba(255, 246, 210, 0.96)');
+                        lg.addColorStop(0.35, 'rgba(245, 158, 11, 0.45)');
+                        lg.addColorStop(1, 'rgba(0,0,0,0)');
+                        g.fillStyle = lg;
+                        g.beginPath();
+                        g.arc(lx, ly, lr, 0, Math.PI * 2);
+                        g.fill();
+                    }
+
                     const tex = new THREE.CanvasTexture(c);
                     tex.encoding = THREE.sRGBEncoding;
                     tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -899,336 +940,753 @@ function initSupplementalSections() {
                 envSourceTex.dispose();
                 pmrem.dispose();
 
-                // Procedural Material & Sacred Geometry Textures
+                // Hand-Hammered & Lathe-Turned Temple Bronze Textures (Albedo Patina + Hammer Bump + Varied Roughness)
                 const createBrassTextures = () => {
-                    const bumpC = makeCanvas(256, 256);
-                    const roughC = makeCanvas(256, 256);
+                    const S = 512;
+                    const colC = makeCanvas(S, S);
+                    const bumpC = makeCanvas(S, S);
+                    const roughC = makeCanvas(S, S);
+                    const cg = colC.getContext('2d');
                     const bg = bumpC.getContext('2d');
                     const rg = roughC.getContext('2d');
 
+                    cg.fillStyle = '#D59C3C';
+                    cg.fillRect(0, 0, S, S);
                     bg.fillStyle = '#808080';
-                    bg.fillRect(0, 0, 256, 256);
-                    rg.fillStyle = '#bcbcbc';
-                    rg.fillRect(0, 0, 256, 256);
+                    bg.fillRect(0, 0, S, S);
+                    rg.fillStyle = '#868686';
+                    rg.fillRect(0, 0, S, S);
 
-                    for (let y = 0; y < 256; y += 2) {
-                        const v = 120 + Math.floor(Math.sin(y * 0.72) * 11 + ((y * 17) % 10));
-                        bg.fillStyle = `rgb(${v},${v},${v})`;
-                        bg.fillRect(0, y, 256, 1);
-                        const rv = 158 + ((y * 11) % 34);
-                        rg.fillStyle = `rgb(${rv},${rv},${rv})`;
-                        rg.fillRect(0, y, 256, 1);
+                    // Subtle warm artisanal gold-to-bronze tonal mottling & hand-hammered planishing marks
+                    for (let i = 0; i < 1900; i++) {
+                        const x = sRand() * S;
+                        const y = sRand() * S;
+                        const r = 2.5 + sRand() * 9.5;
+                        const dark = sRand() > 0.48;
+                        cg.fillStyle = dark ? 'rgba(92, 54, 12, 0.08)' : 'rgba(255, 224, 148, 0.07)';
+                        cg.beginPath();
+                        cg.arc(x, y, r, 0, Math.PI * 2);
+                        cg.fill();
+
+                        const bGrad = bg.createRadialGradient(x, y, 0.5, x, y, r);
+                        bGrad.addColorStop(0, dark ? 'rgba(92,92,92,0.22)' : 'rgba(164,164,164,0.18)');
+                        bGrad.addColorStop(1, 'rgba(128,128,128,0)');
+                        bg.fillStyle = bGrad;
+                        bg.beginPath();
+                        bg.arc(x, y, r, 0, Math.PI * 2);
+                        bg.fill();
+
+                        const rVal = dark ? 175 : 88;
+                        rg.fillStyle = `rgba(${rVal},${rVal},${rVal},0.16)`;
+                        rg.beginPath();
+                        rg.arc(x, y, r * 0.95, 0, Math.PI * 2);
+                        rg.fill();
                     }
+
+                    // Precision lathe-turning brush lines & aged oxidation striations
+                    for (let y = 0; y < S; y++) {
+                        const wave = Math.sin(y * 0.42) * 0.5 + 0.5;
+                        if (y % 2 === 0) {
+                            const bv = Math.floor(114 + wave * 28 + (sRand() - 0.5) * 16);
+                            bg.fillStyle = `rgba(${bv},${bv},${bv},0.42)`;
+                            bg.fillRect(0, y, S, 1);
+                            const rv = Math.floor(96 + wave * 54 + (sRand() - 0.5) * 24);
+                            rg.fillStyle = `rgba(${rv},${rv},${rv},0.35)`;
+                            rg.fillRect(0, y, S, 1);
+                        }
+                        if (y % 24 === 0) {
+                            cg.fillStyle = 'rgba(74, 42, 10, 0.14)';
+                            cg.fillRect(0, y, S, 2);
+                        }
+                    }
+
+                    // Tiny oxidized brass age pores breaking up plastic perfection
+                    for (let i = 0; i < 2400; i++) {
+                        const x = sRand() * S;
+                        const y = sRand() * S;
+                        const sz = 1 + (i % 2);
+                        cg.fillStyle = i % 3 === 0 ? 'rgba(66, 36, 8, 0.22)' : 'rgba(255, 232, 175, 0.14)';
+                        cg.fillRect(x, y, sz, sz);
+                        const rv = i % 3 === 0 ? 205 : 70;
+                        rg.fillStyle = `rgba(${rv},${rv},${rv},0.3)`;
+                        rg.fillRect(x, y, sz, sz);
+                    }
+
+                    const map = new THREE.CanvasTexture(colC);
+                    map.encoding = THREE.sRGBEncoding;
+                    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+                    map.repeat.set(2, 2);
+
                     const bumpMap = new THREE.CanvasTexture(bumpC);
                     bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
-                    bumpMap.repeat.set(3, 1);
+                    bumpMap.repeat.set(2, 2);
 
                     const roughnessMap = new THREE.CanvasTexture(roughC);
                     roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
-                    roughnessMap.repeat.set(3, 1);
-                    return { bumpMap, roughnessMap };
+                    roughnessMap.repeat.set(2, 2);
+                    return { map, bumpMap, roughnessMap };
                 };
 
+                // Carved Damp Black Krishna-Shila Temple Basalt Textures
                 const createBasaltTextures = () => {
-                    const colC = makeCanvas(512, 512);
-                    const bmpC = makeCanvas(512, 512);
+                    const S = 512;
+                    const colC = makeCanvas(S, S);
+                    const bmpC = makeCanvas(S, S);
+                    const rghC = makeCanvas(S, S);
                     const cg = colC.getContext('2d');
                     const bg = bmpC.getContext('2d');
+                    const rg = rghC.getContext('2d');
 
-                    cg.fillStyle = '#181314';
-                    cg.fillRect(0, 0, 512, 512);
+                    cg.fillStyle = '#131215';
+                    cg.fillRect(0, 0, S, S);
                     bg.fillStyle = '#808080';
-                    bg.fillRect(0, 0, 512, 512);
+                    bg.fillRect(0, 0, S, S);
+                    rg.fillStyle = '#8e8e8e';
+                    rg.fillRect(0, 0, S, S);
 
-                    // Fine carved volcanic basalt & mineral grain speckles
-                    for (let i = 0; i < 3200; i++) {
-                        const x = (i * 79 + ((i * i) % 29)) % 512;
-                        const y = (i * 113) % 512;
+                    // Crystalline volcanic basalt mineral grain & damp temple oil patina
+                    for (let i = 0; i < 6500; i++) {
+                        const x = sRand() * S;
+                        const y = sRand() * S;
                         const s = 1 + (i % 3);
-                        const t = i % 4;
-                        cg.fillStyle = t === 0 ? 'rgba(54, 42, 44, 0.55)' : t === 1 ? 'rgba(10, 7, 8, 0.65)' : t === 2 ? 'rgba(84, 65, 58, 0.28)' : 'rgba(34, 26, 28, 0.5)';
+                        const t = i % 5;
+                        cg.fillStyle =
+                            t === 0 ? 'rgba(34, 32, 38, 0.65)' :
+                            t === 1 ? 'rgba(8, 7, 9, 0.72)' :
+                            t === 2 ? 'rgba(72, 68, 76, 0.34)' :
+                            t === 3 ? 'rgba(46, 38, 34, 0.25)' : 'rgba(20, 18, 22, 0.58)';
                         cg.fillRect(x, y, s, s);
-                        const bv = t === 0 || t === 2 ? 175 : t === 1 ? 65 : 130;
-                        bg.fillStyle = `rgba(${bv},${bv},${bv},0.48)`;
+                        const bv = t === 2 ? 185 : t === 1 ? 58 : t === 0 ? 150 : 112;
+                        bg.fillStyle = `rgba(${bv},${bv},${bv},0.55)`;
                         bg.fillRect(x, y, s, s);
+                        const rv = t === 2 ? 75 : t === 1 ? 180 : 125;
+                        rg.fillStyle = `rgba(${rv},${rv},${rv},0.45)`;
+                        rg.fillRect(x, y, s, s);
                     }
-                    // Subtle carved concentric stone turning bands
-                    for (let y = 0; y < 512; y += 16) {
-                        cg.fillStyle = 'rgba(255, 224, 180, 0.025)';
-                        cg.fillRect(0, y, 512, 2);
+                    // Fine chiseled turning grooves
+                    for (let y = 0; y < S; y += 12) {
+                        cg.fillStyle = 'rgba(0, 0, 0, 0.22)';
+                        cg.fillRect(0, y, S, 2);
+                        bg.fillStyle = 'rgba(70, 70, 70, 0.45)';
+                        bg.fillRect(0, y, S, 2);
                     }
                     const map = new THREE.CanvasTexture(colC);
                     map.encoding = THREE.sRGBEncoding;
                     map.wrapS = map.wrapT = THREE.RepeatWrapping;
-                    map.repeat.set(2, 1);
+                    map.repeat.set(3, 1);
 
                     const bumpMap = new THREE.CanvasTexture(bmpC);
                     bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
-                    bumpMap.repeat.set(2, 1);
-                    return { map, bumpMap };
+                    bumpMap.repeat.set(3, 1);
+
+                    const roughnessMap = new THREE.CanvasTexture(rghC);
+                    roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+                    roughnessMap.repeat.set(3, 1);
+                    return { map, bumpMap, roughnessMap };
                 };
 
                 const createWaterRippleBump = () => {
-                    const c = makeCanvas(256, 256);
+                    const c = makeCanvas(512, 512);
                     const g = c.getContext('2d');
                     g.fillStyle = '#808080';
-                    g.fillRect(0, 0, 256, 256);
-                    for (let r = 8; r < 126; r += 9) {
-                        const a = Math.max(0.05, 0.48 * (1 - r / 128));
-                        g.strokeStyle = `rgba(215, 215, 215, ${a.toFixed(2)})`;
-                        g.lineWidth = 2.5;
+                    g.fillRect(0, 0, 512, 512);
+                    for (let r = 10; r < 248; r += 11) {
+                        const a = Math.max(0.04, 0.42 * (1 - r / 252));
+                        g.strokeStyle = `rgba(218, 218, 218, ${a.toFixed(2)})`;
+                        g.lineWidth = 2.6;
                         g.beginPath();
-                        g.arc(128, 128, r, 0, Math.PI * 2);
+                        g.arc(256, 256, r, 0, Math.PI * 2);
                         g.stroke();
                     }
-                    const tex = new THREE.CanvasTexture(c);
-                    return tex;
+                    // Secondary micro interference ripples from floating lotuses
+                    const centers = [[355, 320], [150, 310], [260, 130]];
+                    for (const [cx, cy] of centers) {
+                        for (let r = 8; r < 82; r += 10) {
+                            const a = Math.max(0.03, 0.34 * (1 - r / 84));
+                            g.strokeStyle = `rgba(225, 225, 225, ${a.toFixed(2)})`;
+                            g.lineWidth = 1.8;
+                            g.beginPath();
+                            g.arc(cx, cy, r, 0, Math.PI * 2);
+                            g.stroke();
+                        }
+                    }
+                    return new THREE.CanvasTexture(c);
                 };
 
-                const createRadialGlowTexture = (innerRGBA, midRGBA) => {
-                    const c = makeCanvas(128, 128);
+                const createRadialGlowTexture = (innerRGBA, midRGBA, outerRGBA) => {
+                    const c = makeCanvas(256, 256);
                     const g = c.getContext('2d');
-                    const rg = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+                    const rg = g.createRadialGradient(128, 128, 2, 128, 128, 128);
                     rg.addColorStop(0.0, innerRGBA);
-                    rg.addColorStop(0.32, midRGBA);
-                    rg.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+                    rg.addColorStop(0.36, midRGBA);
+                    rg.addColorStop(1.0, outerRGBA || 'rgba(0, 0, 0, 0)');
                     g.fillStyle = rg;
-                    g.fillRect(0, 0, 128, 128);
+                    g.fillRect(0, 0, 256, 256);
                     const tex = new THREE.CanvasTexture(c);
                     tex.encoding = THREE.sRGBEncoding;
                     return tex;
                 };
 
-                // Lighting Rig: Warm Sanctuary Rim, Directional Key & Elevated Chalice Flame Glow
-                const hemiLight = new THREE.HemisphereLight(0xFFF3D8, 0x3D1F18, 0.65);
+                // Botanical Veined Lotus Petal & Padma Leaf Procedural Textures
+                const createLotusPetalTexture = (innerHex, midHex, tipHex) => {
+                    const c = makeCanvas(128, 256);
+                    const g = c.getContext('2d');
+                    const lg = g.createLinearGradient(0, 256, 0, 0);
+                    lg.addColorStop(0.0, innerHex);
+                    lg.addColorStop(0.58, midHex);
+                    lg.addColorStop(1.0, tipHex);
+                    g.fillStyle = lg;
+                    g.fillRect(0, 0, 128, 256);
+                    g.strokeStyle = 'rgba(130, 30, 48, 0.22)';
+                    g.lineWidth = 1.4;
+                    for (let v = -4; v <= 4; v++) {
+                        g.beginPath();
+                        g.moveTo(64 + v * 3, 256);
+                        g.quadraticCurveTo(64 + v * 13, 128, 64 + v * 5, 0);
+                        g.stroke();
+                    }
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                };
+
+                const createLilyPadTexture = () => {
+                    const c = makeCanvas(256, 256);
+                    const g = c.getContext('2d');
+                    const rg = g.createRadialGradient(128, 128, 8, 128, 128, 124);
+                    rg.addColorStop(0.0, '#274E2E');
+                    rg.addColorStop(0.65, '#19371E');
+                    rg.addColorStop(1.0, '#0E2212');
+                    g.fillStyle = rg;
+                    g.fillRect(0, 0, 256, 256);
+                    g.strokeStyle = 'rgba(138, 184, 112, 0.28)';
+                    g.lineWidth = 1.6;
+                    for (let a = 0; a < 18; a++) {
+                        const ang = (a / 18) * Math.PI * 2;
+                        g.beginPath();
+                        g.moveTo(128, 128);
+                        g.lineTo(128 + Math.cos(ang) * 124, 128 + Math.sin(ang) * 124);
+                        g.stroke();
+                    }
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                };
+
+                // Lighting Rig: Soft Shadow-Casting Key Light, Sanctuary Rim Fill & Flickering Challenged Diya Radiance
+                const hemiLight = new THREE.HemisphereLight(0xFFF1D6, 0x1A0C0A, 0.42);
                 scene.add(hemiLight);
 
-                const keyLight = new THREE.DirectionalLight(0xFFE2AD, 1.55);
-                keyLight.position.set(3.8, 5.2, 6.2);
+                const keyLight = new THREE.DirectionalLight(0xFFE2AD, 1.45);
+                keyLight.position.set(3.4, 5.6, 5.4);
+                keyLight.castShadow = true;
+                keyLight.shadow.mapSize.set(1024, 1024);
+                keyLight.shadow.camera.near = 2.0;
+                keyLight.shadow.camera.far = 16.0;
+                keyLight.shadow.camera.left = -2.4;
+                keyLight.shadow.camera.right = 2.4;
+                keyLight.shadow.camera.top = 2.4;
+                keyLight.shadow.camera.bottom = -2.4;
+                keyLight.shadow.bias = -0.0005;
+                keyLight.shadow.normalBias = 0.025;
                 scene.add(keyLight);
 
-                const rimLight = new THREE.PointLight(0xD97706, 2.1, 16);
-                rimLight.position.set(-4.2, 3.0, -2.8);
+                const rimLight = new THREE.PointLight(0xD97706, 2.35, 16);
+                rimLight.position.set(-4.0, 3.2, -3.1);
                 scene.add(rimLight);
 
-                const diyaGlowLight = new THREE.PointLight(0xFF9F1C, 2.2, 8.0);
-                diyaGlowLight.position.set(0, 0.35, 0.65);
+                const backEdgeLight = new THREE.DirectionalLight(0xFBBF24, 0.55);
+                backEdgeLight.position.set(-2.5, 4.2, -4.5);
+                scene.add(backEdgeLight);
+
+                const diyaGlowLight = new THREE.PointLight(0xFFA024, 2.55, 7.5, 1.4);
+                diyaGlowLight.position.set(0, 0.34, 0.58);
                 scene.add(diyaGlowLight);
 
-                // PBR Architectural Materials
+                const bowlReflectLight = new THREE.PointLight(0xD97706, 0.72, 4.5, 1.6);
+                bowlReflectLight.position.set(0, -0.45, 0.95);
+                scene.add(bowlReflectLight);
+
+                // Photographic PBR Architectural Materials
                 const brassTex = createBrassTextures();
-                const brassMat = new THREE.MeshStandardMaterial({
-                    color: 0xD69934,
+                const brassMat = new THREE.MeshPhysicalMaterial({
+                    color: 0xFFE3A8,
+                    map: brassTex.map,
                     metalness: 0.92,
-                    roughness: 0.28,
+                    roughness: 0.25,
                     roughnessMap: brassTex.roughnessMap,
                     bumpMap: brassTex.bumpMap,
-                    bumpScale: 0.011,
-                    envMapIntensity: 1.45
+                    bumpScale: 0.014,
+                    clearcoat: 0.22,
+                    clearcoatRoughness: 0.24,
+                    envMapIntensity: 1.55
                 });
-                const antiqueBrassMat = new THREE.MeshStandardMaterial({
-                    color: 0xAA7524,
+                const antiqueBrassMat = new THREE.MeshPhysicalMaterial({
+                    color: 0xB88332,
+                    map: brassTex.map,
                     metalness: 0.88,
-                    roughness: 0.32,
+                    roughness: 0.34,
+                    roughnessMap: brassTex.roughnessMap,
                     bumpMap: brassTex.bumpMap,
-                    bumpScale: 0.010,
-                    envMapIntensity: 1.25
+                    bumpScale: 0.015,
+                    clearcoat: 0.14,
+                    clearcoatRoughness: 0.32,
+                    envMapIntensity: 1.32
+                });
+                const carvedBronzeMat = new THREE.MeshPhysicalMaterial({
+                    color: 0x7A4F16,
+                    map: brassTex.map,
+                    metalness: 0.84,
+                    roughness: 0.42,
+                    roughnessMap: brassTex.roughnessMap,
+                    bumpMap: brassTex.bumpMap,
+                    bumpScale: 0.018,
+                    envMapIntensity: 1.15
                 });
                 const basaltTex = createBasaltTextures();
-                const basaltMat = new THREE.MeshStandardMaterial({
+                const basaltMat = new THREE.MeshPhysicalMaterial({
                     color: 0xFFFFFF,
                     map: basaltTex.map,
                     bumpMap: basaltTex.bumpMap,
-                    bumpScale: 0.018,
-                    metalness: 0.16,
-                    roughness: 0.46,
-                    envMapIntensity: 0.85
+                    bumpScale: 0.022,
+                    roughnessMap: basaltTex.roughnessMap,
+                    metalness: 0.14,
+                    roughness: 0.36,
+                    clearcoat: 0.16,
+                    clearcoatRoughness: 0.38,
+                    envMapIntensity: 0.78
                 });
-                const mirrorWaterMat = new THREE.MeshStandardMaterial({
-                    color: 0x160C0E,
+                const mirrorWaterMat = new THREE.MeshPhysicalMaterial({
+                    color: 0x090708,
                     bumpMap: createWaterRippleBump(),
-                    bumpScale: 0.005,
-                    metalness: 0.48,
-                    roughness: 0.07,
-                    envMapIntensity: 1.95
+                    bumpScale: 0.0055,
+                    metalness: 0.56,
+                    roughness: 0.035,
+                    clearcoat: 0.92,
+                    clearcoatRoughness: 0.04,
+                    envMapIntensity: 2.35
                 });
-                const lotusIvoryMat = new THREE.MeshStandardMaterial({
-                    color: 0xF8E4D0,
-                    metalness: 0.04,
-                    roughness: 0.38,
-                    envMapIntensity: 0.9
+                const lotusOuterMat = new THREE.MeshPhysicalMaterial({
+                    map: createLotusPetalTexture('#6B1325', '#B9384F', '#FCE7EA'),
+                    metalness: 0.02,
+                    roughness: 0.36,
+                    clearcoat: 0.14,
+                    clearcoatRoughness: 0.35,
+                    envMapIntensity: 0.85,
+                    side: THREE.DoubleSide
                 });
-                const lotusRoseMat = new THREE.MeshStandardMaterial({
-                    color: 0xC94A58,
-                    metalness: 0.04,
-                    roughness: 0.42,
-                    envMapIntensity: 0.8
+                const lotusInnerMat = new THREE.MeshPhysicalMaterial({
+                    map: createLotusPetalTexture('#9D293D', '#E88A97', '#FFF8F3'),
+                    metalness: 0.02,
+                    roughness: 0.34,
+                    clearcoat: 0.16,
+                    clearcoatRoughness: 0.3,
+                    envMapIntensity: 0.9,
+                    side: THREE.DoubleSide
                 });
                 const lotusGoldMat = new THREE.MeshStandardMaterial({
-                    color: 0xFBBF24,
-                    metalness: 0.82,
-                    roughness: 0.25
+                    color: 0xEAB308,
+                    metalness: 0.42,
+                    roughness: 0.36,
+                    emissive: 0x422006,
+                    emissiveIntensity: 0.25
                 });
-                const gheeMat = new THREE.MeshStandardMaterial({
-                    color: 0x8A3E06,
-                    metalness: 0.10,
-                    roughness: 0.10,
-                    envMapIntensity: 1.45
+                const lilyPadMat = new THREE.MeshPhysicalMaterial({
+                    map: createLilyPadTexture(),
+                    metalness: 0.04,
+                    roughness: 0.28,
+                    clearcoat: 0.32,
+                    clearcoatRoughness: 0.28,
+                    envMapIntensity: 0.95
+                });
+                const gheeMat = new THREE.MeshPhysicalMaterial({
+                    color: 0x6E2E04,
+                    metalness: 0.12,
+                    roughness: 0.06,
+                    clearcoat: 0.88,
+                    clearcoatRoughness: 0.05,
+                    envMapIntensity: 1.75
                 });
                 const wickMat = new THREE.MeshStandardMaterial({
-                    color: 0x241711,
-                    roughness: 0.95
+                    color: 0x1A100B,
+                    roughness: 0.96
                 });
+                const emberMat = new THREE.MeshBasicMaterial({
+                    color: 0xFF5A1F
+                });
+
+                const shadowCasterHelper = (obj) => {
+                    obj.castShadow = true;
+                    obj.receiveShadow = true;
+                    return obj;
+                };
 
                 const altarGroup = new THREE.Group();
                 altarGroup.position.y = -0.22;
                 scene.add(altarGroup);
 
-                // 0. Soft Ambient Floor Pool melting pedestal seamlessly into hero darkness
-                const floorGlowTex = createRadialGlowTexture('rgba(217, 119, 6, 0.22)', 'rgba(80, 32, 16, 0.12)');
+                // 0. Tight Soft Contact AO under plinth (no exterior floor shadow projection over hero backdrop)
+                const aoDiscTex = createRadialGlowTexture('rgba(4, 2, 2, 0.85)', 'rgba(6, 3, 3, 0.35)', 'rgba(0, 0, 0, 0)');
+                const plinthAOPlane = new THREE.Mesh(
+                    new THREE.PlaneGeometry(3.35, 3.35),
+                    new THREE.MeshBasicMaterial({ map: aoDiscTex, transparent: true, depthWrite: false })
+                );
+                plinthAOPlane.rotation.x = -Math.PI / 2;
+                plinthAOPlane.position.y = -1.044;
+                altarGroup.add(plinthAOPlane);
+
+                const floorGlowTex = createRadialGlowTexture('rgba(180, 95, 16, 0.16)', 'rgba(92, 34, 14, 0.07)', 'rgba(0, 0, 0, 0)');
                 const floorGlowPlane = new THREE.Mesh(
-                    new THREE.PlaneGeometry(4.4, 4.4),
+                    new THREE.PlaneGeometry(4.8, 4.8),
                     new THREE.MeshBasicMaterial({ map: floorGlowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
                 );
                 floorGlowPlane.rotation.x = -Math.PI / 2;
-                floorGlowPlane.position.y = -1.045;
+                floorGlowPlane.position.y = -1.046;
                 altarGroup.add(floorGlowPlane);
 
-                // 1. Carved Black Basalt Pedestal & Concave Lotus Urli Mirror Basin
-                const basaltBase = new THREE.Mesh(new THREE.CylinderGeometry(1.36, 1.46, 0.11, 56), basaltMat);
-                basaltBase.position.y = -0.985;
+                // 1. Stepped Carved Krishna-Shila Basalt Plinth & Fluted Lotus Urli Mirror Basin
+                const plinthPts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(1.48, 0.0),
+                    new THREE.Vector2(1.47, 0.03),
+                    new THREE.Vector2(1.40, 0.05),
+                    new THREE.Vector2(1.40, 0.085),
+                    new THREE.Vector2(1.34, 0.115),
+                    new THREE.Vector2(0.0, 0.115)
+                ];
+                const basaltBase = shadowCasterHelper(new THREE.Mesh(new THREE.LatheGeometry(plinthPts, 72), basaltMat));
+                basaltBase.position.y = -1.04;
                 altarGroup.add(basaltBase);
 
-                const baseBrassTrim = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.019, 14, 64), antiqueBrassMat);
+                const baseBrassTrim = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(1.345, 0.017, 14, 72), carvedBronzeMat));
                 baseBrassTrim.rotation.x = Math.PI / 2;
-                baseBrassTrim.position.y = -0.928;
+                baseBrassTrim.position.y = -0.926;
                 altarGroup.add(baseBrassTrim);
 
                 const urliPts = [
                     new THREE.Vector2(0.0, 0.0),
-                    new THREE.Vector2(1.08, 0.0),
-                    new THREE.Vector2(1.22, 0.12),
-                    new THREE.Vector2(1.26, 0.21),
-                    new THREE.Vector2(1.18, 0.24),
-                    new THREE.Vector2(1.12, 0.18),
-                    new THREE.Vector2(0.0, 0.08)
+                    new THREE.Vector2(1.06, 0.0),
+                    new THREE.Vector2(1.16, 0.06),
+                    new THREE.Vector2(1.24, 0.14),
+                    new THREE.Vector2(1.27, 0.205),
+                    new THREE.Vector2(1.21, 0.242),
+                    new THREE.Vector2(1.14, 0.236),
+                    new THREE.Vector2(1.11, 0.175),
+                    new THREE.Vector2(0.95, 0.115),
+                    new THREE.Vector2(0.0, 0.085)
                 ];
-                const urliMesh = new THREE.Mesh(new THREE.LatheGeometry(urliPts, 64), basaltMat);
+                const urliMesh = shadowCasterHelper(new THREE.Mesh(new THREE.LatheGeometry(urliPts, 72), basaltMat));
                 urliMesh.position.y = -0.93;
                 altarGroup.add(urliMesh);
 
-                const urliRimTrim = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.016, 12, 64), brassMat);
+                // Carved vertical stone ribs flush along exterior Urli wall flare
+                const ribGeo = new THREE.SphereGeometry(0.036, 10, 8);
+                ribGeo.scale(0.62, 2.15, 0.55);
+                for (let r = 0; r < 28; r++) {
+                    const ra = (r / 28) * Math.PI * 2;
+                    const rib = new THREE.Mesh(ribGeo, basaltMat);
+                    rib.position.set(Math.cos(ra) * 1.195, -0.822, Math.sin(ra) * 1.195);
+                    rib.rotation.order = 'YXZ';
+                    rib.rotation.y = -ra;
+                    rib.rotation.z = -0.38;
+                    rib.castShadow = true;
+                    rib.receiveShadow = true;
+                    altarGroup.add(rib);
+                }
+
+                const urliRimTrim = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.017, 14, 72), brassMat));
                 urliRimTrim.rotation.x = Math.PI / 2;
-                urliRimTrim.position.y = -0.71;
+                urliRimTrim.position.y = -0.69;
                 altarGroup.add(urliRimTrim);
 
-                const waterMirror = new THREE.Mesh(new THREE.CylinderGeometry(1.13, 1.13, 0.014, 56), mirrorWaterMat);
+                const waterMirror = new THREE.Mesh(new THREE.CylinderGeometry(1.115, 1.115, 0.014, 64), mirrorWaterMat);
                 waterMirror.position.y = -0.775;
+                waterMirror.receiveShadow = true;
                 altarGroup.add(waterMirror);
 
-                // Central Padma Peetha Island Pedestal inside Urli
-                const centerIsland = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.16, 40), basaltMat);
-                centerIsland.position.y = -0.77;
+                // Dark wet meniscus contact ring where consecrated water meets stone Urli wall & central pedestal
+                const createWaterEdgeAOTex = () => {
+                    const c = makeCanvas(256, 256);
+                    const g = c.getContext('2d');
+                    const rg = g.createRadialGradient(128, 128, 22, 128, 128, 127);
+                    rg.addColorStop(0.0, 'rgba(4, 2, 2, 0.68)');
+                    rg.addColorStop(0.18, 'rgba(4, 2, 2, 0.0)');
+                    rg.addColorStop(0.84, 'rgba(4, 2, 2, 0.0)');
+                    rg.addColorStop(0.96, 'rgba(4, 2, 2, 0.72)');
+                    rg.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+                    g.fillStyle = rg;
+                    g.fillRect(0, 0, 256, 256);
+                    return new THREE.CanvasTexture(c);
+                };
+                const waterAOPlane = new THREE.Mesh(
+                    new THREE.PlaneGeometry(2.18, 2.18),
+                    new THREE.MeshBasicMaterial({
+                        map: createWaterEdgeAOTex(),
+                        transparent: true,
+                        depthWrite: false
+                    })
+                );
+                waterAOPlane.rotation.x = -Math.PI / 2;
+                waterAOPlane.position.y = -0.7675;
+                altarGroup.add(waterAOPlane);
+
+                // Central Carved Padma Peetha Island Pedestal inside Urli
+                const islandPts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(0.45, 0.0),
+                    new THREE.Vector2(0.42, 0.045),
+                    new THREE.Vector2(0.35, 0.115),
+                    new THREE.Vector2(0.33, 0.165),
+                    new THREE.Vector2(0.0, 0.165)
+                ];
+                const centerIsland = shadowCasterHelper(new THREE.Mesh(new THREE.LatheGeometry(islandPts, 48), basaltMat));
+                centerIsland.position.y = -0.855;
                 altarGroup.add(centerIsland);
 
-                const islandRing = new THREE.Mesh(new THREE.TorusGeometry(0.315, 0.015, 12, 48), brassMat);
+                const islandRing = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(0.325, 0.016, 12, 48), brassMat));
                 islandRing.rotation.x = Math.PI / 2;
-                islandRing.position.y = -0.69;
+                islandRing.position.y = -0.688;
                 altarGroup.add(islandRing);
 
-                // Sculpted Floating Temple Lotus Blossoms on Mirror Water
-                const petalGeo = new THREE.SphereGeometry(0.11, 14, 10);
-                petalGeo.scale(0.42, 1.0, 0.16);
-                petalGeo.translate(0, 0.09, 0);
+                const islandWaterAO = new THREE.Mesh(
+                    new THREE.PlaneGeometry(1.06, 1.06),
+                    new THREE.MeshBasicMaterial({ map: aoDiscTex, transparent: true, depthWrite: false })
+                );
+                islandWaterAO.rotation.x = -Math.PI / 2;
+                islandWaterAO.position.y = -0.767;
+                altarGroup.add(islandWaterAO);
 
-                const createLotusBloom = (x, z, rotY) => {
+                // Sculpted Cupped Botanical Lotus Blossoms, Waxed Lily Pads & Floating Petals
+                const makeCurvedPetalGeo = (w, h) => {
+                    const g = new THREE.PlaneGeometry(w, h, 4, 6);
+                    const pos = g.attributes.position;
+                    for (let i = 0; i < pos.count; i++) {
+                        const px = pos.getX(i);
+                        const py = pos.getY(i);
+                        const v = (py + h * 0.5) / h;
+                        const u = px / (w * 0.5);
+                        const widthProfile = Math.sin(Math.pow(v, 0.72) * Math.PI);
+                        pos.setX(i, px * widthProfile);
+                        pos.setY(i, v * h);
+                        pos.setZ(i, (1.0 - u * u) * 0.015 * Math.sin(v * Math.PI) + Math.pow(v, 1.55) * 0.024);
+                    }
+                    g.computeVertexNormals();
+                    return g;
+                };
+                const outerPetalGeo = makeCurvedPetalGeo(0.092, 0.155);
+                const innerPetalGeo = makeCurvedPetalGeo(0.072, 0.125);
+                const loosePetalGeo = makeCurvedPetalGeo(0.056, 0.088);
+                const lilyPadGeo = new THREE.CylinderGeometry(0.185, 0.185, 0.006, 28, 1, false, 0, Math.PI * 1.88);
+
+                const createLotusBloom = (x, z, rotY, sc = 1) => {
                     const bloom = new THREE.Group();
                     bloom.position.set(x, -0.766, z);
                     bloom.rotation.y = rotY;
-                    for (let p = 0; p < 7; p++) {
-                        const a = (p / 7) * Math.PI * 2;
-                        const outerP = new THREE.Mesh(petalGeo, lotusRoseMat);
+                    bloom.scale.setScalar(sc);
+
+                    const ao = new THREE.Mesh(
+                        new THREE.PlaneGeometry(0.42, 0.42),
+                        new THREE.MeshBasicMaterial({ map: aoDiscTex, transparent: true, opacity: 0.85, depthWrite: false })
+                    );
+                    ao.rotation.x = -Math.PI / 2;
+                    ao.position.y = 0.0005;
+                    bloom.add(ao);
+
+                    const pad = new THREE.Mesh(lilyPadGeo, lilyPadMat);
+                    pad.position.set(0.01, 0.003, -0.01);
+                    pad.rotation.y = rotY * 0.7;
+                    pad.castShadow = true;
+                    pad.receiveShadow = true;
+                    bloom.add(pad);
+
+                    for (let p = 0; p < 8; p++) {
+                        const a = (p / 8) * Math.PI * 2;
+                        const outerP = new THREE.Mesh(outerPetalGeo, lotusOuterMat);
                         outerP.rotation.order = 'YXZ';
                         outerP.rotation.y = a;
-                        outerP.rotation.x = 1.05;
+                        outerP.rotation.x = 1.18;
+                        outerP.position.y = 0.008;
+                        outerP.castShadow = true;
                         bloom.add(outerP);
                     }
-                    for (let p = 0; p < 5; p++) {
-                        const a = (p / 5) * Math.PI * 2 + 0.3;
-                        const innerP = new THREE.Mesh(petalGeo, lotusIvoryMat);
-                        innerP.scale.setScalar(0.76);
+                    for (let p = 0; p < 6; p++) {
+                        const a = (p / 6) * Math.PI * 2 + 0.35;
+                        const innerP = new THREE.Mesh(innerPetalGeo, lotusInnerMat);
                         innerP.rotation.order = 'YXZ';
                         innerP.rotation.y = a;
-                        innerP.rotation.x = 0.62;
+                        innerP.rotation.x = 0.78;
+                        innerP.position.y = 0.012;
+                        innerP.castShadow = true;
                         bloom.add(innerP);
                     }
-                    const seed = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), lotusGoldMat);
-                    seed.scale.set(1, 0.6, 1);
-                    seed.position.y = 0.025;
+                    for (let p = 0; p < 5; p++) {
+                        const a = (p / 5) * Math.PI * 2 + 0.15;
+                        const budP = new THREE.Mesh(innerPetalGeo, lotusInnerMat);
+                        budP.scale.setScalar(0.75);
+                        budP.rotation.order = 'YXZ';
+                        budP.rotation.y = a;
+                        budP.rotation.x = 0.42;
+                        budP.position.y = 0.016;
+                        bloom.add(budP);
+                    }
+                    const seed = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.018, 0.024, 14), lotusGoldMat);
+                    seed.position.y = 0.026;
+                    seed.castShadow = true;
                     bloom.add(seed);
                     return bloom;
                 };
                 altarGroup.add(
-                    createLotusBloom(0.74, 0.46, 0.4),
-                    createLotusBloom(-0.76, 0.40, 1.9),
-                    createLotusBloom(0.06, -0.82, 3.1)
+                    createLotusBloom(0.74, 0.44, 0.4, 1.04),
+                    createLotusBloom(-0.76, 0.38, 1.9, 0.96),
+                    createLotusBloom(0.05, -0.80, 3.1, 1.0)
                 );
 
-                // 2. Soaring Fluted Brass Nilavilakku Standing Temple Oil Lamp
+                // Loose single consecrated rose & lotus petals drifting across the water surface
+                const loosePetalSpots = [
+                    [0.34, 0.72, 0.8], [-0.42, 0.68, 2.2], [0.88, -0.22, 1.5],
+                    [-0.86, -0.26, 4.1], [0.46, -0.68, 5.2], [-0.36, -0.74, 3.6], [0.02, 0.82, 2.9]
+                ];
+                for (const [px, pz, prot] of loosePetalSpots) {
+                    const lp = new THREE.Mesh(loosePetalGeo, lotusOuterMat);
+                    lp.position.set(px, -0.763, pz);
+                    lp.rotation.order = 'YXZ';
+                    lp.rotation.y = prot;
+                    lp.rotation.x = 1.48;
+                    lp.castShadow = true;
+                    altarGroup.add(lp);
+                }
+
+                // 2. Sculpted Cast-Brass Fluted Nilavilakku Standing Temple Oil Lamp
                 const lampPts = [
                     new THREE.Vector2(0.0, 0.0),
-                    new THREE.Vector2(0.30, 0.0),
-                    new THREE.Vector2(0.28, 0.05),
-                    new THREE.Vector2(0.16, 0.11),
-                    new THREE.Vector2(0.085, 0.17),
-                    new THREE.Vector2(0.078, 0.30),
-                    new THREE.Vector2(0.145, 0.35),
-                    new THREE.Vector2(0.072, 0.40),
+                    new THREE.Vector2(0.31, 0.0),
+                    new THREE.Vector2(0.305, 0.025),
+                    new THREE.Vector2(0.28, 0.052),
+                    new THREE.Vector2(0.165, 0.11),
+                    new THREE.Vector2(0.088, 0.175),
+                    new THREE.Vector2(0.076, 0.30),
+                    new THREE.Vector2(0.152, 0.35),
+                    new THREE.Vector2(0.072, 0.405),
                     new THREE.Vector2(0.068, 0.54),
-                    new THREE.Vector2(0.158, 0.60),
-                    new THREE.Vector2(0.066, 0.66),
-                    new THREE.Vector2(0.070, 0.82),
-                    new THREE.Vector2(0.142, 0.88),
-                    new THREE.Vector2(0.22, 0.94),
-                    new THREE.Vector2(0.45, 1.00),
-                    new THREE.Vector2(0.49, 1.05),
-                    new THREE.Vector2(0.46, 1.08),
-                    new THREE.Vector2(0.41, 1.02),
-                    new THREE.Vector2(0.095, 0.97),
-                    new THREE.Vector2(0.062, 1.15),
-                    new THREE.Vector2(0.125, 1.32),
-                    new THREE.Vector2(0.055, 1.44),
-                    new THREE.Vector2(0.025, 1.54),
-                    new THREE.Vector2(0.0, 1.64)
+                    new THREE.Vector2(0.166, 0.60),
+                    new THREE.Vector2(0.066, 0.665),
+                    new THREE.Vector2(0.072, 0.82),
+                    new THREE.Vector2(0.148, 0.885),
+                    new THREE.Vector2(0.23, 0.945),
+                    new THREE.Vector2(0.46, 1.005),
+                    new THREE.Vector2(0.50, 1.052),
+                    new THREE.Vector2(0.47, 1.084),
+                    new THREE.Vector2(0.415, 1.022),
+                    new THREE.Vector2(0.095, 0.975),
+                    new THREE.Vector2(0.062, 1.155),
+                    new THREE.Vector2(0.132, 1.325),
+                    new THREE.Vector2(0.058, 1.445),
+                    new THREE.Vector2(0.026, 1.545),
+                    new THREE.Vector2(0.0, 1.655)
                 ];
-                const nilavilakku = new THREE.Mesh(new THREE.LatheGeometry(lampPts, 64), brassMat);
+                const nilavilakku = shadowCasterHelper(new THREE.Mesh(new THREE.LatheGeometry(lampPts, 72), brassMat));
                 nilavilakku.position.y = -0.69;
                 altarGroup.add(nilavilakku);
 
-                const gheePool = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.40, 0.014, 36), gheeMat);
-                gheePool.position.y = 0.325;
+                // Recessed antique bronze decorative collar rings along Nilavilakku stem neck grooves
+                for (const [ry, rr] of [[-0.515, 0.089], [-0.285, 0.075], [-0.025, 0.070], [0.278, 0.100], [0.752, 0.062]]) {
+                    const colRing = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(rr, 0.011, 10, 44), carvedBronzeMat));
+                    colRing.rotation.x = Math.PI / 2;
+                    colRing.position.y = ry;
+                    altarGroup.add(colRing);
+                }
+
+                // 12 sculpted brass lotus leaf calyx petals hugging the outside underside of the oil bowl
+                const bowlLeafMat = antiqueBrassMat.clone();
+                bowlLeafMat.side = THREE.DoubleSide;
+                const bowlLeafGeo = makeCurvedPetalGeo(0.115, 0.185);
+                for (let bl = 0; bl < 12; bl++) {
+                    const ba = (bl / 12) * Math.PI * 2;
+                    const leaf = new THREE.Mesh(bowlLeafGeo, bowlLeafMat);
+                    leaf.position.set(Math.cos(ba) * 0.165, 0.172, Math.sin(ba) * 0.165);
+                    leaf.rotation.order = 'YXZ';
+                    leaf.rotation.y = -ba + Math.PI / 2;
+                    leaf.rotation.x = 1.24;
+                    leaf.castShadow = true;
+                    altarGroup.add(leaf);
+                }
+
+                const gheePool = new THREE.Mesh(new THREE.CylinderGeometry(0.408, 0.408, 0.014, 48), gheeMat);
+                gheePool.position.y = 0.33;
+                gheePool.receiveShadow = true;
                 altarGroup.add(gheePool);
 
-                // 5 Panchamukhi Lamp Wicks & Organic Glowing Flames around Oil Chalice
-                const spoutGeo = new THREE.CylinderGeometry(0.042, 0.022, 0.11, 12);
-                const outerFlamePts = [
-                    new THREE.Vector2(0.0, 0.0),
-                    new THREE.Vector2(0.036, 0.026),
-                    new THREE.Vector2(0.030, 0.078),
-                    new THREE.Vector2(0.011, 0.140),
-                    new THREE.Vector2(0.0, 0.168)
+                // 5 Sculpted Brass Pouring Spouts, Glowing Ember Cotton Wicks & Volumetric Shader Ghee Flames
+                const spoutPts = [
+                    new THREE.Vector2(0.018, 0.0),
+                    new THREE.Vector2(0.048, 0.025),
+                    new THREE.Vector2(0.042, 0.072),
+                    new THREE.Vector2(0.026, 0.118),
+                    new THREE.Vector2(0.014, 0.132),
+                    new THREE.Vector2(0.004, 0.118),
+                    new THREE.Vector2(0.0, 0.05)
                 ];
-                const innerFlamePts = [
+                const spoutGeo = new THREE.LatheGeometry(spoutPts, 20);
+                spoutGeo.scale(1.0, 1.0, 0.72);
+
+                const flamePts = [
                     new THREE.Vector2(0.0, 0.0),
-                    new THREE.Vector2(0.019, 0.020),
-                    new THREE.Vector2(0.014, 0.064),
-                    new THREE.Vector2(0.0, 0.100)
+                    new THREE.Vector2(0.022, 0.016),
+                    new THREE.Vector2(0.042, 0.042),
+                    new THREE.Vector2(0.040, 0.078),
+                    new THREE.Vector2(0.026, 0.125),
+                    new THREE.Vector2(0.010, 0.168),
+                    new THREE.Vector2(0.0, 0.195)
                 ];
-                const outerFlameGeo = new THREE.LatheGeometry(outerFlamePts, 18);
-                const innerFlameGeo = new THREE.LatheGeometry(innerFlamePts, 14);
-                const outerFlameMat = new THREE.MeshBasicMaterial({ color: 0xFFA21A, transparent: true, opacity: 0.92 });
-                const innerFlameMat = new THREE.MeshBasicMaterial({ color: 0xFFF7D6 });
-                const flameGlowTex = createRadialGlowTexture('rgba(255, 224, 130, 0.88)', 'rgba(249, 115, 22, 0.36)');
+                const volumetricFlameGeo = new THREE.LatheGeometry(flamePts, 24);
+                const flameGlowTex = createRadialGlowTexture('rgba(255, 224, 130, 0.85)', 'rgba(249, 115, 22, 0.34)', 'rgba(0, 0, 0, 0)');
+                const flameCoreTex = createRadialGlowTexture('rgba(255, 252, 232, 0.96)', 'rgba(255, 198, 92, 0.32)', 'rgba(0, 0, 0, 0)');
+
+                const flameVertexShader = `
+                    uniform float uTime;
+                    uniform float uPhase;
+                    varying float vH;
+                    varying float vCenter;
+                    void main() {
+                        float h = clamp(position.y / 0.195, 0.0, 1.0);
+                        vec3 pos = position;
+                        float swayX = sin(uTime * 9.2 + uPhase + h * 4.2) * 0.011 * pow(h, 1.35);
+                        float swayZ = cos(uTime * 7.6 + uPhase * 1.3 + h * 3.6) * 0.008 * pow(h, 1.35);
+                        pos.x += swayX;
+                        pos.z += swayZ;
+                        pos.y *= 0.95 + 0.08 * sin(uTime * 11.4 + uPhase);
+                        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+                        vec3 viewDir = normalize(-mvPos.xyz);
+                        vec3 vNorm = normalize(normalMatrix * normal);
+                        vH = h;
+                        vCenter = clamp(abs(dot(vNorm, viewDir)), 0.0, 1.0);
+                        gl_Position = projectionMatrix * mvPos;
+                    }
+                `;
+                const flameFragmentShader = `
+                    uniform float uIntensity;
+                    varying float vH;
+                    varying float vCenter;
+                    void main() {
+                        float edgeFade = pow(vCenter, 1.35);
+                        float tipFade = 1.0 - smoothstep(0.60, 1.0, vH);
+                        float baseFade = smoothstep(0.0, 0.09, vH);
+                        float blueBand = smoothstep(0.01, 0.15, vH) * (1.0 - smoothstep(0.14, 0.33, vH));
+                        float coreMask = pow(vCenter, 1.75) * smoothstep(0.07, 0.25, vH) * (1.0 - smoothstep(0.34, 0.72, vH));
+
+                        vec3 cAmber = vec3(1.0, 0.42, 0.04);
+                        vec3 cGold  = vec3(1.0, 0.80, 0.24);
+                        vec3 cWhite = vec3(1.0, 0.97, 0.88);
+                        vec3 cBlue  = vec3(0.20, 0.48, 1.0);
+
+                        vec3 col = mix(cAmber, cGold, smoothstep(0.76, 0.18, vH) * vCenter);
+                        col = mix(col, cWhite, clamp(coreMask * 1.35, 0.0, 1.0));
+                        col = mix(col, cBlue, blueBand * 0.68 * (1.0 - vCenter * 0.35));
+
+                        float alpha = clamp(edgeFade * tipFade * baseFade * (1.12 + 0.30 * uIntensity), 0.0, 0.95);
+                        gl_FragColor = vec4(col * (1.28 + coreMask * 0.88), alpha);
+                    }
+                `;
 
                 const flames = [];
                 for (let d = 0; d < 5; d++) {
@@ -1236,149 +1694,229 @@ function initSupplementalSections() {
                     const spoutGroup = new THREE.Group();
                     spoutGroup.rotation.y = -angle;
 
-                    const spout = new THREE.Mesh(spoutGeo, brassMat);
-                    spout.position.set(0.455, 0.37, 0);
-                    spout.rotation.z = -0.58;
+                    const spout = shadowCasterHelper(new THREE.Mesh(spoutGeo, brassMat));
+                    spout.position.set(0.415, 0.34, 0);
+                    spout.rotation.z = -1.08;
                     spoutGroup.add(spout);
 
-                    const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.010, 0.048, 8), wickMat);
-                    wick.position.set(0.482, 0.388, 0);
-                    wick.rotation.z = -0.35;
+                    const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.011, 0.048, 10), wickMat);
+                    wick.position.set(0.505, 0.394, 0);
+                    wick.rotation.z = -0.32;
                     spoutGroup.add(wick);
 
-                    const flameGroup = new THREE.Group();
-                    flameGroup.position.set(0.492, 0.405, 0);
-                    const outerF = new THREE.Mesh(outerFlameGeo, outerFlameMat);
-                    const innerF = new THREE.Mesh(innerFlameGeo, innerFlameMat);
-                    innerF.position.y = 0.005;
+                    const ember = new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 8), emberMat);
+                    ember.position.set(0.512, 0.414, 0);
+                    spoutGroup.add(ember);
 
-                    const glowSprite = new THREE.Sprite(new THREE.SpriteMaterial({
-                        map: flameGlowTex,
-                        color: 0xFBBF24,
+                    const flameGroup = new THREE.Group();
+                    flameGroup.position.set(0.512, 0.406, 0);
+
+                    const flameShaderMat = new THREE.ShaderMaterial({
+                        uniforms: {
+                            uTime: { value: 0 },
+                            uPhase: { value: d * 1.45 },
+                            uIntensity: { value: 1.0 }
+                        },
+                        vertexShader: flameVertexShader,
+                        fragmentShader: flameFragmentShader,
                         transparent: true,
-                        opacity: 0.82,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false,
+                        side: THREE.FrontSide
+                    });
+                    const flameMesh = new THREE.Mesh(volumetricFlameGeo, flameShaderMat);
+
+                    const haloSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                        map: flameGlowTex,
+                        color: 0xFFA524,
+                        transparent: true,
+                        opacity: 0.48,
                         blending: THREE.AdditiveBlending,
                         depthWrite: false
                     }));
-                    glowSprite.position.y = 0.075;
-                    glowSprite.scale.set(0.42, 0.42, 1);
+                    haloSprite.position.y = 0.088;
+                    haloSprite.scale.set(0.54, 0.56, 1);
 
-                    flameGroup.add(outerF, innerF, glowSprite);
+                    const coreSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                        map: flameCoreTex,
+                        color: 0xFFF5D6,
+                        transparent: true,
+                        opacity: 0.62,
+                        blending: THREE.AdditiveBlending,
+                        depthWrite: false
+                    }));
+                    coreSprite.position.y = 0.064;
+                    coreSprite.scale.set(0.20, 0.25, 1);
+
+                    flameGroup.add(flameMesh, haloSprite, coreSprite);
                     spoutGroup.add(flameGroup);
                     altarGroup.add(spoutGroup);
-                    flames.push({ group: flameGroup, sprite: glowSprite, phase: d * 1.35 });
+                    flames.push({ group: flameGroup, mat: flameShaderMat, halo: haloSprite, core: coreSprite, phase: d * 1.35 });
                 }
 
-                // 3. Carved Bronze Prabhavali Sacred Temple Arch & Crown Kalash Finial
+                // 3. Carved Cast-Bronze Prabhavali Temple Arch, Sculpted Jwala Flames & Kalash Crest Finial
                 const archZ = -0.18;
                 const pillarX = 1.26;
                 for (const side of [-1, 1]) {
                     const px = side * pillarX;
-                    const pFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.135, 0.12, 24), antiqueBrassMat);
+                    const footAO = new THREE.Mesh(
+                        new THREE.PlaneGeometry(0.36, 0.36),
+                        new THREE.MeshBasicMaterial({ map: aoDiscTex, transparent: true, opacity: 0.72, depthWrite: false })
+                    );
+                    footAO.rotation.x = -Math.PI / 2;
+                    footAO.position.set(px, -0.923, archZ);
+                    altarGroup.add(footAO);
+
+                    const pFoot = shadowCasterHelper(new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.140, 0.12, 32), antiqueBrassMat));
                     pFoot.position.set(px, -0.87, archZ);
                     altarGroup.add(pFoot);
 
-                    const pShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.068, 1.08, 24), brassMat);
+                    const pBaseRing = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.015, 10, 28), carvedBronzeMat));
+                    pBaseRing.rotation.x = Math.PI / 2;
+                    pBaseRing.position.set(px, -0.805, archZ);
+                    altarGroup.add(pBaseRing);
+
+                    const pShaft = shadowCasterHelper(new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.070, 1.08, 32), brassMat));
                     pShaft.position.set(px, -0.28, archZ);
                     altarGroup.add(pShaft);
 
-                    const pKnop = new THREE.Mesh(new THREE.TorusGeometry(0.074, 0.018, 10, 24), brassMat);
-                    pKnop.rotation.x = Math.PI / 2;
-                    pKnop.position.set(px, -0.28, archZ);
-                    altarGroup.add(pKnop);
+                    for (const ky of [-0.52, -0.28, -0.04]) {
+                        const pKnop = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(ky === -0.28 ? 0.078 : 0.068, 0.016, 12, 28), ky === -0.28 ? brassMat : antiqueBrassMat));
+                        pKnop.rotation.x = Math.PI / 2;
+                        pKnop.position.set(px, ky, archZ);
+                        altarGroup.add(pKnop);
+                    }
 
-                    const pCapital = new THREE.Mesh(new THREE.CylinderGeometry(0.102, 0.062, 0.10, 24), antiqueBrassMat);
+                    const pCapital = shadowCasterHelper(new THREE.Mesh(new THREE.CylinderGeometry(0.106, 0.062, 0.105, 32), antiqueBrassMat));
                     pCapital.position.set(px, 0.25, archZ);
                     altarGroup.add(pCapital);
                 }
 
-                const outerArch = new THREE.Mesh(new THREE.TorusGeometry(pillarX, 0.048, 16, 80, Math.PI), brassMat);
+                const outerArch = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(pillarX, 0.048, 20, 96, Math.PI), brassMat));
                 outerArch.position.set(0, 0.26, archZ);
                 altarGroup.add(outerArch);
 
-                const innerArch = new THREE.Mesh(new THREE.TorusGeometry(pillarX - 0.12, 0.020, 12, 72, Math.PI), antiqueBrassMat);
+                const innerArch = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(pillarX - 0.125, 0.022, 14, 84, Math.PI), antiqueBrassMat));
                 innerArch.position.set(0, 0.26, archZ);
                 altarGroup.add(innerArch);
 
-                // Brass bracket joints uniting inner arch rail cleanly to left & right column capitals
+                // Brass bracket corbel joints uniting inner arch rail cleanly to left & right column capitals
                 for (const bSide of [-1, 1]) {
-                    const archBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.14, 12), antiqueBrassMat);
+                    const archBridge = shadowCasterHelper(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.145, 16), antiqueBrassMat));
                     archBridge.rotation.z = Math.PI / 2;
                     archBridge.position.set(bSide * (pillarX - 0.06), 0.26, archZ);
                     altarGroup.add(archBridge);
 
-                    const archJointStud = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 10), brassMat);
-                    archJointStud.position.set(bSide * (pillarX - 0.12), 0.26, archZ);
+                    const archJointStud = shadowCasterHelper(new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 12), brassMat));
+                    archJointStud.position.set(bSide * (pillarX - 0.125), 0.26, archZ);
                     altarGroup.add(archJointStud);
                 }
 
-                // Radial Flame Crenellations along Outer Prabhavali Arch Crest
-                const crestRayGeo = new THREE.ConeGeometry(0.036, 0.14, 12);
+                // Carved Jwala Flame Scrolls & Bronze Studs along Prabhavali Arch (replacing rigid cones)
+                const jwalaPts = [
+                    new THREE.Vector2(0.0, 0.0),
+                    new THREE.Vector2(0.032, 0.012),
+                    new THREE.Vector2(0.042, 0.045),
+                    new THREE.Vector2(0.026, 0.095),
+                    new THREE.Vector2(0.009, 0.138),
+                    new THREE.Vector2(0.0, 0.155)
+                ];
+                const jwalaGeo = new THREE.LatheGeometry(jwalaPts, 18);
+                jwalaGeo.scale(1.0, 1.0, 0.48);
+                const archBeadGeo = new THREE.SphereGeometry(0.020, 12, 10);
+
                 for (let c = 0; c <= 12; c++) {
                     const ca = (c / 12) * Math.PI * 0.86 + Math.PI * 0.07;
-                    const prong = new THREE.Mesh(crestRayGeo, brassMat);
-                    prong.position.set(Math.cos(ca) * (pillarX + 0.07), 0.26 + Math.sin(ca) * (pillarX + 0.07), archZ);
-                    prong.rotation.z = ca - Math.PI / 2;
-                    altarGroup.add(prong);
+                    if (c !== 6) {
+                        const jwala = shadowCasterHelper(new THREE.Mesh(jwalaGeo, brassMat));
+                        jwala.position.set(Math.cos(ca) * (pillarX + 0.036), 0.26 + Math.sin(ca) * (pillarX + 0.036), archZ);
+                        jwala.rotation.z = ca - Math.PI / 2;
+                        altarGroup.add(jwala);
+                    }
+
+                    if (c < 12) {
+                        const ba = ((c + 0.5) / 12) * Math.PI * 0.86 + Math.PI * 0.07;
+                        const bead = shadowCasterHelper(new THREE.Mesh(archBeadGeo, carvedBronzeMat));
+                        bead.position.set(Math.cos(ba) * (pillarX + 0.052), 0.26 + Math.sin(ba) * (pillarX + 0.052), archZ);
+                        altarGroup.add(bead);
+                    }
                 }
 
-                // Arch Apex Kalash Temple Crest Finial
+                // Multi-Tier Temple Kalash Crest Finial & Filigree Aureole at Arch Apex
                 const crownPts = [
                     new THREE.Vector2(0.0, 0.0),
-                    new THREE.Vector2(0.11, 0.0),
-                    new THREE.Vector2(0.075, 0.05),
-                    new THREE.Vector2(0.105, 0.12),
-                    new THREE.Vector2(0.045, 0.18),
-                    new THREE.Vector2(0.0, 0.28)
+                    new THREE.Vector2(0.115, 0.0),
+                    new THREE.Vector2(0.080, 0.035),
+                    new THREE.Vector2(0.118, 0.095),
+                    new THREE.Vector2(0.068, 0.145),
+                    new THREE.Vector2(0.092, 0.175),
+                    new THREE.Vector2(0.038, 0.215),
+                    new THREE.Vector2(0.015, 0.255),
+                    new THREE.Vector2(0.0, 0.295)
                 ];
-                const crownFinial = new THREE.Mesh(new THREE.LatheGeometry(crownPts, 28), brassMat);
+                const crownFinial = shadowCasterHelper(new THREE.Mesh(new THREE.LatheGeometry(crownPts, 36), brassMat));
                 crownFinial.position.set(0, 0.26 + pillarX + 0.04, archZ);
                 altarGroup.add(crownFinial);
 
-                // 4. Two Swinging Brass Sanctuary Temple Bells (Ghanta) Suspended from Inner Arch
+                // 4. Two Swinging Sanctuary Temple Bells (Ghanta) Suspended by Interlocking Chain Links
                 const bellPts = [
                     new THREE.Vector2(0.0, 0.0),
-                    new THREE.Vector2(0.024, 0.0),
-                    new THREE.Vector2(0.052, -0.045),
-                    new THREE.Vector2(0.066, -0.105),
-                    new THREE.Vector2(0.108, -0.185),
-                    new THREE.Vector2(0.114, -0.20),
-                    new THREE.Vector2(0.094, -0.195),
-                    new THREE.Vector2(0.052, -0.10),
-                    new THREE.Vector2(0.0, -0.04)
+                    new THREE.Vector2(0.025, 0.0),
+                    new THREE.Vector2(0.044, -0.025),
+                    new THREE.Vector2(0.055, -0.052),
+                    new THREE.Vector2(0.068, -0.105),
+                    new THREE.Vector2(0.110, -0.184),
+                    new THREE.Vector2(0.118, -0.204),
+                    new THREE.Vector2(0.096, -0.198),
+                    new THREE.Vector2(0.054, -0.102),
+                    new THREE.Vector2(0.0, -0.042)
                 ];
-                const bellGeo = new THREE.LatheGeometry(bellPts, 32);
+                const bellGeo = new THREE.LatheGeometry(bellPts, 36);
+                const chainLinkGeo = new THREE.TorusGeometry(0.016, 0.0046, 8, 16);
                 const bellPivots = [];
                 for (const bSide of [-1, 1]) {
                     const bx = bSide * 0.72;
-                    const by = 0.26 + Math.sqrt(Math.pow(pillarX - 0.12, 2) - 0.72 * 0.72);
+                    const by = 0.26 + Math.sqrt(Math.pow(pillarX - 0.125, 2) - 0.72 * 0.72);
                     const pivot = new THREE.Group();
                     pivot.position.set(bx, by, archZ);
 
-                    const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.17, 8), antiqueBrassMat);
-                    chain.position.y = -0.085;
-                    const bellBody = new THREE.Mesh(bellGeo, brassMat);
-                    bellBody.position.y = -0.16;
-                    const clapper = new THREE.Mesh(new THREE.SphereGeometry(0.020, 12, 12), antiqueBrassMat);
-                    clapper.position.y = -0.355;
+                    const claspRing = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.007, 10, 18), carvedBronzeMat));
+                    claspRing.position.y = -0.008;
+                    pivot.add(claspRing);
 
-                    pivot.add(chain, bellBody, clapper);
+                    for (let l = 0; l < 7; l++) {
+                        const link = shadowCasterHelper(new THREE.Mesh(chainLinkGeo, antiqueBrassMat));
+                        link.scale.set(0.78, 1.15, 1.0);
+                        link.position.y = -0.026 - l * 0.021;
+                        link.rotation.y = (l % 2) * (Math.PI / 2);
+                        pivot.add(link);
+                    }
+
+                    const bellBody = shadowCasterHelper(new THREE.Mesh(bellGeo, brassMat));
+                    bellBody.position.y = -0.165;
+                    const bellCollar = shadowCasterHelper(new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.006, 8, 28), carvedBronzeMat));
+                    bellCollar.rotation.x = Math.PI / 2;
+                    bellCollar.position.y = -0.265;
+                    const clapper = shadowCasterHelper(new THREE.Mesh(new THREE.SphereGeometry(0.020, 12, 12), carvedBronzeMat));
+                    clapper.position.y = -0.358;
+
+                    pivot.add(bellBody, bellCollar, clapper);
                     altarGroup.add(pivot);
                     bellPivots.push(pivot);
                 }
 
-                // 5. Soft Floating Golden Sanctum Embers
-                const emberTex = createRadialGlowTexture('rgba(255, 244, 196, 1.0)', 'rgba(251, 191, 36, 0.42)');
+                // 5. Floating Sanctum Embers & Subtle Rising Incense/Dhupa Motes
+                const emberTex = createRadialGlowTexture('rgba(255, 244, 196, 1.0)', 'rgba(251, 191, 36, 0.40)', 'rgba(0, 0, 0, 0)');
                 const sparkCount = 95;
                 const sparkPos = new Float32Array(sparkCount * 3);
                 const sparkVel = [];
                 for (let s = 0; s < sparkCount; s++) {
-                    sparkPos[s * 3] = (Math.random() - 0.5) * 9.5;
-                    sparkPos[s * 3 + 1] = (Math.random() - 0.5) * 4.4;
-                    sparkPos[s * 3 + 2] = (Math.random() - 0.5) * 3.8 - 0.5;
+                    sparkPos[s * 3] = (sRand() - 0.5) * 9.5;
+                    sparkPos[s * 3 + 1] = (sRand() - 0.5) * 4.4;
+                    sparkPos[s * 3 + 2] = (sRand() - 0.5) * 3.8 - 0.5;
                     sparkVel.push({
-                        vy: 0.003 + Math.random() * 0.006,
-                        phase: Math.random() * Math.PI * 2
+                        vy: 0.003 + sRand() * 0.006,
+                        phase: sRand() * Math.PI * 2
                     });
                 }
                 const sparkGeo = new THREE.BufferGeometry();
@@ -1386,14 +1924,38 @@ function initSupplementalSections() {
                 const sparkMat = new THREE.PointsMaterial({
                     color: 0xFBBF24,
                     map: emberTex,
-                    size: 0.095,
+                    size: 0.088,
                     transparent: true,
-                    opacity: 0.85,
+                    opacity: 0.80,
                     blending: THREE.AdditiveBlending,
                     depthWrite: false
                 });
                 const sparkPoints = new THREE.Points(sparkGeo, sparkMat);
                 scene.add(sparkPoints);
+
+                // Soft atmospheric temple incense drift rising gently above the lit oil flames
+                const smokeTex = createRadialGlowTexture('rgba(255, 224, 185, 0.18)', 'rgba(217, 150, 96, 0.05)', 'rgba(0, 0, 0, 0)');
+                const smokeCount = 16;
+                const smokePos = new Float32Array(smokeCount * 3);
+                const smokeVel = [];
+                for (let k = 0; k < smokeCount; k++) {
+                    smokePos[k * 3] = (sRand() - 0.5) * 1.15;
+                    smokePos[k * 3 + 1] = 0.44 + sRand() * 1.48;
+                    smokePos[k * 3 + 2] = (sRand() - 0.5) * 0.75 - 0.15;
+                    smokeVel.push({ vy: 0.0022 + sRand() * 0.0026, phase: sRand() * Math.PI * 2 });
+                }
+                const smokeGeo = new THREE.BufferGeometry();
+                smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePos, 3));
+                const smokeMat = new THREE.PointsMaterial({
+                    color: 0xFFDFC4,
+                    map: smokeTex,
+                    size: 0.42,
+                    transparent: true,
+                    opacity: 0.085,
+                    depthWrite: false
+                });
+                const smokePoints = new THREE.Points(smokeGeo, smokeMat);
+                altarGroup.add(smokePoints);
 
                 // Responsive View Offset centering Architectural Sanctum over #h2StageHitbox
                 let altarScale = 0.92;
@@ -1453,7 +2015,7 @@ function initSupplementalSections() {
 
                     altarGroup.rotation.x = currentRotX;
                     altarGroup.rotation.y = currentRotY;
-                    altarGroup.position.y = altarBaseY + (reducedMotion ? 0 : Math.sin(t * 1.25) * 0.022 * altarScale);
+                    altarGroup.position.y = altarBaseY + (reducedMotion ? 0 : Math.sin(t * 1.25) * 0.020 * altarScale);
 
                     // Pendulum physics for Hanging Sanctuary Bells
                     bellVel += (-bellAngle * 0.065 - bellVel * 0.045 - dragVelocityX * 0.45);
@@ -1464,16 +2026,23 @@ function initSupplementalSections() {
                         bp.rotation.z = bellAngle + breeze * (idx === 0 ? 1 : -1);
                     });
 
-                    // Dynamic flickering 5-wick Nilavilakku flames
+                    // Dynamic volumetric ghee flames & real flickering sanctum radiance
                     const fTarget = cfg.flameScale;
-                    diyaGlowLight.intensity = 1.95 + Math.sin(t * 9.0) * 0.26 + (currentMood === 'agni' ? 0.75 : 0);
+                    const diyaPulse = reducedMotion ? 0 : (Math.sin(t * 9.4) * 0.28 + Math.sin(t * 17.3) * 0.14);
+                    diyaGlowLight.intensity = 2.35 + diyaPulse + (currentMood === 'agni' ? 0.85 : 0);
+                    bowlReflectLight.intensity = 0.68 + diyaPulse * 0.35;
+                    mirrorWaterMat.bumpScale = reducedMotion ? 0.0055 : (0.005 + 0.0018 * Math.sin(t * 2.1));
+
                     for (const fl of flames) {
-                        const flicker = reducedMotion ? 1 : (0.9 + 0.16 * Math.sin(t * 10.5 + fl.phase));
-                        fl.group.scale.set(fTarget * 0.94, fTarget * flicker, fTarget * 0.94);
-                        fl.sprite.material.opacity = 0.72 + 0.16 * Math.sin(t * 12 + fl.phase);
+                        const flicker = reducedMotion ? 1 : (0.94 + 0.11 * Math.sin(t * 10.5 + fl.phase) + 0.05 * Math.cos(t * 18.2 + fl.phase));
+                        fl.group.scale.set(fTarget * 0.96, fTarget * flicker, fTarget * 0.96);
+                        fl.mat.uniforms.uTime.value = reducedMotion ? 0 : t;
+                        fl.mat.uniforms.uIntensity.value = fTarget;
+                        fl.halo.material.opacity = 0.42 + 0.12 * Math.sin(t * 11.5 + fl.phase);
+                        fl.core.material.opacity = 0.56 + 0.14 * Math.cos(t * 14.0 + fl.phase);
                     }
 
-                    // Floating sanctum embers
+                    // Floating sanctum embers & lazy incense drift
                     if (!reducedMotion) {
                         const arr = sparkGeo.attributes.position.array;
                         const sMult = currentMood === 'agni' ? 1.65 : 1.0;
@@ -1482,10 +2051,21 @@ function initSupplementalSections() {
                             arr[i * 3] += Math.sin(t * 1.4 + sparkVel[i].phase) * 0.002;
                             if (arr[i * 3 + 1] > 2.4) {
                                 arr[i * 3 + 1] = -2.2;
-                                arr[i * 3] = (Math.random() - 0.5) * 9.5;
+                                arr[i * 3] = (sRand() - 0.5) * 9.5;
                             }
                         }
                         sparkGeo.attributes.position.needsUpdate = true;
+
+                        const sArr = smokeGeo.attributes.position.array;
+                        for (let k = 0; k < smokeCount; k++) {
+                            sArr[k * 3 + 1] += smokeVel[k].vy;
+                            sArr[k * 3] += Math.sin(t * 0.85 + smokeVel[k].phase + sArr[k * 3 + 1] * 2.1) * 0.0018;
+                            if (sArr[k * 3 + 1] > 1.95) {
+                                sArr[k * 3 + 1] = 0.38;
+                                sArr[k * 3] = (sRand() - 0.5) * 1.1;
+                            }
+                        }
+                        smokeGeo.attributes.position.needsUpdate = true;
                     }
 
                     renderer.render(scene, camera);
