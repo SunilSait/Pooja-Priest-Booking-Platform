@@ -555,26 +555,26 @@ function initSupplementalSections() {
         india: {
             title: 'India Heritage Hubs (18 Cities)',
             summary: 'Direct in-person Acharya dispatch with sealed vacuum Samagri boxes arriving 24 hours before your Muhurat window.',
-            traditions: 'Yajurveda, Agama, Marathi & Purohit',
-            sla: 'Samagri arrives T-24 hrs; Priest T-30 mins',
-            setup: 'In-Person Home, Mandap or Apartment',
+            traditions: 'Yajurveda, Agama & Smartha',
+            sla: 'Kit T-24h; Priest T-30 min',
+            setup: 'In-Person Home & Mandap',
             timezone: 'IST (UTC +05:30) Daily'
         },
         northamerica: {
             title: 'North America NRI Live Studio',
             summary: 'Synchronized Kashi and Chennai temple sanctuary broadcasts aligned cleanly with US Eastern & Pacific morning or evening slots.',
-            traditions: 'Sanskrit Sankalpa + English Explanation',
-            sla: '7-Day Express Temple Prasadam Dispatch',
-            setup: '4K Dual-Camera Zoom / YouTube Unlisted',
-            timezone: 'EST / PST Evening & Weekend Windows'
+            traditions: 'Sanskrit & English Vidhi',
+            sla: '7-Day Express Prasadam',
+            setup: '4K Dual-Camera Live Feed',
+            timezone: 'EST & PST Daily Windows'
         },
         emea: {
             title: 'UK, Europe & Singapore Desk',
             summary: 'Partner temple sanctuaries and resident Gurukul priests matched to weekend morning Muhurat slots across London, Frankfurt, and Singapore.',
-            traditions: 'Smartha, Shukla Yajurveda & Tamil Vidhi',
-            sla: 'Real-Time Digital Sankalpa Receipt',
-            setup: 'Hybrid Resident Visit or Live Temple Link',
-            timezone: 'GMT / CET / SGT Local Panchang'
+            traditions: 'Smartha & Shukla Yajurveda',
+            sla: 'Instant Sankalpa Receipt',
+            setup: 'Local Visit or Live Link',
+            timezone: 'GMT, CET & SGT Panchang'
         }
     };
     if (deskBtns.length && deskTitle) {
@@ -610,34 +610,34 @@ function initSupplementalSections() {
         home: {
             title: 'New Home, Vastu & Threshold Sanctification',
             desc: 'Recommended before moving belongings or hosting guests so fire, Kalash Sthapana, and Ganapati blessings settle harmonious Vastu energy.',
-            rituals: 'Ganapati Homa + Vastu Shanti + Punyahavachanam',
-            duration: '3.5 – 4.0 Hours',
+            rituals: 'Ganapati Homa & Vastu Shanti',
+            duration: '3.5–4.0 Hours (Full Sankalpa)',
             tithi: 'Shukla Paksha Morning Muhurat',
             crew: '2 Pathashala Pandits + 28-Item Kit'
         },
         family: {
             title: 'Childhood Samskaras & Milestone Naming',
             desc: 'Gentle infant-friendly morning ceremonies performed with minimal smoke, honey-gold rituals, and calm bilingual narration for grandparents and children.',
-            rituals: 'Namakaran + Annaprashan + Ayushya Homam',
-            duration: '1.5 – 2.5 Hours',
-            tithi: 'Rohini, Ashwini or Pushya Nakshatra',
-            crew: '1 Senior Pandit + Clean Cradle Altar Kit'
+            rituals: 'Namakaran, Annaprashan & Homa',
+            duration: '1.5–2.5 Hours (Gentle Cradle)',
+            tithi: 'Rohini, Ashwini or Pushya Day',
+            crew: '1 Senior Pandit + Cradle Altar Kit'
         },
         peace: {
             title: 'Graha Shanti, Recovery & Ancestral Harmony',
             desc: 'Focused planetary pacification and healing Vedic chanting selected around individual Janma Nakshatra dates.',
-            rituals: 'Navagraha Shanti + Maha Mrityunjaya Japam',
-            duration: '3.0 – 4.5 Hours',
-            tithi: 'Ekadashi, Pradosh or Monday/Saturday',
+            rituals: 'Navagraha + Mrityunjaya Japam',
+            duration: '3.0–4.5 Hours (Multi-Chant)',
+            tithi: 'Ekadashi, Pradosh or Shani Day',
             crew: '2–3 Veda Parayana Scholars'
         },
         career: {
             title: 'Venture Opening, Dharma Prosperity & Office Pooja',
             desc: 'Punctual sunrise ceremonies tailored to office interiors, clinics, retail floors, and factory inaugurals with clean apartment-safe Kunds.',
-            rituals: 'Lakshmi Kubera Pooja + Ganapati + Ayudha Vidhi',
-            duration: '1.5 – 2.5 Hours',
-            tithi: 'Abhijit Midday or Thursday / Friday AM',
-            crew: '1–2 Pandits + Corporate Samagri Kit'
+            rituals: 'Lakshmi Kubera & Ganapati Puja',
+            duration: '1.5–2.5 Hours (Sunrise Slot)',
+            tithi: 'Abhijit Midday or Guru/Shukra',
+            crew: '1–2 Pandits + Office Samagri Kit'
         }
     };
     if (occTabs.length && occTitle) {
@@ -1396,6 +1396,8 @@ function initSupplementalSections() {
                 scene.add(sparkPoints);
 
                 // Responsive View Offset centering Architectural Sanctum over #h2StageHitbox
+                let altarScale = 0.92;
+                let altarBaseY = -0.24;
                 const syncViewport = () => {
                     const hr = h2Hero.getBoundingClientRect();
                     const hb = hitbox3d.getBoundingClientRect();
@@ -1409,11 +1411,27 @@ function initSupplementalSections() {
                     const offY = h * 0.5 - cy;
                     camera.setViewOffset(w, h, offX, offY, w, h);
                     camera.updateProjectionMatrix();
-                    const altarScale = window.innerWidth <= 540 ? 0.72 : window.innerWidth <= 1024 ? 0.84 : 0.96;
+
+                    const vFovRad = (camera.fov * Math.PI) / 180;
+                    const camDist = Math.hypot(camera.position.x, camera.position.y - 0.05, camera.position.z);
+                    const pxPerUnit = h / (2 * camDist * Math.tan(vFovRad * 0.5));
+                    const targetFill = window.innerWidth <= 1024 ? 0.80 : 0.84;
+                    const fitScale = Math.min(
+                        (hb.width * targetFill) / (2.92 * pxPerUnit),
+                        (hb.height * targetFill) / (3.10 * pxPerUnit)
+                    );
+                    const maxScale = window.innerWidth <= 540 ? 0.42 : window.innerWidth <= 1024 ? 0.48 : 0.92;
+                    altarScale = Math.max(0.24, Math.min(maxScale, fitScale));
+                    altarBaseY = 0.05 - 0.32 * altarScale;
                     altarGroup.scale.setScalar(altarScale);
                 };
                 syncViewport();
                 window.addEventListener('resize', syncViewport);
+                if ('ResizeObserver' in window) {
+                    const ro = new ResizeObserver(syncViewport);
+                    ro.observe(h2Hero);
+                    ro.observe(hitbox3d);
+                }
 
                 let t = 0;
                 let bellAngle = 0;
@@ -1435,7 +1453,7 @@ function initSupplementalSections() {
 
                     altarGroup.rotation.x = currentRotX;
                     altarGroup.rotation.y = currentRotY;
-                    altarGroup.position.y = -0.24 + (reducedMotion ? 0 : Math.sin(t * 1.25) * 0.022);
+                    altarGroup.position.y = altarBaseY + (reducedMotion ? 0 : Math.sin(t * 1.25) * 0.022 * altarScale);
 
                     // Pendulum physics for Hanging Sanctuary Bells
                     bellVel += (-bellAngle * 0.065 - bellVel * 0.045 - dragVelocityX * 0.45);

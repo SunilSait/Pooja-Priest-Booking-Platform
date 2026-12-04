@@ -1539,6 +1539,28 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     align-items: stretch;
 }
 
+@media (min-width: 901px) {
+    .split-grid:not(.split-grid-stretch) {
+        align-items: stretch;
+    }
+
+    .split-grid:not(.split-grid-stretch) > div:not(.samagri-visual) {
+        align-self: center;
+    }
+
+    .split-grid:not(.split-grid-stretch) .samagri-visual {
+        height: 100%;
+        min-height: 385px;
+    }
+
+    .split-grid:not(.split-grid-stretch) .samagri-visual img {
+        height: 100%;
+        min-height: 385px;
+        aspect-ratio: auto !important;
+        object-fit: cover;
+    }
+}
+
 .promise-list {
     display: flex;
     flex-direction: column;
@@ -2523,14 +2545,6 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     margin-bottom: 12px;
 }
 
-.cta-guild-kicker::before {
-    content: "";
-    width: 24px;
-    height: 2px;
-    background: var(--secondary);
-    border-radius: 2px;
-}
-
 .dark .cta-guild-kicker {
     color: var(--secondary);
 }
@@ -2905,6 +2919,10 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     align-items: center;
 }
 
+.acharya-card .btn {
+    margin-top: auto;
+}
+
 .acharya-portrait {
     width: 140px;
     height: 165px;
@@ -3193,6 +3211,8 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     padding: 32px 26px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     position: relative;
 }
 
@@ -3238,7 +3258,10 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin: 22px 0 28px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 22px auto 28px;
+    text-align: start;
     flex: 1;
 }
 
@@ -3357,10 +3380,10 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     align-items: flex-start;
 }
 
-.contact-info-item > div {
+.contact-info-item > div:not(.contact-info-icon) {
     flex: 1;
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 
 .contact-info-icon {
@@ -4512,24 +4535,26 @@ p .link-primary {
     min-width: 0;
 }
 
-.dash-panel .clean-table th,
-.dash-panel .clean-table td {
-    padding: 11px 10px;
-    font-size: 0.83rem;
-}
-
-.dash-panel .clean-table th {
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-}
-
 .dash-panel .clean-table .btn-sm {
     height: 32px;
     padding: 0 11px;
     font-size: 0.78rem;
 }
 
-@media (min-width: 1025px) and (max-width: 1240px) {
+@media (min-width: 681px) {
+    .dash-panel .clean-table th,
+    .dash-panel .clean-table td {
+        padding: 11px 10px;
+        font-size: 0.83rem;
+    }
+
+    .dash-panel .clean-table th {
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+    }
+}
+
+@media (min-width: 681px) and (max-width: 900px), (min-width: 1025px) and (max-width: 1240px) {
     .dash-panel .clean-table th,
     .dash-panel .clean-table td {
         padding: 10px 7px;
@@ -5088,7 +5113,12 @@ p .link-primary {
     color: var(--text);
 }
 
-.desk-tab-btn span {
+.desk-tab-btn > span:not(.mono-badge-sm) {
+    display: block;
+    min-width: 0;
+}
+
+.desk-tab-btn > span:not(.mono-badge-sm) span {
     display: block;
     font-size: 0.8rem;
     color: var(--text-muted);
@@ -5755,13 +5785,20 @@ p .link-primary {
 
     .h1-hero-grid,
     .h2-3d-grid,
-    .split-grid,
+    .split-grid.split-grid-stretch,
     .samagri-panel,
     .estimator-box,
-    .faq-layout,
     .contact-grid {
         grid-template-columns: 1fr;
         gap: 28px;
+    }
+
+    .faq-layout {
+        gap: 28px;
+    }
+
+    .split-grid:not(.split-grid-stretch) {
+        gap: 32px;
     }
 
     .h2-3d-copy {
@@ -5786,15 +5823,33 @@ p .link-primary {
     }
 
     .h2-3d-viewport {
-        min-height: 350px;
+        min-height: 280px;
+    }
+
+    .h2-3d-reticle {
+        width: 240px;
+        height: 240px;
+        margin: -120px 0 0 -120px;
     }
 
     .h1-hero-copy,
-    .section-header.left {
+    .split-grid.split-grid-stretch .section-header.left,
+    .prep-board-layout .section-header.left {
         text-align: center;
         align-items: center;
         display: flex;
         flex-direction: column;
+    }
+
+    .split-grid.split-grid-stretch .section-header.left,
+    .prep-board-layout .section-header.left {
+        margin-inline: auto;
+    }
+
+    .split-grid.split-grid-stretch .promise-list {
+        max-width: 640px;
+        width: 100%;
+        margin: 0 auto;
     }
 
     .h1-hero-copy p.lead {
@@ -5805,6 +5860,32 @@ p .link-primary {
     .h1-hero-copy .btn-group,
     .h1-hero-actions {
         justify-content: center;
+    }
+
+    .samagri-panel > div:first-child {
+        text-align: center;
+    }
+
+    .samagri-panel > div:first-child h3,
+    .samagri-panel > div:first-child p {
+        max-width: 640px;
+        margin-inline: auto;
+    }
+
+    .samagri-panel .samagri-checklist {
+        max-width: 600px;
+        width: 100%;
+        margin: 18px auto 22px;
+    }
+
+    .samagri-panel .samagri-check-item {
+        text-align: start;
+    }
+
+    .samagri-panel .samagri-visual {
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
     }
 
     .h1-slide-stage {
@@ -5845,13 +5926,65 @@ p .link-primary {
     .desk-console-tabs,
     .charter-editorial-split,
     .occasion-panel,
-    .cta-showcase-card,
-    .cta-showcase-card.is-reversed,
-    .cta-editorial-card,
     .cta-dakshina-card,
     .cta-guild-card,
     .cta-duo-grid {
         grid-template-columns: 1fr;
+    }
+
+    .cta-editorial-card {
+        grid-template-columns: 1.12fr 0.88fr;
+        padding: 28px;
+        gap: 28px;
+    }
+
+    .contact-info-card {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 28px;
+        align-items: stretch;
+    }
+
+    .contact-info-card > * {
+        min-width: 0;
+    }
+
+    .contact-info-card .contact-photo-box {
+        margin-top: 0;
+        height: 100%;
+    }
+
+    .contact-info-card .contact-photo-box img {
+        height: 100%;
+        min-height: 250px;
+        aspect-ratio: auto;
+    }
+
+    .occasion-panel > div:first-child {
+        text-align: center;
+    }
+
+    .occasion-panel > div:first-child p {
+        max-width: 640px;
+        margin: 10px auto 20px !important;
+    }
+
+    .occasion-specs {
+        max-width: 720px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .occasion-spec-tile {
+        text-align: center;
+    }
+
+    .cta-showcase-copy {
+        padding: 36px 30px;
+    }
+
+    .cta-showcase-media {
+        margin: 16px;
     }
 
     .cta-guild-arch {
@@ -5878,26 +6011,12 @@ p .link-primary {
         justify-content: center;
     }
 
-    .cta-showcase-card.is-reversed .cta-showcase-media {
-        order: 0;
-    }
-
-    .cta-showcase-copy,
-    .cta-editorial-copy,
     .cta-dakshina-body {
-        padding: 36px 32px;
+        padding: 0;
         text-align: center;
         align-items: center;
     }
 
-    .cta-editorial-copy,
-    .cta-dakshina-body {
-        padding: 0;
-    }
-
-    .cta-trust-row,
-    .cta-showcase-copy .btn-group,
-    .cta-editorial-copy .btn-group,
     .cta-dakshina-body .btn-group,
     .cta-duo-main .btn-group {
         justify-content: center;
@@ -5909,11 +6028,6 @@ p .link-primary {
 
     .cta-dakshina-tile {
         text-align: center;
-    }
-
-    .cta-showcase-media {
-        min-height: 310px;
-        margin: 0 24px 24px;
     }
 
     .cta-duo-main {
@@ -5944,7 +6058,7 @@ p .link-primary {
 
     .charter-visual {
         flex: none;
-        height: 240px;
+        height: 330px;
         min-height: 0;
     }
 
@@ -5966,7 +6080,19 @@ p .link-primary {
         margin: 0 auto;
     }
 
+    .eco-card,
+    .sla-card,
+    .volume-card {
+        align-items: center;
+        text-align: center;
+    }
+
     .desk-tab-btn {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
         border-inline-end: none;
         border-bottom: 1px solid var(--border);
         border-inline-start: 3px solid transparent;
@@ -5986,8 +6112,15 @@ p .link-primary {
     }
 
     .desk-console-intro {
+        flex-direction: column;
         text-align: center;
         justify-content: center;
+        gap: 18px;
+    }
+
+    .desk-console-copy {
+        flex: none;
+        width: 100%;
     }
 
     .desk-console-copy p {
@@ -6007,88 +6140,117 @@ p .link-primary {
     .dash-mobile-toggle {
         display: inline-flex;
     }
+}
 
-    .dash-panel .table-wrap {
-        border: none;
-        background: transparent;
-        overflow-x: visible;
-        border-radius: 0;
+@media (max-width: 900px) {
+    .split-grid,
+    .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
     }
 
-    .dash-panel .clean-table {
+    .cta-showcase-card,
+    .cta-showcase-card.is-reversed,
+    .cta-editorial-card {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-editorial-copy {
+        padding: 0;
+        text-align: center;
+        align-items: center;
+    }
+
+    .cta-editorial-copy .btn-group {
+        justify-content: center;
+    }
+
+    .contact-info-card {
         display: block;
-        width: 100%;
-        min-width: 0;
     }
 
-    .dash-panel .clean-table thead {
-        display: none;
+    .contact-info-card .contact-photo-box {
+        margin-top: 22px;
+        height: auto;
     }
 
-    .dash-panel .clean-table tbody {
+    .contact-info-card .contact-photo-box img {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .cta-showcase-card.is-reversed .cta-showcase-media {
+        order: 0;
+    }
+
+    .cta-showcase-copy {
+        padding: 36px 32px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .cta-trust-row,
+    .cta-showcase-copy .btn-group {
+        justify-content: center;
+    }
+
+    .cta-showcase-media {
+        min-height: 310px;
+        margin: 0 24px 24px;
+    }
+
+    .split-grid .section-header.left,
+    .faq-layout .section-header.left {
+        text-align: center;
+        align-items: center;
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        width: 100%;
+        margin-inline: auto;
     }
 
-    .dash-panel .clean-table tr {
-        display: block;
+    .faq-photo-card {
+        max-width: 480px;
         width: 100%;
-        background: var(--bg-alt);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        padding: 10px 14px;
+        margin: 0 auto;
     }
 
-    .dash-panel .clean-table td {
+    .faq-photo-caption {
+        text-align: center;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 4px 12px;
+    }
+
+    .split-grid > div {
+        text-align: center;
+    }
+
+    .split-grid .promise-item,
+    .split-grid .samagri-check-item {
+        text-align: start;
+    }
+
+    .split-grid .btn-group {
+        justify-content: center;
+    }
+
+    .split-grid .samagri-visual {
+        max-width: 560px;
         width: 100%;
-        padding: 8px 0;
-        font-size: 0.85rem;
-        text-align: start;
-        border-bottom: 1px solid var(--border-light);
+        margin: 0 auto;
     }
 
-    .dash-panel .clean-table td:first-child {
-        padding-top: 4px;
+    .split-grid .promise-list {
+        max-width: 640px;
+        width: 100%;
+        margin: 0 auto;
     }
 
-    .dash-panel .clean-table td:last-child {
-        border-bottom: none;
-        padding-bottom: 4px;
-    }
-
-    .dash-panel .clean-table td::before {
-        content: attr(data-label);
-        margin-inline-end: auto;
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--text-muted);
-        text-align: start;
-    }
-
-    [dir="rtl"] .dash-panel .clean-table td {
-        direction: ltr;
-        unicode-bidi: isolate;
-    }
-
-    [dir="rtl"] .dash-panel .clean-table td::before {
-        order: 2;
-        margin-inline-end: 0;
-        margin-inline-start: auto;
-        direction: ltr;
-        text-align: right;
-        unicode-bidi: isolate;
-    }
-
-    [dir="rtl"] .dash-panel .clean-table td .dash-status {
-        direction: rtl;
+    .split-grid .samagri-checklist {
+        max-width: 520px;
+        width: 100%;
+        margin: 18px auto 22px;
     }
 }
 
@@ -6103,13 +6265,13 @@ p .link-primary {
     }
 
     .h2-3d-viewport {
-        min-height: 290px;
+        min-height: 245px;
     }
 
     .h2-3d-reticle {
-        width: 240px;
-        height: 240px;
-        margin: -120px 0 0 -120px;
+        width: 205px;
+        height: 205px;
+        margin: -102.5px 0 0 -102.5px;
     }
 
     .page-banner {
@@ -6142,8 +6304,31 @@ p .link-primary {
         max-width: none;
     }
 
-    .samagri-checklist {
-        grid-template-columns: 1fr;
+    .endorse-card,
+    .grid-3.odd-3 > .endorse-card:nth-child(3) {
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
+        text-align: center;
+        align-items: center;
+    }
+
+    .endorse-card-head {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .endorse-patron {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .endorse-patron-meta {
+        text-align: center;
     }
 
     .map-floating-card {
@@ -6290,8 +6475,14 @@ p .link-primary {
     .chronicle-track,
     .muhurat-prep-card-grid,
     .desk-specs-4,
-    .occasion-specs {
+    .occasion-specs,
+    .samagri-checklist {
         grid-template-columns: 1fr;
+    }
+
+    .samagri-panel .samagri-checklist,
+    .split-grid .samagri-checklist {
+        max-width: 340px;
     }
 
     .countdown-grid {
@@ -6318,11 +6509,17 @@ p .link-primary {
     }
 
     .charter-visual {
-        height: 190px;
+        height: 230px;
     }
 
     .h2-3d-viewport {
-        min-height: 250px;
+        min-height: 215px;
+    }
+
+    .h2-3d-reticle {
+        width: 180px;
+        height: 180px;
+        margin: -90px 0 0 -90px;
     }
 
     .h2-3d-pill {
