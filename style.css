@@ -3514,6 +3514,36 @@ input[type="time"].form-input {
     padding-inline: 12px 14px;
 }
 
+[dir="rtl"] input[type="date"].form-input,
+[dir="rtl"] input[type="time"].form-input {
+    position: relative;
+    padding: 0 14px 0 44px;
+}
+
+[dir="rtl"] .finder-field input[type="date"] {
+    position: relative;
+    padding: 0 12px 0 38px;
+}
+
+[dir="rtl"] input[type="date"]::-webkit-calendar-picker-indicator,
+[dir="rtl"] input[type="time"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    left: 16px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+}
+
+[dir="rtl"] .finder-field input[type="date"]::-webkit-calendar-picker-indicator {
+    left: 13px;
+}
+
+[dir="rtl"] input[type="date"]::-webkit-datetime-edit,
+[dir="rtl"] input[type="time"]::-webkit-datetime-edit {
+    text-align: right;
+}
+
 textarea.form-input {
     height: auto;
     padding: 12px 14px;
