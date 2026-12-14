@@ -6319,7 +6319,6 @@ p .link-primary {
     .volume-tiers-band,
     .policy-cards-3,
     .ledger-legend,
-    .charter-clauses,
     .prep-checklist {
         grid-template-columns: 1fr;
     }
@@ -6506,6 +6505,7 @@ p .link-primary {
     .muhurat-prep-card-grid,
     .desk-specs-4,
     .occasion-specs,
+    .charter-clauses,
     .samagri-checklist {
         grid-template-columns: 1fr;
     }

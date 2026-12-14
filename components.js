@@ -606,38 +606,51 @@ function initSupplementalSections() {
     const occDuration = document.getElementById('occDuration');
     const occTithi = document.getElementById('occTithi');
     const occCrew = document.getElementById('occCrew');
+    const setOccLines = (el, lines) => {
+        if (!el) return;
+        if (Array.isArray(lines)) {
+            const nodes = [];
+            lines.forEach((line, idx) => {
+                if (idx > 0) nodes.push(document.createElement('br'));
+                nodes.push(document.createTextNode(line));
+            });
+            el.replaceChildren(...nodes);
+        } else {
+            el.textContent = lines;
+        }
+    };
     const occData = {
         home: {
             title: 'New Home, Vastu & Threshold Sanctification',
             desc: 'Recommended before moving belongings or hosting guests so fire, Kalash Sthapana, and Ganapati blessings settle harmonious Vastu energy.',
-            rituals: 'Ganapati Homa & Vastu Shanti',
-            duration: '3.5–4.0 Hours (Full Sankalpa)',
-            tithi: 'Shukla Paksha Morning Muhurat',
-            crew: '2 Pathashala Pandits + 28-Item Kit'
+            rituals: ['Ganapati Homa &', 'Vastu Shanti'],
+            duration: ['3.5–4.0 Hours', '(Full Sankalpa)'],
+            tithi: ['Shukla Paksha', 'Morning Muhurat'],
+            crew: ['2 Pathashala Pandits', '+ 28-Item Kit']
         },
         family: {
             title: 'Childhood Samskaras & Milestone Naming',
             desc: 'Gentle infant-friendly morning ceremonies performed with minimal smoke, honey-gold rituals, and calm bilingual narration for grandparents and children.',
-            rituals: 'Namakaran, Annaprashan & Homa',
-            duration: '1.5–2.5 Hours (Gentle Cradle)',
-            tithi: 'Rohini, Ashwini or Pushya Day',
-            crew: '1 Senior Pandit + Cradle Altar Kit'
+            rituals: ['Namakaran,', 'Annaprashan & Homa'],
+            duration: ['1.5–2.5 Hours', '(Gentle Cradle)'],
+            tithi: ['Rohini, Ashwini', 'or Pushya Day'],
+            crew: ['1 Senior Pandit', '+ Cradle Altar Kit']
         },
         peace: {
             title: 'Graha Shanti, Recovery & Ancestral Harmony',
             desc: 'Focused planetary pacification and healing Vedic chanting selected around individual Janma Nakshatra dates.',
-            rituals: 'Navagraha + Mrityunjaya Japam',
-            duration: '3.0–4.5 Hours (Multi-Chant)',
-            tithi: 'Ekadashi, Pradosh or Shani Day',
-            crew: '2–3 Veda Parayana Scholars'
+            rituals: ['Navagraha +', 'Mrityunjaya Japam'],
+            duration: ['3.0–4.5 Hours', '(Multi-Chant)'],
+            tithi: ['Ekadashi, Pradosh', 'or Shani Day'],
+            crew: ['2–3 Veda Scholars', '+ Shanti Samagri Kit']
         },
         career: {
             title: 'Venture Opening, Dharma Prosperity & Office Pooja',
             desc: 'Punctual sunrise ceremonies tailored to office interiors, clinics, retail floors, and factory inaugurals with clean apartment-safe Kunds.',
-            rituals: 'Lakshmi Kubera & Ganapati Puja',
-            duration: '1.5–2.5 Hours (Sunrise Slot)',
-            tithi: 'Abhijit Midday or Guru/Shukra',
-            crew: '1–2 Pandits + Office Samagri Kit'
+            rituals: ['Lakshmi Kubera &', 'Ganapati Puja'],
+            duration: ['1.5–2.5 Hours', '(Sunrise Slot)'],
+            tithi: ['Abhijit Midday', 'or Guru/Shukra'],
+            crew: ['1–2 Pandits', '+ Office Samagri Kit']
         }
     };
     if (occTabs.length && occTitle) {
@@ -649,10 +662,10 @@ function initSupplementalSections() {
                 if (!item) return;
                 occTitle.textContent = item.title;
                 occDesc.textContent = item.desc;
-                occRituals.textContent = item.rituals;
-                occDuration.textContent = item.duration;
-                occTithi.textContent = item.tithi;
-                occCrew.textContent = item.crew;
+                setOccLines(occRituals, item.rituals);
+                setOccLines(occDuration, item.duration);
+                setOccLines(occTithi, item.tithi);
+                setOccLines(occCrew, item.crew);
             });
         });
     }
